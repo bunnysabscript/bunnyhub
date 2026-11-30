@@ -4,6 +4,7 @@
               Turkey Base, Hacker Wheel/Slap, Drakonite Horns/Mazen Hat/Nachito Bear traits
   + Mutation multipliers (Default..Hacker 15x), Myth Bros (scrapped), MerchShop DLC data
   + Bros Machine data-driven (13 bros: income/recipe/craft time/cost + rules auto-generated)
+  + Numbers answered as full digits (240MS -> 240000000), as Sammy accepts
   UPDATE 75 · BROS MACHINE — Noobini/Spinny/Tang/Nacho/Tic/Scorpi/Machine/Sammyni/Cabin/Scary Bros
   + Update 75 buffs/nerfs
   + DLC brainrots: Arca Bros, Slushi Huski, Cobra Gelato
@@ -1646,6 +1647,16 @@ do
 		return nil
 	end
 
+	-- "240MS" / "240M" / "50B" / "324.5KS" -> "240000000" / "50000000000" / "324500"
+	-- (Sammy acepta el número completo; solo aplica si TODA la respuesta es un número con sufijo)
+	local NUM_MULT = { K = 1e3, M = 1e6, B = 1e9, T = 1e12 }
+	local function expandNumber(ans)
+		local u = tostring(ans):upper():gsub("%s+", "")
+		local n, suf = u:match("^(%d+%.?%d*)([KMBT])S?$")
+		if not n then return ans end
+		return string.format("%.0f", tonumber(n) * NUM_MULT[suf])
+	end
+
 	local function solveClause(text)
 		local tk = tokenize(text)
 		local n = #tk
@@ -1666,7 +1677,7 @@ do
 				local ans = (f and evaluate(f)) or matchSequence(tk, i, j)
 				if ans then
 					local c, used = readRepeat(tk, j + 1)
-					out[#out + 1] = string.rep(ans, c)
+					out[#out + 1] = string.rep(expandNumber(ans), c)
 					i = j + 1 + used
 					matched = true
 					break
@@ -1750,7 +1761,7 @@ do
 			else
 				a = solveClause(clause)
 			end
-			if a then out[#out + 1] = a end
+			if a then out[#out + 1] = expandNumber(a) end
 		end
 		if #out == 0 then return nil end
 		local s = table.concat(out)
