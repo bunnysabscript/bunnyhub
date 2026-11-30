@@ -1,4 +1,9 @@
 --[[
+  UPDATE 77 · KEYMAN RITUAL (Nov 28 2026) — Keyman, Los Keymen, Bird Bros, Key/Sari Sponge traits, Advent Calendar
+  UPDATE 76 · HACKER MUTATION (Nov 21 2026) — Timmy Bros, Ball Bros, Kitsune, Papafrito, Puffin Muffin,
+              Turkey Base, Hacker Wheel/Slap, Drakonite Horns/Mazen Hat/Nachito Bear traits
+  + Mutation multipliers (Default..Hacker 15x), Myth Bros (scrapped), MerchShop DLC data
+  + Bros Machine data-driven (13 bros: income/recipe/craft time/cost + rules auto-generated)
   UPDATE 75 · BROS MACHINE — Noobini/Spinny/Tang/Nacho/Tic/Scorpi/Machine/Sammyni/Cabin/Scary Bros
   + Update 75 buffs/nerfs
   + DLC brainrots: Arca Bros, Slushi Huski, Cobra Gelato
@@ -116,7 +121,7 @@ do
 	fact("CURSED", "spawned by accident instead of divine|accidentally spawned instead of divine")
 	fact("GOLD", "first mutation added|first mutations added|first mutation in the game|first mutation ever|original mutation")
 	fact("DIAMOND", "second mutation added|second mutation in the game")
-	fact("ECLIPSE", "highest multiplier|biggest multiplier|best multiplier|highest multi")
+	fact("HACKER", "highest multiplier|biggest multiplier|best multiplier|highest multi|mutation with highest multiplier")
 	fact("GOLD", "lowest mutation multiplier|lowest multiplier|smallest multiplier|most common mutation|common mutation")
 	fact("DIAMOND", "second most common mutation")
 	fact("BLOODROT", "first limited mutation|first limited event|first event mutation")
@@ -133,8 +138,8 @@ do
 	fact("CYBER", "cyber mutation|black and blue|turns black and blue")
 	fact("CANDY", "candy mutation|pink|pink mutation|turns pink")
 	fact("BLOODROT", "bloodrot|bloodrot mutation|dark red")
-	fact("REAPERBASE", "new base|newest base|latest base|last base|new robux base|robux base|new base with robux|new base i added|base i added|new base for robux|newest robux base")
-	fact("PLANTBROS", "best brainrot in the new machine|best brainrot in the last machine|best brainrot in the latest machine|best brainrot in the newest machine|new machine best brainrot|last machine best brainrot")
+	fact("TURKEYBASE", "new base|newest base|latest base|last base|new robux base|robux base|new base with robux|new base i added|base i added|new base for robux|newest robux base")
+	fact("SCARYBROS", "best brainrot in the new machine|best brainrot in the last machine|best brainrot in the latest machine|best brainrot in the newest machine|new machine best brainrot|last machine best brainrot")
 
 	-- ==================== TACO FAVORITE ====================
 	fact("CARNEASADA", "favorite kind of tacos|favorite taco kind|favorite taco type|what kind of tacos do i like|my favorite taco|sammy favorite taco|sammy taco kind|favorite taco flavor|best taco kind|my taco kind|what is my favorite kind of tacos|what are my favorite tacos")
@@ -144,50 +149,189 @@ do
 	fact("NOVEMBER142026", "bros machine release date|when did bros machine release|bros machine released|update 75 release date|update 75 date")
 	fact("NOVEMBER", "bros machine release month|update 75 month")
 	fact("2026", "bros machine release year|update 75 year")
-	fact("10", "how many brainrots in bros machine|bros machine brainrot count|how many bros brainrots")
+	fact("13", "how many brainrots in bros machine|bros machine brainrot count|how many bros brainrots|how many bros are there|how many bros")
 	fact("HAUNTEDFUSE", "machine before bros machine|previous machine before bros|bros machine previous machine")
 	fact("CHRISTMASFUSE", "machine after bros machine|next machine after bros|bros machine next machine")
+	fact("CUPIDSMACHINE", "bros machine looks like|bros machine same appearance|machine that looks like bros machine|bros machine appearance|bros machine looks like which machine")
+	fact("LOSCORNIS", "first common crafted into secret|first common brainrot crafted for a secret|first time common crafted for secret|first common to secret craft")
+	fact("FINDYOURBROSHERE", "bros machine slogan|bros machine quote|bros machine motto")
 
-	-- Individual Bros brainrots — income & rarity
-	fact("SECRET", "noobini bros rarity|spinny bros rarity|tang bros rarity|nacho bros rarity|tic bros rarity|scorpi bros rarity|machine bros rarity|sammyni bros rarity|cabin bros rarity|scary bros rarity")
+	-- Bros Machine brainrots (data-driven). inc = M/s, used for ranking.
+	local BROS = {
+		{ k = "timmy",          name = "TIMMYBROS",   inc = 7.25,  income = "7.25MS",  time = "5MINUTES",  recipe = "TIMCHEESEGRIMCHEESE" },
+		{ k = "noobini",        name = "NOOBINIBROS", inc = 11,    income = "11MS",    time = "5MINUTES",  recipe = "NOOBINIPIZZANININOOBINISANTANINI" },
+		{ k = "spinny",         name = "SPINNYBROS",  inc = 61.5,  income = "61.5MS",  time = "15MINUTES", recipe = "SPINNYHAMMYLAVADORITOSPINITO" },
+		{ k = "tang",           name = "TANGBROS",    inc = 64,    income = "64MS",    time = "15MINUTES", recipe = "TANGTANGKELETANGFANGFANGDRACULANG" },
+		{ k = "bird|turkey",    name = "BIRDBROS",    inc = 77.5,  income = "77.5MS",  cost = "23.5B",     recipe = "GOBBLINOUNICICLINOVENTOLIEROPAVONERO" },
+		{ k = "nacho",          name = "NACHOBROS",   inc = 82.5,  income = "82.5MS",  time = "30MINUTES", recipe = "NACHOSPYDERNACHORILLA" },
+		{ k = "tic|tictac",     name = "TICBROS",     inc = 94,    income = "94MS",    time = "30MINUTES", recipe = "JOLLYJOLLYSAHURSPOOKYSPOOKYSAHUR" },
+		{ k = "scorpi",         name = "SCORPIBROS",  inc = 110,   income = "110MS",   time = "30MINUTES", recipe = "SCORPINOCOASTERINOSCORPIINFERNI" },
+		{ k = "ball|sport",     name = "BALLBROS",    inc = 125,   income = "125MS",   time = "30MINUTES", recipe = "TENINIBALLINIFUTBOLINISKATINI", cost = "50B" },
+		{ k = "machine",        name = "MACHINEBROS", inc = 145,   income = "145MS",   time = "45MINUTES", recipe = "LAFUSEMACHINELACRAFTMACHINE" },
+		{ k = "sammyni|sammni", name = "SAMMYNIBROS", inc = 177.5, income = "177.5MS", time = "45MINUTES", recipe = "SAMMYNIFATTINISAMMYNICAKINI" },
+		{ k = "cabin",          name = "CABINBROS",   inc = 205,   income = "205MS",   time = "1HOUR",     recipe = "LIONELLOCASARELLOBEARITOCABINITO" },
+		{ k = "scary",          name = "SCARYBROS",   inc = 230,   income = "230MS",   time = "1HOUR",     recipe = "FISHINOCLOWNINOSCARINOCROWINO" },
+	}
 
-	fact("11MS", "noobini bros income|noobinibros income")
-	fact("61.5MS", "spinny bros income|spinnybros income")
-	fact("64MS", "tang bros income|tangbros income")
-	fact("82.5MS", "nacho bros income|nachobros income")
-	fact("94MS", "tic bros income|tictacbros income|tictac bros income")
-	fact("110MS", "scorpi bros income|scorpibros income")
-	fact("145MS", "machine bros income|machinebros income")
-	fact("177.5MS", "sammyni bros income|sammnibros income|sammyni bros income")
-	fact("205MS", "cabin bros income|cabinbros income")
-	fact("230MS", "scary bros income|scarybros income")
+	-- Ranking by income (1 = best), used by matchRanked for "second best bros brainrot"
+	local BROS_RANKING = {}
+	do
+		local tmp = {}
+		for _, b in ipairs(BROS) do tmp[#tmp + 1] = b end
+		table.sort(tmp, function(a, b) return a.inc > b.inc end)
+		for i, b in ipairs(tmp) do BROS_RANKING[i] = b.name end
+	end
 
-	-- Best/worst in Bros Machine
+	-- Builds aliases "<word> bros <suffix>" / "<word>bros <suffix>"; "@" in a suffix = full name position
+	local function brosAliases(k, suffixes)
+		local t = {}
+		for w in k:gmatch("[^|]+") do
+			for _, n in ipairs({ w .. " bros", w .. "bros" }) do
+				for sfx in suffixes:gmatch("[^|]+") do
+					if sfx:find("@", 1, true) then
+						t[#t + 1] = (sfx:gsub("@", n))
+					else
+						t[#t + 1] = n .. " " .. sfx
+					end
+				end
+			end
+		end
+		return table.concat(t, "|")
+	end
+
+	for _, b in ipairs(BROS) do
+		fact(b.name, brosAliases(b.k, "@"))
+		fact(b.income, brosAliases(b.k, "income|@ income per second|how much does @ make|how much money does @ make"))
+		fact(b.recipe, brosAliases(b.k, "recipe|craft|craft recipe|ingredients|how to craft @|how to make @|how do i craft @|how do you craft @"))
+		fact("SECRET", brosAliases(b.k, "rarity"))
+		if b.time then fact(b.time, brosAliases(b.k, "craft time|crafting time|how long to craft @|how long does @ take")) end
+		if b.cost then fact(b.cost, brosAliases(b.k, "cost|price|how much does @ cost")) end
+	end
+
+	-- Admin Abuse exclusives inside Bros Machine (limited stock)
+	local BROS_ADMIN = {
+		{ n = "dragon cannelloni",   name = "DRAGONCANNELLONI",   income = "250MS", stock = "100", rarity = "SECRET", recipe = "GARAMAANDMADUNDUNGLASECRETCOMBINASION" },
+		{ n = "strawberry elephant", name = "STRAWBERRYELEPHANT", income = "750MS", stock = "1",   rarity = "OG",     recipe = "DRACULINOARCABROSPOLAROIDINIORCHIDOX" },
+		{ n = "meowl",               name = "MEOWL",              income = "600MS", stock = "2",   rarity = "OG",     recipe = "PLANTBROSCOLACAT" },
+		{ n = "kitsune",             name = "KITSUNE",            income = "240MS", stock = "1",   rarity = "SECRET", recipe = "PAPAFRITOPUFFINMUFFIN" },
+	}
+	for _, a in ipairs(BROS_ADMIN) do
+		local n = a.n
+		fact(a.income, n .. " income|" .. n:gsub(" ", "") .. " income|how much does " .. n .. " make")
+		fact(a.recipe, n .. " recipe|how to craft " .. n .. "|" .. n .. " craft|" .. n .. " bros machine recipe|how to make " .. n)
+		fact(a.stock, n .. " stock|" .. n .. " admin abuse stock|how many " .. n .. " in stock|" .. n .. " bros machine stock")
+	end
+	fact("4", "how many admin abuse brainrots in bros machine|how many admin abuse exclusive brainrots|admin abuse exclusives bros machine count")
+	fact("DRAGONCANNELLONI", "admin abuse brainrot bros machine|admin exclusive bros machine")
+	fact("STRAWBERRYELEPHANT", "best admin abuse brainrot in bros machine|best admin abuse bros machine brainrot|best admin exclusive bros machine")
+	fact("ORCHIDOX", "strawberry elephant recipe replaced cerberus egg|what replaced cerberus egg|cerberus egg replaced by")
+
+	-- Bros trivia
 	fact("SCARYBROS", "best brainrot in bros machine|highest income bros machine|most valuable bros brainrot|top bros brainrot|rarest bros brainrot|strongest bros brainrot")
-	fact("NOOBINIBROS", "worst brainrot in bros machine|cheapest bros brainrot|lowest income bros machine|least valuable bros brainrot|weakest bros brainrot")
+	fact("TIMMYBROS", "worst brainrot in bros machine|cheapest bros brainrot|lowest income bros machine|least valuable bros brainrot|weakest bros brainrot")
+	fact("BIRDBROS", "newest bros brainrot|new bros brainrot|latest bros brainrot|replacement of myth bros|myth bros replacement|what replaced myth bros")
+	fact("BALLBROS", "most profit craft|most profitable craft|best profit craft|highest profit craft|craft with most profit|first bros brainrot that requires a dlc|first bros that needs a dlc brainrot")
+	fact("MYTHBROS", "scrapped bros|scrapped bros brainrot|myth bros|mythbros")
+	fact("WIKIAN", "who had the idea of myth bros|myth bros idea|myth bros made by|who suggested myth bros")
+	fact("COBRAGELATO", "same stats as bird bros|bird bros same stats")
+	fact("BIRDBROS", "same stats as cobra gelato|cobra gelato same stats")
 
-	-- Admin Abuse exclusives inside Bros Machine
-	fact("DRAGONCANNELLONI", "admin abuse brainrot bros machine|dragon cannelloni income|admin exclusive bros machine")
-	fact("250MS", "dragon cannelloni income|dragoncannelloni income")
-	fact("750MS", "strawberry elephant income|strawberryelephant income")
-
-	-- Craft recipes — notable ones
-	fact("NOOBINIPIZZANININOOBINISANTANINI", "noobini bros recipe|how to craft noobini bros|noobini bros craft")
-	fact("LAFUSEMACHINELACRAFTMACHINE", "machine bros recipe|how to craft machine bros|machine bros craft")
-	fact("DRACULINOARCABROS", "strawberry elephant recipe|how to craft strawberry elephant|strawberry elephant craft")
-	fact("GARAMADUNDUNGLASET COMBINASION", "dragon cannelloni recipe|how to craft dragon cannelloni|dragon cannelloni craft")
-
-	-- Craft times
-	fact("5MINUTES", "noobini bros craft time")
-	fact("15MINUTES", "spinny bros craft time|tang bros craft time")
-	fact("30MINUTES", "nacho bros craft time|tic bros craft time|scorpi bros craft time")
-	fact("45MINUTES", "machine bros craft time|sammyni bros craft time")
-	fact("1HOUR", "cabin bros craft time|scary bros craft time")
-
-	-- Update 75 buffs notable
+	-- Update 75 buffs/nerfs
 	fact("350MS", "plant bros income after buff|plant bros new income|plantbros buffed income")
 	fact("300MS", "polaroidini income after buff|polaroidini new income")
 	fact("250MS", "draculino income after buff|draculino new income")
+
+	-- ==================== UPDATE 76 · HACKER MUTATION (Nov 21 2026) ====================
+	fact("NOVEMBER212026", "update 76 release date|update 76 date|when was update 76 released|hacker update date|hacker mutation release date|when was hacker released|when did hacker release")
+	fact("HACKER", "update 76|update 76 name|hacker update|update 76 mutation")
+	fact("TURKEYBASE", "turkey base|turkeybase|limited base|newest limited base|thanksgiving base")
+	fact("499", "turkey base price|turkey base cost|how much is turkey base|turkey base robux")
+	fact("14DAYS", "how long is turkey base available|turkey base duration|turkey base limited time")
+	fact("HACKERWHEEL", "hacker wheel|new wheel|newest wheel|latest wheel")
+	fact("HACKERSLAP", "hacker slap|new gear|newest gear|latest gear|hacker gear")
+	fact("3.5X", "drakonite horns|drakonite horns multiplier|mazen hat|mazen hat multiplier|nachito bear|nachito bear multiplier|update 76 trait multiplier|new cc trait multiplier")
+	fact("DRAKONITEHORNSMAZENHATNACHITOBEAR", "update 76 traits|new cc traits update 76|update 76 cc traits")
+
+	-- Kitsune
+	fact("KITSUNE", "kitsune|fox brainrot|first fox brainrot|this isnt grow a garden|newest dlc brainrot|new dlc brainrot|latest dlc brainrot|third best dlc|third best dlc brainrot|3rd best dlc brainrot")
+	fact("240B", "kitsune cost|kitsune price")
+	fact("SECRET", "kitsune rarity")
+	fact("JAPANESEFOLKLORE", "kitsune based on|kitsune origin|where is kitsune from|kitsune mythology")
+	fact("NOVEMBER242026", "kitsune recipe date|when was kitsune recipe added|when did sammy do kitsune recipe")
+	fact("OPSECRET002", "kitsune dlc name|kitsune dlc code name")
+	fact("POLAROIDINI", "second best dlc|second best dlc brainrot|2nd best dlc brainrot")
+
+	-- Papafrito
+	fact("PAPAFRITO", "papafrito|papa frito|beaver|beaver brainrot|third beaver brainrot|fries beaver|mustard or ketchup|second fries brainrot")
+	fact("105MS", "papafrito income|papa frito income")
+	fact("42.5B", "papafrito cost|papafrito price|papa frito cost")
+	fact("SECRET", "papafrito rarity")
+	fact("BANDITOBOBRITTO", "first beaver brainrot")
+	fact("BEAVOPOTTO", "second beaver brainrot")
+	fact("BURGUROANDFRYURO", "first fries brainrot")
+	fact("BEARITOCABINITO", "same stats as papafrito|papafrito same stats")
+	fact("OP001", "papafrito dlc name")
+
+	-- Puffin Muffin
+	fact("PUFFINMUFFIN", "puffin muffin|puffinmuffin|best brainrot god|new best brainrot god|top brainrot god|strongest brainrot god|first muffin brainrot|muffin brainrot|newest dlc brainrot god|best dlc brainrot god")
+	fact("324.5KS", "puffin muffin income|puffinmuffin income")
+	fact("78.5M", "puffin muffin cost|puffin muffin price")
+	fact("BRAINROTGOD", "puffin muffin rarity")
+	fact("MORTARUGA", "previous best brainrot god|brainrot god surpassed by puffin muffin|old best brainrot god")
+	fact("DIAMOND", "puffin muffin 1 of 1|puffin muffin 1of1|1 of 1 puffin muffin")
+	fact("RARE005", "puffin muffin dlc name")
+
+	-- ==================== UPDATE 77 · KEYMAN RITUAL (Nov 28 2026) ====================
+	fact("NOVEMBER282026", "update 77 release date|update 77 date|when was update 77 released|keyman ritual release date|when was keyman released|when did keyman release")
+	fact("KEYMAN", "update 77|update 77 name|keyman|key man|brainrot used in key ritual|brainrot needed for keyman ritual|keyman ritual ingredient|living key brainrot")
+	fact("2.4MS", "keyman income")
+	fact("590M", "keyman cost|keyman price")
+	fact("JUPITER2011", "keyman inspired by|keyman meme|keyman based on|jupiter incident")
+	fact("GELATINAVOLATINA", "same stats as keyman|keyman same stats")
+	fact("LOSKEYMEN", "los keymen|loskeymen|keyman ritual brainrot|keyman ritual reward|brainrot from keyman ritual|key ritual brainrot|brainrot from key ritual|new ritual brainrot|newest ritual brainrot|second ritual requiring a limited brainrot")
+	fact("7.75MS", "los keymen income")
+	fact("1.275B", "los keymen cost|los keymen price")
+	fact("GALAXY", "los keymen 1 of 1|los keymen 1of1|1 of 1 los keymen")
+	fact("LOSMIGATITOS", "first ritual requiring a limited brainrot|first ritual that needs a limited brainrot")
+	fact("1X1X1X1", "ritual similar to keyman ritual|keyman ritual similar to")
+	fact("KEY", "key trait|ritual key trait|new ritual trait|keyman ritual trait|trait from key ritual|trait from keyman ritual|new ritual|newest ritual|latest ritual|current ritual|ritual added in update 77")
+	fact("SARISPONGE", "sari sponge|sari sponge trait|new cc trait|newest cc trait|update 77 cc trait")
+	fact("TREECHRISTMAS", "advent calendar|new advent calendar|advent calendar name|christmas advent calendar|advent calendar theme")
+	fact("DECEMBER12026", "advent calendar start|when does advent calendar start|advent calendar date|advent calendar release date|when does the advent calendar begin")
+	fact("BIRDBROSLOSKEYMENKEYMAN", "update 77 brainrots|update 77 new brainrots|new brainrots update 77")
+	fact("TIMMYBROSBALLBROSKITSUNEPAPAFRITOPUFFINMUFFIN", "update 76 brainrots|update 76 new brainrots|new brainrots update 76")
+
+	-- ==================== MERCHSHOP DLC ====================
+	fact("PLAYSAB.COM", "dlc site|dlc website|merch site|merch website|merchshop site|real site|official merch site")
+	fact("29.99", "festive 67 price|festive 67 plush price|festive67 price")
+	fact("39.99", "boppin bunny price|boppin bunny plush price")
+	fact("50000", "festive 67 stock|festive 67 initial stock|how many festive 67 plush")
+	fact("30000", "boppin bunny stock|boppin bunny initial stock|how many boppin bunny plush")
+	local DLC_REWARDS = {
+		{ "common 001", "2XSERVERLUCK" }, { "common 002", "4XSERVERLUCK" }, { "mystery 001", "4XSERVERLUCK" },
+		{ "rare 001", "PINEAPLINO" }, { "rare 002", "LAZYDUCKY" }, { "rare 003", "TENINIBALLINI" },
+		{ "rare 004", "SLUSHIHUSKI" }, { "rare 005", "PUFFINMUFFIN" }, { "brainrot god 001", "TRALALEROBASE" },
+		{ "ultra 001", "GLOBASTEPPA" }, { "ultra 002", "RICODINERO" }, { "ultra 003", "GRABATRON" },
+		{ "ultra 004", "POLAROIDINI" }, { "secret 001", "COBRAGELATO" }, { "op 001", "PAPAFRITO" },
+		{ "op 002", "PANCAKEANDSYRUP" }, { "op 003", "ARCADRAGON" }, { "op secret 001", "ARCABROS" },
+		{ "op secret 002", "KITSUNE" },
+	}
+	for _, d in ipairs(DLC_REWARDS) do
+		fact(d[2], d[1] .. " dlc|dlc " .. d[1] .. "|" .. d[1] .. " reward|" .. d[1] .. " dlc reward")
+	end
+
+	-- ==================== MUTATION MULTIPLIERS (wiki) ====================
+	local MUT_MULTI = {
+		{ "default", "1X" }, { "gold", "1.25X" }, { "diamond", "1.5X" }, { "rainbow", "10X" },
+		{ "bloodrot", "2X" }, { "candy", "4X" }, { "lava", "6X" }, { "galaxy", "7X" },
+		{ "yin|yinyang", "7.5X" }, { "radioactive", "8.5X" }, { "cursed", "9X" }, { "divine", "10X" },
+		{ "cyber", "11X" }, { "phantom", "12X" }, { "crystal", "13X" }, { "eclipse", "14X" }, { "hacker", "15X" },
+	}
+	fact("16", "how many mutations|how many mutations are there|mutation count")
+	fact("13", "how many limited mutations|limited mutation count")
+	fact("DIVINE", "same multiplier as rainbow|mutation with same multiplier as rainbow")
+	fact("RAINBOW", "same multiplier as divine|mutation with same multiplier as divine")
+	fact("GALAXY", "last mutation activated every 3 hours|last mutation every 1 3 hours")
 
 	-- ==================== RULES ====================
 	local RULES = {}
@@ -203,7 +347,7 @@ do
 
 	local NEWW = "new|newest|latest|last|recent|newer|newly"
 
-	rule("PHOENIX", "best|top|highest|rarest|strongest|richest", "brainrot|brainrots|secret", NEWW .. "|haunted|19th|nineteenth", "machine|fuse")
+	rule("PHOENIX", "best|top|highest|rarest|strongest|richest", "brainrot|brainrots|secret", "haunted|19th|nineteenth", "machine|fuse")
 	rule("PHOENIX", "best|top|highest|rarest|strongest|richest", "brainrot|brainrots|secret", "machine|machines|fuse")
 
 	-- ================= UPDATE 70 · HALLOWEEN (wiki) =================
@@ -280,20 +424,67 @@ do
 	eventRules("NOVEMBER", "14", "2026", "SATURDAY", "bros", MACH, REL)
 	eventRules("NOVEMBER", "14", "2026", "SATURDAY", "update", "75", REL)
 
+	rule("BIRDBROS", NEWW, "bros", "brainrot|brainrots|secret")
 	rule("BROSMACHINE", NEWW, MACH)
-	rule("BROSMACHINE", "75|seventyfive|seventy five", "update")
+	rule("BROSMACHINE", "75|seventyfive", "update")
 	rule("BROSMACHINE", NEWW, "bros", MACH)
 	rule("HAUNTEDFUSE", "bros", MACH, PREVW .. "|" .. "before|prior|last")
 	rule("CHRISTMASFUSE", "bros", MACH, NEXTW)
 	rule("SCARYBROS", BESTW, "brainrot|brainrots|secret", "bros", MACH)
-	rule("NOOBINIBROS", WORSTW, "brainrot|brainrots|secret", "bros", MACH)
-	rule("10", "how", "many", "brainrot|brainrots|secret", "bros", MACH)
+	rule("SCARYBROS", BESTW, BRAINW, NEWW, MACH) -- newest machine = Bros Machine
+	rule("TIMMYBROS", WORSTW, "brainrot|brainrots|secret", "bros", MACH)
+	rule("13", "how", "many", "brainrot|brainrots|secret", "bros", MACH)
+	rule("13", "how", "many", "bros", "there|total|machine|brainrots|brainrot")
+	rule("SCARYBROS", BESTW, "income|money|valuable|profit", "bros", MACH)
+	rule("TIMMYBROS", WORSTW, "income|money|valuable|profit", "bros", MACH)
 	rule("NOVEMBER142026", "when", "bros", MACH, REL)
+	rule("CUPIDSMACHINE", "bros", MACH, "appearance|looks|look|same|similar|like")
+	rule("4", "how", "many", "admin", "abuse", "bros|machine")
+	rule("STRAWBERRYELEPHANT", BESTW, "admin", "abuse", "bros", "machine|brainrot|brainrots|exclusive")
+	rule("STRAWBERRYELEPHANT", BESTW, "admin", "abuse", "bros")
 
-	-- Bros Machine craft: notable rules
-	rule("NOOBINIPIZZANININOOBINISANTANINI", "craft|recipe|make|how", "noobini", "bros")
-	rule("DRACULINOARCABROS", "craft|recipe|make|how", "strawberry", "elephant", "bros", MACH)
-	rule("LAFUSEMACHINELACRAFTMACHINE", "craft|recipe|make|how", "machine", "bros")
+	-- Per-brainrot Bros rules (generated). Order matters for ties: income > cost > time > recipe.
+	local BINC   = "income|earn|earns|generate|generates|generation|production|produce|produces"
+	local BMAKE  = "make|makes|earn|earns|generate|generates|income|produce|produces"
+	local BCRAFT = "craft|crafting|recipe|make|ingredients|ingredient|need|needed|requires|required"
+	local BCOST  = "cost|costs|price|worth|buy"
+	local BTIME1 = "craft|crafting|crafted|make|making|long"
+	local BTIME2 = "time|long|minutes|minute|hours|hour|takes|take|duration"
+	for _, b in ipairs(BROS) do
+		rule(b.income, b.k, "bros", BINC)
+		rule(b.income, b.k, "bros", "much|many", BMAKE)
+		if b.cost then
+			rule(b.cost, b.k, "bros", BCOST)
+			rule(b.cost, b.k, "bros", "much", BCOST)
+		end
+		if b.time then rule(b.time, b.k, "bros", BTIME1, BTIME2) end
+		rule(b.recipe, b.k, "bros", BCRAFT)
+		rule(b.recipe, b.k, "bros", "how", "craft|crafting|make|making|get|obtain")
+		rule("SECRET", b.k, "bros", "rarity")
+	end
+
+	-- Admin Abuse exclusives: recipe / stock / income rules
+	local unpackA = table.unpack or unpack
+	for _, a in ipairs(BROS_ADMIN) do
+		local words = {}
+		for w in a.n:gmatch("%S+") do words[#words + 1] = w end
+		local function withTail(...)
+			local g = { unpackA(words) }
+			for _, x in ipairs({ ... }) do g[#g + 1] = x end
+			return unpackA(g)
+		end
+		rule(a.income, withTail("much", BMAKE))
+		rule(a.stock, withTail("stock|stocks|limited|copies"))
+		rule(a.recipe, withTail(BCRAFT))
+		rule(a.recipe, withTail("how", "craft|crafting|make|making"))
+	end
+
+	-- Myth Bros / Bird Bros / Ball Bros trivia
+	rule("MYTHBROS", "scrapped|scrap|cancelled|canceled|removed", "bros")
+	rule("BIRDBROS", "replaced|replacement|replace|replaces", "myth")
+	rule("WIKIAN", "myth", "idea|suggested|proposed|suggest|thought")
+	rule("BALLBROS", "most|best|highest|biggest|top", "profit|profitable")
+	rule("BALLBROS", "first|1st", "bros", "dlc", "require|requires|required|need|needs|needed|uses|use|craft|crafted")
 
 	-- ============ FUSE MACHINE RULES (kept from original) ============
 	eventRules("AUGUST", "1", "2025", "FRIDAY", "fuse", MACH, F25, REL)
@@ -315,8 +506,13 @@ do
 	rule("KETUPATBROS", "ginger|gerat|kepat", "combination|special|combo|fuse|fusing|fused|made|get|gets|obtain|result|combine|combined|create|created|mix|mixed|into")
 	rule("LOSSWEETHEARTS", "tralaleritos|tralaleritas|hotspot|heart", "combination|special|combo|fuse|fusing|fused|made|get|gets|obtain|result|combine|combined|create|created|mix|mixed|into")
 
-	rule("REAPERBASE", NEWW, "base|bases")
-	rule("REAPERBASE", "robux", "base|bases")
+	rule("1OF1", NEWW, "base|bases", "skin|skins")
+	rule("TURKEYBASE", NEWW, "base|bases")
+	rule("TURKEYBASE", "robux", "base|bases")
+	rule("TURKEYBASE", "limited", "base|bases")
+	rule("TURKEYBASE", "thanksgiving|turkey", "base|bases")
+	rule("499", "turkey", "base|bases", "cost|costs|price|robux|much")
+	rule("14DAYS", "turkey", "base|bases", "long|days|time|available|limited")
 
 	rule(function() return tostring(#MACHINES) end, "how", "many", "machines|machine")
 
@@ -342,13 +538,13 @@ do
 	rule("ARCABROS", NEWW, BESTDLCW, DLCW, BRAINW)
 	rule("ARCABROS", NEWW, BESTDLCW, DLCW)
 
-	rule("SLUSHIHUSKI", NEWW, DLCW, "god|brainrot god")
-	rule("SLUSHIHUSKI", NEWW, DLCW, "brainrot|brainrots")
-	rule("SLUSHIHUSKI", NEWW .. "|latest|recent", DLCW)
+	rule("PUFFINMUFFIN", NEWW, DLCW, "god|gods")
+	rule("KITSUNE", NEWW, DLCW, "brainrot|brainrots")
+	rule("KITSUNE", NEWW .. "|latest|recent", DLCW)
 	rule("SLUSHIHUSKI", "first|1st", "husky|huskies", BRAINW)
 	rule("SLUSHIHUSKI", "first|1st", "husky|huskies")
 
-	rule("COBRAGELATO", NEWW, DLCW, "secret|secrets")
+	rule("KITSUNE", NEWW, DLCW, "secret|secrets")
 	rule("COBRAGELATO", "first|1st", "cobra", BRAINW)
 	rule("COBRAGELATO", "first|1st", "cobra")
 	rule("COBRAGELATO", "serpent|snake|gelato|ice cream|dessert", DLCW, BRAINW)
@@ -361,6 +557,75 @@ do
 	rule("PANCAKEANDSYRUP", "arca bros", "code|codes|redeem|redeemed")
 	rule("PANCAKEANDSYRUP", "first|1st", "minifigure|minifigures|figure|figures", DLCW, "rarest|best|secret")
 
+	-- ==================== UPDATE 76 / 77 RULES ====================
+	eventRules("NOVEMBER", "21", "2026", "SATURDAY", "update", "76", REL)
+	eventRules("NOVEMBER", "21", "2026", "SATURDAY", "hacker", "update|wheel|slap|gear", REL)
+	eventRules("NOVEMBER", "28", "2026", "SATURDAY", "update", "77", REL)
+	eventRules("NOVEMBER", "28", "2026", "SATURDAY", "keyman|keymen|key", "ritual|brainrot", REL)
+	eventRules("NOVEMBER", "28", "2026", "SATURDAY", "bird", "bros", REL)
+	eventRules("NOVEMBER", "24", "2026", "TUESDAY", "kitsune", "recipe|craft|machine")
+	eventRules("DECEMBER", "1", "2026", "TUESDAY", "advent", "calendar|begin|begins|start|starts|starting|open|opens|released|release")
+	rule("HACKER", "update", "76|seventysix")
+	rule("KEYMAN", "update", "77|seventyseven")
+
+	-- Keyman ritual (registered in tie-break order)
+	rule("KEY", "key|keyman", "ritual", "trait|traits")
+	rule("KEY", NEWW, "ritual", "trait|traits")
+	rule("LOSKEYMEN", NEWW, "ritual", "brainrot|brainrots|reward")
+	rule("KEYMAN", "used|use|need|needed|required|requires|sacrifice|ingredient", "ritual", "key|keyman|keymen", "brainrot|brainrots|what|which")
+	rule("KEYMAN", "used|use|need|needed|required|requires|sacrifice|ingredient", "ritual", "key|keyman|keymen")
+	rule("LOSKEYMEN", "keyman|key", "ritual", "brainrot|reward|get|gives|give|spawn|spawns|obtain")
+	rule("KEY", NEWW, "ritual|rituals")
+	rule("LOSMIGATITOS", "first|1st", "ritual", "limited")
+	rule("LOSKEYMEN", "second|2nd", "ritual", "limited")
+	rule("JUPITER2011", "keyman", "inspired|based|meme|memes|inspiration")
+	rule("GALAXY", "keymen", "1of1|1|one")
+	rule("DIAMOND", "puffin", "muffin", "1of1|1|one")
+	rule("SARISPONGE", NEWW, "cc", "trait|traits")
+	rule("3.5X", "drakonite|mazen|nachito", "multiplier|multi|boost|x")
+
+	-- MerchShop DLC reward names ("op secret 002 dlc" -> KITSUNE); extra group beats generic DLC rules
+	for _, d in ipairs(DLC_REWARDS) do
+		local g = {}
+		for w in d[1]:gmatch("%S+") do g[#g + 1] = w end
+		g[#g + 1] = "dlc|reward|rewards|code|merch"
+		rule(d[2], (table.unpack or unpack)(g))
+	end
+
+	-- Same-stats trivia
+	rule("GELATINAVOLATINA", "same|identical", "stats", "keyman")
+	rule("BEARITOCABINITO", "same|identical", "stats", "papafrito")
+	rule("COBRAGELATO", "same|identical", "stats", "bird")
+	rule("BIRDBROS", "same|identical", "stats", "cobra|gelato")
+
+	-- Advent calendar / gear / wheel
+	rule("TREECHRISTMAS", "advent", "calendar|name|called|theme")
+	rule("FLYINGBEE", NEWW, "bee|flying", "gear|gears")
+	rule("HACKERSLAP", NEWW, "gear|gears")
+	rule("HACKERWHEEL", NEWW .. "|hacker", "wheel")
+
+	-- Brainrot God / DLC ranking
+	rule("MORTARUGA", "previous|old|before|prior|surpassed", BESTW, "god|gods", "brainrot|brainrots")
+	rule("MORTARUGA", "previous|old|before|prior|surpassed", BESTW, "god|gods")
+	rule("PUFFINMUFFIN", BESTDLCW, DLCW, "god|gods", BRAINW)
+	rule("PUFFINMUFFIN", BESTDLCW, DLCW, "god|gods")
+	rule("PUFFINMUFFIN", BESTW, "god|gods", "brainrot|brainrots")
+	rule("PUFFINMUFFIN", "muffin|muffins", "brainrot|brainrots|first")
+	rule("KITSUNE", "third|3rd", BESTDLCW, DLCW, BRAINW)
+	rule("KITSUNE", "third|3rd", BESTDLCW, DLCW)
+	rule("POLAROIDINI", "second|2nd", BESTDLCW, DLCW, BRAINW)
+	rule("POLAROIDINI", "second|2nd", BESTDLCW, DLCW)
+	rule("KITSUNE", "fox|foxes", "brainrot|brainrots|secret")
+	rule("JAPANESEFOLKLORE", "kitsune", "based|origin|mythology|folklore|inspired|from")
+
+	-- Papafrito
+	rule("BANDITOBOBRITTO", "first|1st", "beaver")
+	rule("BEAVOPOTTO", "second|2nd", "beaver")
+	rule("PAPAFRITO", "beaver", "brainrot|brainrots|third|3rd|new|newest|latest")
+	rule("BURGUROANDFRYURO", "first|1st", "fries|fry")
+	rule("PAPAFRITO", "second|2nd", "fries|fry")
+	rule("PAPAFRITO", "mustard", "ketchup")
+
 	local MUT_DATES = {
 		{ "gold", "MAY", "31", "2025", "SATURDAY" }, { "diamond", "MAY", "31", "2025", "SATURDAY" },
 		{ "rainbow", "JUNE", "21", "2025", "SATURDAY" }, { "candy", "JULY", "5", "2025", "SATURDAY" },
@@ -369,7 +634,7 @@ do
 		{ "cursed", "JANUARY", "3", "2026", "SATURDAY" }, { "divine", "FEBRUARY", "21", "2026", "SATURDAY" },
 		{ "cyber", "APRIL", "18", "2026", "SATURDAY" }, { "phantom", "JUNE", "13", "2026", "SATURDAY" },
 		{ "crystal", "JULY", "25", "2026", "SATURDAY" }, { "eclipse", "OCTOBER", "2", "2026", "FRIDAY" },
-		{ "hacker", "NOVEMBER", "14", "2026", "SATURDAY" },
+		{ "hacker", "NOVEMBER", "21", "2026", "SATURDAY" },
 	}
 	for _, d in ipairs(MUT_DATES) do
 		eventRules(d[2], d[3], d[4], d[5], d[1], "mutation|mutations")
@@ -377,6 +642,17 @@ do
 	for _, d in ipairs(MUT_DATES) do
 		rule(d[2] .. d[3] .. d[4], d[1], "mutation|mutations", "released|release|added|made|came|date|out|introduced|created")
 	end
+
+	-- ==================== MUTATION MULTIPLIER RULES ====================
+	local MULTW = "multiplier|multipliers|multi|multiply|multiplies|boost|boosts"
+	rule("10X", "rainbow", "divine", MULTW)
+	rule("DIVINE", "same|equal|identical|share|shares|shared", MULTW, "rainbow")
+	rule("RAINBOW", "same|equal|identical|share|shares|shared", MULTW, "divine")
+	for _, m in ipairs(MUT_MULTI) do rule(m[2], m[1], MULTW) end
+	rule("HACKER", BESTW, MULTW)
+	rule("GOLD", WORSTW, MULTW)
+	rule("16", "how", "many", "mutation|mutations")
+	rule("13", "how", "many", "limited", "mutation|mutations")
 
 	rule("SPOOKY", "spooky", "lucky", "block|blocks", "rarity|rare")
 	rule("SPOOKY", "spooky", "rarity|rare")
@@ -449,8 +725,8 @@ do
 		["best looking mutation for meowl"] = "cyber",
 		["best looking mutation on meowl"] = "cyber",
 		["best merchant taco"] = "sammynitruckini",
-		["best mutation"] = "crystal", ["best mutation currently"] = "crystal",
-		["best mutation right now"] = "crystal", ["best mutation rn"] = "crystal",
+		["best mutation"] = "hacker", ["best mutation currently"] = "hacker",
+		["best mutation right now"] = "hacker", ["best mutation rn"] = "hacker",
 		["best new brainrot"] = "draculino",
 		["best reskin"] = "sammynitruckini",
 		["best reskin of sammy"] = "sammynitruckini",
@@ -532,7 +808,7 @@ do
 		["crystal mutation"] = "crystal",
 		["cupid fuse"] = "february2026",
 		["cupid machine"] = "february2026",
-		["current ritual"] = "money",
+		["current ritual"] = "key",
 		["current season"] = "autumn",
 		["cursed"] = "cursed", ["cursed mutation"] = "cursed",
 		["cyber"] = "cyber", ["cyber craft"] = "cybercraft",
@@ -640,7 +916,7 @@ do
 		["hated person"] = "secretlokii",
 		["hauntedfuse"] = "hauntedfuse",
 		["headless horseman color"] = "black",
-		["highest mutation"] = "crystal",
+		["highest mutation"] = "hacker",
 		["how many 1 of 1"] = "155",
 		["how many 1 of 1 brainrots"] = "155",
 		["how many 1 of 1 exist"] = "155",
@@ -674,15 +950,15 @@ do
 		["last fuse machine"] = "rainbowfuse",
 		["last mutation"] = "hacker",
 		["last name"] = "brakta",
-		["last ritual"] = "money",
+		["last ritual"] = "key",
 		["last taco brainrot"] = "latacocombinasion",
 		["latacocombinasion"] = "latacocombinasion",
-		["latest base"] = "emperor",
+		["latest base"] = "turkeybase",
 		["latest brainrot"] = "hydraserpent",
 		["latest craft machine"] = "cybercraft",
 		["latest fuse machine"] = "rainbowfuse",
 		["latest mutation"] = "hacker",
-		["latest ritual"] = "money",
+		["latest ritual"] = "key",
 		["latest snake brainrot"] = "hydraserpent",
 		["lava mutation"] = "lava",
 		["lavaccasaturnosaturnita"] = "lavaccasaturnosaturnita",
@@ -750,17 +1026,17 @@ do
 		["mythical creature"] = "hydraserpent",
 		["mythical creature brainrot"] = "hydraserpent",
 		["new 3 headed brainrot"] = "hydraserpent",
-		["new base"] = "emperor",
+		["new base"] = "turkeybase",
 		["new base skin"] = "1of1",
 		["new bee gear"] = "flyingbee",
 		["new best brainrot"] = "draculino",
 		["new best brainrot in ltm"] = "draculino",
 		["new brainrot"] = "hydraserpent",
 		["new flying bee gear"] = "flyingbee",
-		["new gear"] = "griefshield",
+		["new gear"] = "hackerslap",
 		["new mythical creature brainrot"] = "hydraserpent",
 		["new op brainrot"] = "draculino",
-		["new ritual"] = "money",
+		["new ritual"] = "key",
 		["new snake"] = "hydraserpent",
 		["new snake brainrot"] = "hydraserpent",
 		["new three headed brainrot"] = "hydraserpent",
@@ -768,13 +1044,13 @@ do
 		["new year fuse"] = "december2025",
 		["new year machine"] = "december2025",
 		["new years machine"] = "december2025",
-		["newest base"] = "emperor",
+		["newest base"] = "turkeybase",
 		["newest base skin"] = "1of1",
 		["newest brainrot"] = "hydraserpent",
 		["newest craft machine"] = "cybercraft",
 		["newest fuse machine"] = "rainbowfuse",
 		["newest mutation"] = "hacker",
-		["newest ritual"] = "money",
+		["newest ritual"] = "key",
 		["newest snake brainrot"] = "hydraserpent",
 		["next fuse machine"] = "hauntedfuse",
 		["next halloween fuse"] = "hauntedfuse",
@@ -830,7 +1106,7 @@ do
 		["rarest fuse brainrot"] = "griffin",
 		["real name"] = "sammy",
 		["recent fuse"] = "rainbowfuse",
-		["recent ritual"] = "money",
+		["recent ritual"] = "key",
 		["red"] = "red",
 		["reindeer trait"] = "reindeer",
 		["removed brainrot"] = "tungtungtungsahur",
@@ -963,7 +1239,7 @@ do
 		["todays admin abuse brainrot"] = "HEADLESSHORSEMAN",
 		["toilet color"] = "white",
 		["tombstone trait"] = "riptombstone",
-		["top mutation"] = "crystal",
+		["top mutation"] = "hacker",
 		["top taco merchant"] = "sammynitruckini",
 		["total strawberry elephant exist"] = "2348",
 		["trade machine"] = "february2026",
@@ -999,7 +1275,7 @@ do
 		["what is my favorite number"] = "67",
 		["what is my last name"] = "brakta",
 		["what is next fuse machine"] = "hauntedfuse",
-		["what is the best mutation"] = "crystal",
+		["what is the best mutation"] = "hacker",
 		["what season are we in"] = "autumn",
 		["what season is it"] = "autumn",
 		["when did headless horseman release"] = "february2026",
@@ -1078,11 +1354,11 @@ do
 
 		["slushi huski"] = "slushihuski",
 		["slushihuski"] = "slushihuski",
-		["new dlc brainrot god"] = "slushihuski",
-		["newest dlc brainrot god"] = "slushihuski",
-		["latest dlc brainrot god"] = "slushihuski",
-		["new dlc god"] = "slushihuski",
-		["newest dlc god"] = "slushihuski",
+		["new dlc brainrot god"] = "puffinmuffin",
+		["newest dlc brainrot god"] = "puffinmuffin",
+		["latest dlc brainrot god"] = "puffinmuffin",
+		["new dlc god"] = "puffinmuffin",
+		["newest dlc god"] = "puffinmuffin",
 		["first husky brainrot"] = "slushihuski",
 		["husky brainrot"] = "slushihuski",
 		["slushi huski rarity"] = "brainrotgod",
@@ -1094,9 +1370,9 @@ do
 
 		["cobra gelato"] = "cobragelato",
 		["cobragelato"] = "cobragelato",
-		["new dlc secret"] = "cobragelato",
-		["newest dlc secret brainrot"] = "cobragelato",
-		["latest dlc secret"] = "cobragelato",
+		["new dlc secret"] = "kitsune",
+		["newest dlc secret brainrot"] = "kitsune",
+		["latest dlc secret"] = "kitsune",
 		["cobra brainrot"] = "cobragelato",
 		["gelato brainrot"] = "cobragelato",
 		["cobra gelato rarity"] = "secret",
@@ -1170,13 +1446,13 @@ do
 
 		-- Best/worst bros brainrot
 		["best brainrot in bros machine"] = "scarybros",
-		["worst brainrot in bros machine"] = "noobinibros",
-		["cheapest brainrot in bros machine"] = "noobinibros",
+		["worst brainrot in bros machine"] = "timmybros",
+		["cheapest brainrot in bros machine"] = "timmybros",
 		["highest income bros"] = "scarybros",
 		["top brainrot bros machine"] = "scarybros",
 		["rarest brainrot bros machine"] = "scarybros",
 		["best bros brainrot"] = "scarybros",
-		["worst bros brainrot"] = "noobinibros",
+		["worst bros brainrot"] = "timmybros",
 
 		-- Admin Abuse exclusives in Bros Machine
 		["dragon cannelloni"] = "dragoncannelloni",
@@ -1209,8 +1485,8 @@ do
 		["only machine with only bros"] = "brosmachine",
 		["machine with only bros brainrots"] = "brosmachine",
 		["second machine with only los brainrots"] = "brosmachine",
-		["how many brainrots in bros machine"] = "10",
-		["bros machine brainrot count"] = "10",
+		["how many brainrots in bros machine"] = "13",
+		["bros machine brainrot count"] = "13",
 	}
 
 	-- Inject ke INDEX
@@ -1327,7 +1603,7 @@ do
 	local RANK_FILLER    = {
 		the = true, a = true, my = true, best = true, top = true, highest = true,
 		rarest = true, strongest = true, richest = true, number = true, no = true,
-		rank = true, ranked = true, tier = true,
+		rank = true, ranked = true, tier = true, bros = true,
 	}
 
 	local function rankOf(t)
@@ -1338,11 +1614,12 @@ do
 	end
 
 	local function matchRanked(tk)
-		local hasMachine, hasBlock = false, false
+		local hasMachine, hasBlock, hasBros = false, false, false
 		for _, t in ipairs(tk) do
 			if DLC_WORDS[t] then return nil end
 			if MACHINE_WORDS[t] then hasMachine = true end
 			if BLOCK_WORDS[t] then hasBlock = true end
+			if t == "bros" then hasBros = true end
 		end
 
 		for p, t in ipairs(tk) do
@@ -1362,7 +1639,7 @@ do
 				end
 				if rank and rank <= 20 then
 					if rank == 1 and not hasMachine and not hasBlock then return nil end
-					local list = hasBlock and LUCKY_RANKING or MACHINE_RANKING
+					local list = (hasBlock and LUCKY_RANKING) or (hasBros and BROS_RANKING) or MACHINE_RANKING
 					return list[rank] or false
 				end
 			end
