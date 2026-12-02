@@ -68,7 +68,7 @@ do
 	local function lastMutation() return MUTATIONS[#MUTATIONS] end
 
 	-- ==================== FACTS ORIGINALES ====================
-	fact("SAMMY", "creator|creator name|creator real name|owner|owner real name|real name|name|my name|what is my name|whats my name|my real name|sammy real name|sammys real name|who created sab|who is the owner|who made sab|who owns sab")
+	fact("SAMMY", "creator|creator name|creator real name|owner|owner real name|real name|my name|what is my name|whats my name|my real name|sammy real name|sammys real name|who created sab|who is the owner|who made sab|who owns sab")
 	fact(function()
 		local d = os.date("*t")
 		return tostring(d.year - 2002 - (d.month < 2 and 1 or 0))
@@ -605,6 +605,9 @@ do
 	rule("TREECHRISTMAS", "advent", "calendar|name|called|theme", "!streak|streaks|reward|rewards|prize|prizes|milestone|login|brainrot|brainrots|get|claim|unlock")
 	-- recompensas del advent calendar (cambian cada año) → que responda la IA con la memoria
 	rule("__NONE__", "advent|calendar|christmas|xmas", "streak|streaks|reward|rewards|prize|prizes|milestone|login", "brainrot|brainrots|name|get|what|which|called")
+
+	-- "new/newest secret brainrot" cambia con cada update → que lo conteste Animals (datos del juego en vivo)
+	rule("__NONE__", "new|newest|latest|recent|newer|newly", "brainrot|brainrots|secret|secrets|og|mythic|legendary|epic|rare", "!first|1st|original|oldest|bros|machine|fuse|dlc|mutation|update|event|snake|headed|three|3|ltm|creature|mythical|halloween|spooky")
 
 	-- ================= NAVIDAD =================
 	rule("25", "christmas|xmas", "day|number")
