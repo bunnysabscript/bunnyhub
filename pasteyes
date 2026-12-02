@@ -21,11 +21,19 @@ do
 		colour = "color", colours = "color", colors = "color",
 		rn = "now", u = "you", ur = "your", r = "are", pls = "please", plz = "please", wat = "what", wht = "what",
 		wut = "what", whta = "what", waht = "what", tha = "the", teh = "the", hte = "the", thats = "that", im = "i",
+		hw = "how", hwo = "how", ho = "how", wher = "where", whre = "where", wehre = "where", liv = "live", lvie = "live",
+		nmae = "name", naem = "name", anme = "name", mane = "name", nam = "name", ma = "my", mi = "my", yo = "you",
+		wats = "whats", wuts = "whats", wht = "what", favorit = "favorite", fave = "favorite", fav = "favorite",
+		colr = "color", clor = "color", ag = "age", oldd = "old", whats = "whats", repeat_ = "repeat",
 	}
 	local ORDINALS, NUMBER_WORDS = {}, { one = 1, two = 2, three = 3, four = 4, five = 5, six = 6, seven = 7, eight = 8, nine = 9, ten = 10 }
 	for i, w in ipairs({ "first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth",
 		"eleventh", "twelfth", "thirteenth", "fourteenth", "fifteenth", "sixteenth", "seventeenth", "eighteenth",
 		"nineteenth", "twentieth" }) do ORDINALS[w] = i end
+	local NUMW = { zero = 0, one = 1, two = 2, three = 3, four = 4, five = 5, six = 6, seven = 7, eight = 8, nine = 9,
+		ten = 10, eleven = 11, twelve = 12, thirteen = 13, fourteen = 14, fifteen = 15, sixteen = 16, seventeen = 17,
+		eighteen = 18, nineteen = 19, twenty = 20, thirty = 30, forty = 40, fifty = 50, sixty = 60, seventy = 70,
+		eighty = 80, ninety = 90, hundred = 100, thousand = 1000 }
 	local LAST_WORDS = { last = true, latest = true, newest = true, final = true, new = true, newer = true, recent = true }
 
 	local MACHINES = {
@@ -640,6 +648,69 @@ do
 		return tostring(d.year - 2002 - (before and 1 or 0))
 	end, "age", "how|my|i|sammy", "!brainrot|brainrots|game|sab|server|account")
 	rule("CARNEASADA", "taco|tacos", "like|likes|favorite|love|loves|kind|type|prefer|eat", "!brainrot|brainrots|merchant|truck|block|lucky|tuesday|combination|combinasion")
+
+	-- ================= ADIVINANZAS CLÁSICAS (por si Sammy pone un riddle "de verdad") =================
+	local function classic(...)
+		local args = { ... }
+		args[#args + 1] = "!brainrot|brainrots|sab|mutation|mutations|machine|update|robux|code|game|my|sammy|sammys|fuse|base|event"
+		local up = table.unpack or unpack
+		rule(up(args))
+		RULES[#RULES].free = true -- sin chequeo de "tipo de respuesta" (son acertijos, no preguntas de datos)
+	end
+	classic("PIANO", "keys|key", "open|unlock", "lock|locks|door|doors")
+	classic("KEYBOARD", "keys|key", "space", "room|enter")
+	classic("EGG", "broken|break", "before", "use|eat|cook")
+	classic("CLOCK", "hands|hand", "clap|cant|can't|cannot")
+	classic("CLOCK", "face", "hands|hand")
+	classic("TOWEL", "wetter|wet", "dries|dry|drying")
+	classic("FUTURE", "always", "coming|ahead", "never|arrives|arrive")
+	classic("TOMORROW", "always", "coming", "never", "arrives|arrive|comes|here")
+	classic("HOLE", "more", "take|takes|away|remove", "bigger|larger")
+	classic("FOOTSTEPS", "more", "take", "leave|behind")
+	classic("SECRET", "share|tell", "dont|don't|not|no", "have|longer")
+	classic("NAME", "belongs", "you", "others|other|people", "use|more")
+	classic("SILENCE", "say|said|speak|name", "break|breaks|broken|gone")
+	classic("CANDLE", "tall", "young", "short|shorter", "old|older")
+	classic("PENCIL", "tall", "young", "short|shorter", "old|older", "lead|write")
+	classic("STAMP", "travel|travels", "world", "corner|corners")
+	classic("MAP", "cities|city", "houses|house|buildings")
+	classic("ECHO", "speak|talk", "mouth", "hear|ears")
+	classic("SHADOW", "follow|follows", "light|sun", "disappear|dark|night")
+	classic("TEAPOT", "begins|starts", "t", "ends|end")
+	classic("ENVELOPE", "begins|starts", "e", "ends|end", "letter")
+	classic("SPONGE", "full", "holes", "water|hold|holds")
+	classic("ICE", "water", "dies|die|melts|melt", "born|made")
+	classic("ICICLE", "grows|grow", "upside", "down")
+	classic("BOTTLE", "neck", "head|no head")
+	classic("NEEDLE", "eye", "see|cant|cannot")
+	classic("RIVER", "mouth|bed", "never|doesnt|does not", "eats|sleeps|talks")
+	classic("PROMISE", "broken|break", "never", "touch|held|holding|seen")
+	classic("AGE", "goes|go|going", "up", "never", "down")
+	classic("BREATH", "light", "feather", "hold|holding")
+	classic("COLD", "catch", "throw|cant|cannot")
+	classic("WRONG", "spelled|spell", "wrong", "dictionary|always|every")
+	classic("YOUR", "you", "word", "letters", "five|5")
+	classic("SHORT", "word", "shorter", "add|adding|letters")
+	classic("NOTHING", "rich", "poor", "need|needs", "eat|die")
+	classic("DARKNESS", "more", "less", "see")
+	classic("STAIRS", "goes|go", "up", "down", "move|moving|without")
+	classic("GLOVE", "fingers|finger", "not", "alive|living|bones")
+	classic("COMB", "teeth", "bite")
+	classic("WATCH", "hands", "face", "wrist|wear")
+	classic("MIRROR", "reflect|reflection|copy", "everything|you", "dont|don't|no")
+	classic("FIRE", "feed|fed", "live|lives|grows", "water", "die|dies")
+	classic("BANK", "river", "money")
+	classic("POTATO", "eyes|eye", "see|cant|cannot", "grow|ground|eat")
+	classic("M", "once", "minute", "twice", "moment")
+	classic("N", "end", "rainbow")
+	classic("R", "middle", "march|april")
+	classic("E", "beginning", "eternity", "end", "time|space")
+	classic("SEVEN", "odd", "number", "take|remove", "letter|letters", "even")
+	classic("HEAVY", "forward", "backward|backwards", "not|never")
+	classic("CORN", "ears", "hear|cant|cannot")
+	classic("TIME", "flies", "wings|without")
+	classic("WIND", "invisible|see|seen", "feel|felt", "blow|blows|trees")
+	classic("CLOUD", "fly", "wings", "cry|rain", "eyes")
 
 	-- ================= NAVIDAD =================
 	rule(function()
@@ -1665,7 +1736,7 @@ do
 		"do does did i im me you u in on at to for please guess tell say name names called call " ..
 		"sammy sammys spydersammy s be been am answer number thing one type write spell should would " ..
 		"exactly current currently now right real actual full here there know remember " ..
-		"can could tell give show riddle question quick hey guys ok okay so well how much many ever have has got"):gmatch("%S+") do FILLER[w] = true end
+		"can could tell give show riddle question quick hey guys ok okay so well how much many ever have has got repeat"):gmatch("%S+") do FILLER[w] = true end
 	for w in ("and plus then also with"):gmatch("%S+") do CONNECTOR[w] = true end
 	local PERSONAL_ANS = {}
 	for w in ("SAMMY SPYDERSAMMY YOUTUBE NOVA ROCKY SAMUEL FEBRUARY 2002 ALGERIA SAOPAULO BRAZIL BRAZILIAN BLUE PIZZA " ..
@@ -1812,10 +1883,12 @@ do
 			for _, set in ipairs(ruleObj.groups) do
 				for w in pairs(set.__neg or set) do words[w] = true end
 			end
-			for _, t in ipairs(tk) do
-				if TYPEWORDS[t] and not words[t] then return nil end -- "how much does <highest multiplier> COST" ≠ HACKER
+			if not ruleObj.free then
+				for _, t in ipairs(tk) do
+					if TYPEWORDS[t] and not words[t] then return nil end -- "how much does <highest multiplier> COST" ≠ HACKER
+				end
+				if not typeOk(tk, ruled) then return nil end
 			end
-			if not typeOk(tk, ruled) then return nil end
 			return string.rep(ruled, tailRepeat(tk))
 		end
 
@@ -1942,6 +2015,148 @@ do
 		return nil
 	end
 
+
+	-- ==================== CONOCIMIENTO GENERAL (fechas, calendario, abecedario) ====================
+	local WEEKDAYS = { "SUNDAY", "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY" }
+	local MONTHS_U = { "JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER" }
+	local function noon(y, m, d) return os.time({ year = y, month = m, day = d, hour = 12 }) end
+	local function daysIn(m, y) return tonumber(os.date("%d", noon(y + (m == 12 and 1 or 0), (m % 12) + 1, 1) - 86400)) end
+	local function idxOf(list, w)
+		w = tostring(w or ""):upper()
+		for i, v in ipairs(list) do if v == w then return i end end
+	end
+	local function ordinalOf(t)
+		local n = t:match("^(%d+)[snrt][tdh]$") or t:match("^(%d+)$")
+		if n then return tonumber(n) end
+		return ORDINALS[t]
+	end
+	local function daysUntil(m, d)
+		local now = os.date("*t")
+		local today = noon(now.year, now.month, now.day)
+		local tgt = noon(now.year, m, d)
+		if tgt < today then tgt = noon(now.year + 1, m, d) end
+		return tostring(math.floor((tgt - today) / 86400 + 0.5))
+	end
+	local HOLIDAYS = {
+		{ "christmas|xmas", 12, 25 }, { "new year|new years|newyear|new year's", 1, 1 }, { "halloween", 10, 31 },
+		{ "valentine|valentines|valentine's", 2, 14 }, { "my birthday|sammy birthday|sammys birthday|your birthday", 2, 24 },
+		{ "christmas eve", 12, 24 }, { "new years eve|new year eve", 12, 31 },
+	}
+	local UNITS = {
+		["days week"] = 7, ["months year"] = 12, ["weeks year"] = 52, ["hours day"] = 24, ["minutes hour"] = 60,
+		["seconds minute"] = 60, ["minutes day"] = 1440, ["hours week"] = 168, ["seconds hour"] = 3600,
+		["letters alphabet"] = 26, ["days weekend"] = 2, ["years decade"] = 10, ["years century"] = 100,
+		["sides triangle"] = 3, ["sides square"] = 4, ["sides hexagon"] = 6, ["sides pentagon"] = 5, ["sides octagon"] = 8,
+		["legs spider"] = 8, ["seasons year"] = 4, ["continents world"] = 7, ["planets solar system"] = 8,
+	}
+	local function solveGK(text)
+		local low = " " .. tostring(text or ""):lower():gsub("[^%w%s']", " "):gsub("%s+", " ") .. " "
+		local tk = tokenize(text)
+		local has = {}
+		for _, t in ipairs(tk) do has[t] = true end
+		local now = os.date("*t")
+		-- si la pregunta pide OTRA cosa sobre el dato ("today spelled backwards", "current month COST") no es para aquí
+		for _, t in ipairs(tk) do
+			if OPWORDS[t] and not ((t == "letter" or t == "letters") and has.alphabet) then return nil end
+			if ({ cost = 1, costs = 1, price = 1, worth = 1, robux = 1, rarity = 1, rare = 1, color = 1, made = 1, creator = 1,
+				spelled = 1, spell = 1, name = 1, brainrot = 1, brainrots = 1, mutation = 1, update = 1 })[t] then return nil end
+		end
+
+		-- "how many days until christmas / new year / my birthday"
+		if has.days and (has["until"] or has.till or has.til or has.before or has.left or has.away) then
+			for _, h in ipairs(HOLIDAYS) do
+				for alias in h[1]:gmatch("[^|]+") do
+					if low:find(" " .. alias .. " ", 1, true) then
+						-- el más largo gana ("christmas eve" antes que "christmas")
+						local best = h
+						for _, h2 in ipairs(HOLIDAYS) do
+							for a2 in h2[1]:gmatch("[^|]+") do
+								if #a2 > #alias and a2:find(alias, 1, true) and low:find(" " .. a2 .. " ", 1, true) then best = h2 end
+							end
+						end
+						return daysUntil(best[2], best[3])
+					end
+				end
+			end
+		end
+
+		-- "what day is tomorrow / was yesterday / is it today"
+		if has.day and not has.number and not has.month and not has.date then
+			local off
+			if has.tomorrow then off = 1 elseif has.yesterday then off = -1 elseif has.today and not has.week then off = 0 end
+			if has["after"] and has.tomorrow then off = 2 end
+			if has["before"] and has.yesterday then off = -2 end
+			if off then
+				local wd = os.date("*t", noon(now.year, now.month, now.day) + off * 86400).wday
+				return WEEKDAYS[wd]
+			end
+		end
+		if (has.month) and (has.it or has.now or has.current or has.this) and not has.day and not has.days and #tk <= 6 then
+			return MONTHS_U[now.month]
+		end
+
+		-- "how many days are in december / a year / february"
+		if has.how and has.many then
+			if has.days then
+				for i, m in ipairs(MONTHS_U) do
+					if has[m:lower()] then return tostring(daysIn(i, now.year)) end
+				end
+				if has.year and not has.week then
+					local y = now.year
+					return tostring((y % 4 == 0 and (y % 100 ~= 0 or y % 400 == 0)) and 366 or 365)
+				end
+			end
+			for k, v in pairs(UNITS) do
+				local a, b = k:match("^(%S+) (.+)$")
+				local ok = has[a] or has[a:gsub("s$", "")]
+				for w in b:gmatch("%S+") do if not has[w] then ok = false end end
+				if ok then return tostring(v) end
+			end
+		end
+
+		-- abecedario: "5th letter of the alphabet", "first/last letter of the alphabet", "letter after c"
+		if has.alphabet and (has.letter or has.letters) then
+			if has.last then return "Z" end
+			for _, t in ipairs(tk) do
+				local n = ordinalOf(t)
+				if n and n >= 1 and n <= 26 and t ~= "26" then return string.char(64 + n) end
+			end
+		end
+		do
+			local L = low:match(" letter after (%a) ") or low:match(" letter comes after (%a) ")
+			if L then local c = L:upper():byte() if c < 90 then return string.char(c + 1) end end
+			L = low:match(" letter before (%a) ") or low:match(" letter comes before (%a) ")
+			if L then local c = L:upper():byte() if c > 65 then return string.char(c - 1) end end
+		end
+
+		-- días y meses en orden: "what comes after monday", "3rd month of the year", "month before march"
+		for _, pair in ipairs({ { WEEKDAYS, "day" }, { MONTHS_U, "month" } }) do
+			local list = pair[1]
+			for i, name in ipairs(list) do
+				local nl = name:lower()
+				if has[nl] then
+					if has["after"] or has.next or has.following then return list[(i % #list) + 1] end
+					if has.before or has.previous or has.prior then return list[((i - 2) % #list) + 1] end
+				end
+			end
+		end
+		if has.month and (has.year or has.calendar) then
+			if has.last or has.final then return "DECEMBER" end
+			for _, t in ipairs(tk) do
+				local n = ordinalOf(t)
+				if n and n >= 1 and n <= 12 and t ~= "12" then return MONTHS_U[n] end
+			end
+		end
+		if has.day and has.week and not has.today and not has.tomorrow and not has.yesterday then
+			if has.last or has.final then return "SATURDAY" end
+			for _, t in ipairs(tk) do
+				local n = ordinalOf(t)
+				if n and n >= 1 and n <= 7 and t ~= "7" then return WEEKDAYS[n] end
+			end
+		end
+		return nil
+	end
+
 	-- Operaciones sobre la respuesta: "what is my name backwards" → YMMAS, "how many letters in my name" → 5,
 	-- "first letter of my name" → S
 	local OP_STRIP = {}
@@ -1951,23 +2166,81 @@ do
 		local tk = tokenize(text)
 		local has = {}
 		for _, t in ipairs(tk) do has[t] = true end
-		local op
+		local op, nth
 		if has.backwards or has.backward or has.reverse or has.reversed then op = "rev"
+		elseif (has.vowels or has.vowel) and has.many then op = "vowels"
+		elseif (has.consonants or has.consonant) and has.many then op = "consonants"
 		elseif (has.letters or has.characters) and has.many then op = "count"
 		elseif (has.letter or has.character) and has.first then op = "first"
 		elseif (has.letter or has.character) and has.last then op = "last"
+		elseif has.letter or has.character then
+			for _, t in ipairs(tk) do
+				local n = ORDINALS[t] or tonumber(t:match("^(%d+)[snrt][tdh]$") or "")
+				if n then op, nth = "nth", n break end
+			end
+		end
+		-- "type the number five" → 5 · "type my name in all caps" → SAMMY · "type sammy" → SAMMY
+		local first = tk[1] == "please" and tk[2] or tk[1]
+		if not op and (first == "type" or first == "write" or first == "say" or first == "spell" or first == "enter" or first == "put") then
+			local rest, numWanted = {}, has.numbers or has.number or has.digits or has.digit or has.numeric
+			for i, t in ipairs(tk) do
+				if t ~= first and t ~= "please" and not ({ ["in"] = 1, all = 1, caps = 1, capital = 1, capitals = 1, uppercase = 1,
+					letters = 1, the = 1, number = 1, numbers = 1, word = 1, digits = 1, digit = 1, numeric = 1, form = 1,
+					chat = 1, box = 1, code = 1, it = 1, as = 1, a = 1 })[t] then rest[#rest + 1] = t end
+			end
+			if #rest == 0 then return nil end
+			local joined = table.concat(rest, " ")
+			if numWanted or #rest == 1 then
+				local n = NUMW[joined] or tonumber(joined)
+				if n then return tostring(n) end
+			end
+			local inner = solveClause(joined)
+			if inner then return inner end
+			-- texto literal tal cual (sin la orden ni "in all caps / in chat" al final), máx 6 palabras
+			local litT, start = {}, 1
+			while tk[start] == "please" or tk[start] == first do start = start + 1 end
+			if tk[start] == "the" and (tk[start + 1] == "word" or tk[start + 1] == "number") then start = start + 2 end
+			local stop = #tk
+			local TAIL = { ["in"] = 1, all = 1, caps = 1, capital = 1, capitals = 1, uppercase = 1, letters = 1, chat = 1,
+				box = 1, numbers = 1, number = 1, digits = 1, form = 1, the = 1, code = 1, please = 1 }
+			while stop >= start and TAIL[tk[stop]] do stop = stop - 1 end
+			for i = start, stop do litT[#litT + 1] = tk[i] end
+			local BAD = { answer = 1, answers = 1, riddle = 1, code = 1, it = 1, that = 1, this = 1, what = 1, said = 1,
+				question = 1, word = 1, words = 1, something = 1, anything = 1, here = 1, below = 1, above = 1 }
+			for _, w in ipairs(litT) do if BAD[w] then return nil end end -- "type the answer" no es un texto para copiar
+			if #litT >= 1 and #litT <= 6 then
+				local lit = table.concat(litT):upper()
+				if lit:match("^[%w]+$") then return lit end
+			end
+			return nil
 		end
 		if not op then return solveClause(text) end
 		local rest = {}
-		for _, t in ipairs(tk) do if not OP_STRIP[t] then rest[#rest + 1] = t end end
-		local inner = solveClause(table.concat(rest, " "))
+		for _, t in ipairs(tk) do
+			if not OP_STRIP[t] and not ORDINALS[t] and not t:match("^%d+[snrt][tdh]$") and t ~= "vowels" and t ~= "vowel"
+				and t ~= "consonants" and t ~= "consonant" and t ~= "what" and t ~= "is" and t ~= "whats" then
+				rest[#rest + 1] = t
+			end
+		end
+		if #rest == 0 then return nil end
+		local inner = solveGK(table.concat(rest, " ")) or solveClause(table.concat(rest, " "))
+		-- si no es un dato conocido y es UNA palabra ("brainrot backwards", "letters in brazil"), se usa la palabra tal cual
+		if not inner and #rest == 1 and rest[1]:match("^%a+$") and not ({ my = 1, name = 1, your = 1, his = 1, her = 1, today = 1, tomorrow = 1, yesterday = 1, it = 1, this = 1, that = 1, answer = 1, code = 1 })[rest[1]] then
+			inner = rest[1]
+		end
 		if not inner then return nil end
 		inner = tostring(inner):upper():gsub("[^%w]", "")
 		if inner == "" then return nil end
 		if op == "rev" then return inner:reverse() end
 		if op == "count" then return tostring(#inner:gsub("%d", "")) end
+		if op == "vowels" then return tostring(#inner:gsub("[^AEIOU]", "")) end
+		if op == "consonants" then return tostring(#inner:gsub("[^B-DF-HJ-NP-TV-Z]", "")) end
 		if op == "first" then return inner:sub(1, 1) end
 		if op == "last" then return inner:sub(-1) end
+		if op == "nth" then
+			if nth >= 1 and nth <= #inner then return inner:sub(nth, nth) end
+			return nil
+		end
 	end
 
 	local FIELD_WORDS = { month = true, months = true, day = true, days = true, year = true, years = true, date = true, week = true, weekday = true }
@@ -1990,10 +2263,6 @@ do
 
 	-- ==================== MATEMÁTICAS ====================
 	-- "what is 5 times 3" → 15 · "what is 2+2?" → 4 · "half of 100" → 50 · "square root of 144" → 12
-	local NUMW = { zero = 0, one = 1, two = 2, three = 3, four = 4, five = 5, six = 6, seven = 7, eight = 8, nine = 9,
-		ten = 10, eleven = 11, twelve = 12, thirteen = 13, fourteen = 14, fifteen = 15, sixteen = 16, seventeen = 17,
-		eighteen = 18, nineteen = 19, twenty = 20, thirty = 30, forty = 40, fifty = 50, sixty = 60, seventy = 70,
-		eighty = 80, ninety = 90, hundred = 100, thousand = 1000 }
 	local function evalExpr(e)
 		local pos = 1
 		local function peek() return e:sub(pos, pos) end
@@ -2051,7 +2320,39 @@ do
 				t = t:gsub("%f[%a]" .. tw .. "[%s%-]+" .. un .. "%f[%A]", tostring(NUMW[tw] + NUMW[un]))
 			end
 		end
+		t = t:gsub("%f[%a]a%s+dozen%f[%A]", "12"):gsub("%f[%a]dozen%f[%A]", "12")
+		t = t:gsub("%f[%a]a%s+hundred%f[%A]", "100"):gsub("%f[%a]a%s+thousand%f[%A]", "1000")
 		for w, v in pairs(NUMW) do t = t:gsub("%f[%a]" .. w .. "%f[%A]", tostring(v)) end
+		-- "1 100 and 5" → 105 ; "2 100" → 200 ; "3 1000" → 3000
+		t = t:gsub("(%d+)%s+100%s+and%s+(%d+)", function(a, b) return tostring(tonumber(a) * 100 + tonumber(b)) end)
+		t = t:gsub("(%d+)%s+100%s+(%d+)", function(a, b) if tonumber(b) < 100 then return tostring(tonumber(a) * 100 + tonumber(b)) end end)
+		t = t:gsub("(%d+)%s+100%f[%D]", function(a) return tostring(tonumber(a) * 100) end)
+		t = t:gsub("(%d+)%s+1000%f[%D]", function(a) return tostring(tonumber(a) * 1000) end)
+		t = t:gsub("100%s+and%s+(%d+)", function(b) return tostring(100 + tonumber(b)) end)
+		t = t:gsub("(%d+%.?%d*)%s*%%", "%1 percent")
+		-- formas con palabras: "multiply 6 by 7", "add 15 and 25", "subtract 3 from 10", "sum/product/difference of"
+		local A, B
+		A, B = t:match("multiply%s+(%-?%d+%.?%d*)%s+by%s+(%-?%d+%.?%d*)")
+		if A then return fmtNum(tonumber(A) * tonumber(B)) end
+		A, B = t:match("add%s+(%-?%d+%.?%d*)%s+and%s+(%-?%d+%.?%d*)")
+		if not A then A, B = t:match("add%s+(%-?%d+%.?%d*)%s+to%s+(%-?%d+%.?%d*)") end
+		if A then return fmtNum(tonumber(A) + tonumber(B)) end
+		A, B = t:match("subtract%s+(%-?%d+%.?%d*)%s+from%s+(%-?%d+%.?%d*)")
+		if A then return fmtNum(tonumber(B) - tonumber(A)) end
+		A, B = t:match("divide%s+(%-?%d+%.?%d*)%s+by%s+(%-?%d+%.?%d*)")
+		if A and tonumber(B) ~= 0 then return fmtNum(tonumber(A) / tonumber(B)) end
+		A, B = t:match("sum%s+of%s+(%-?%d+%.?%d*)%s+and%s+(%-?%d+%.?%d*)")
+		if A then return fmtNum(tonumber(A) + tonumber(B)) end
+		A, B = t:match("product%s+of%s+(%-?%d+%.?%d*)%s+and%s+(%-?%d+%.?%d*)")
+		if A then return fmtNum(tonumber(A) * tonumber(B)) end
+		A, B = t:match("difference%s+between%s+(%-?%d+%.?%d*)%s+and%s+(%-?%d+%.?%d*)")
+		if A then return fmtNum(math.abs(tonumber(A) - tonumber(B))) end
+		A, B = t:match("(%d+%.?%d*)%s+to%s+the%s+power%s+of%s+(%d+)")
+		if not A then A, B = t:match("(%d+%.?%d*)%s+to%s+the%s+(%d+)") end
+		if not A then A, B = t:match("(%d+%.?%d*)%s*%^%s*(%d+)") end
+		if A then return fmtNum(tonumber(A) ^ tonumber(B)) end
+		local tri = t:match("triple%s+(%d+%.?%d*)")
+		if tri then return fmtNum(tonumber(tri) * 3) end
 		local half = t:match("half of (%d+%.?%d*)")
 		if half then return fmtNum(tonumber(half) / 2) end
 		local dbl = t:match("double (%d+%.?%d*)") or t:match("twice (%d+%.?%d*)")
@@ -2087,7 +2388,7 @@ do
 	local DROP_ONLY = {}
 	for w in ("guys guess ok okay so hey well lol quick question riddle please pls sammy yo alright now next last " ..
 		"the a an is it this that what whats which who whos how when where are can could you tell me do does did i " ..
-		"was were much many"):gmatch("%S+") do DROP_ONLY[w] = true end
+		"was were much many am"):gmatch("%S+") do DROP_ONLY[w] = true end
 
 	local function buildVocab()
 		local v = {}
@@ -2141,13 +2442,13 @@ do
 			local m = solveMath(text)
 			if m then return m end
 		end
-		text = text:gsub("(%d)%s*%+%s*(%d)", "%1 plus %2") -- "2 + 2" no es separador de preguntas
+		repeat local before = text text = text:gsub("(%d)%s*%+%s*(%d)", "%1 plus %2") until text == before -- "2 + 2" no es separador
 		text = text:gsub("%?", "+")
 		for _, qw in ipairs({ "what", "whats", "which", "who", "whos", "how", "when", "where", "name" }) do
 			text = text:gsub("[Aa][Nn][Dd]%s+(" .. qw .. ")%f[%A]", "+%1")
 		end
 		-- preguntas pegadas sin "and": "where i live  what tacos i like" → dos preguntas
-		for _, qw in ipairs({ "what", "whats", "where", "how", "who", "when" }) do
+		for _, qw in ipairs({ "what", "whats", "where", "how" }) do
 			text = text:gsub("(%w)%s+(" .. qw .. ")%f[%A]", "%1+%2")
 			text = text:gsub("(%w)%s+(" .. qw:upper() .. ")%f[%A]", "%1+%2")
 			text = text:gsub("(%w)%s+(" .. qw:sub(1, 1):upper() .. qw:sub(2) .. ")%f[%A]", "%1+%2")
@@ -2178,7 +2479,7 @@ do
 					if a == solveClause(ctx) then a = nil end
 				end
 			else
-				a = solveMath(clause) or solveOps(clause)
+				a = solveMath(clause) or solveGK(clause) or solveOps(clause)
 			end
 			if a then out[#out + 1] = expandNumber(a)
 			elseif not frag[i] then return nil end -- una parte sin respuesta = respuesta incompleta → mejor que conteste la IA
