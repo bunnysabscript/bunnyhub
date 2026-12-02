@@ -2390,6 +2390,8 @@ do
 		"the a an is it this that what whats which who whos how when where are can could you tell me do does did i " ..
 		"was were much many am"):gmatch("%S+") do DROP_ONLY[w] = true end
 
+	local MODW_R = { without=1, no=1, zeros=1, zero=1, the=1, ["in"]=1, millions=1, million=1, billions=1, billion=1, thousands=1, thousand=1, backwards=1, backward=1, reversed=1, reverse=1, spelled=1, all=1, caps=1, numbers=1, number=1, twice=1, times=1, time=1, please=1, remove=1, with=1, letters=1, only=1, digits=1 }
+
 	local function buildVocab()
 		local v = {}
 		for _, e in ipairs(KEYS) do for w in e.key:gmatch("%S+") do v[w] = true end end
@@ -2460,7 +2462,12 @@ do
 			for _, t in ipairs(tokenize(clause)) do
 				if not DROP_ONLY[t] and not CONNECTOR[t] then real = true break end
 			end
-			if real then clauses[#clauses + 1] = clause end
+			local onlyMod = true
+			for _, t in ipairs(tokenize(clause)) do
+				if not (MODW_R[t] or t:match("^x%d+$") or t:match("^%d+x$") or t:match("^%d+$")) then onlyMod = false break end
+			end
+			if real and onlyMod and #clauses > 0 then clauses[#clauses] = clauses[#clauses] .. " " .. clause
+			elseif real then clauses[#clauses + 1] = clause end
 		end
 		local frag = {}
 		for i, c in ipairs(clauses) do frag[i] = isFragment(c) end
