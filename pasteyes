@@ -340,7 +340,9 @@ do
 		local groups = {}
 		for _, g in ipairs({ ... }) do
 			local set = {}
-			for w in g:gmatch("[^|]+") do set[w] = true end
+			local neg = g:sub(1, 1) == "!"
+			for w in (neg and g:sub(2) or g):gmatch("[^|]+") do set[w] = true end
+			if neg then set = { __neg = set } end -- "!a|b" = NO debe aparecer ninguna
 			groups[#groups + 1] = set
 		end
 		RULES[#RULES + 1] = { answer = answer, groups = groups }
@@ -565,7 +567,7 @@ do
 	eventRules("NOVEMBER", "28", "2026", "SATURDAY", "keyman|keymen|key", "ritual|brainrot", REL)
 	eventRules("NOVEMBER", "28", "2026", "SATURDAY", "bird", "bros", REL)
 	eventRules("NOVEMBER", "24", "2026", "TUESDAY", "kitsune", "recipe|craft|machine")
-	eventRules("DECEMBER", "1", "2026", "TUESDAY", "advent", "calendar|begin|begins|start|starts|starting|open|opens|released|release")
+	eventRules("DECEMBER", "1", "2026", "TUESDAY", "advent", "calendar|begin|begins|start|starts|starting|open|opens|released|release", "!streak|streaks|reward|rewards|prize|prizes|milestone|login|brainrot|brainrots|get|claim|unlock")
 	rule("HACKER", "update", "76|seventysix")
 	rule("KEYMAN", "update", "77|seventyseven")
 
@@ -600,7 +602,18 @@ do
 	rule("BIRDBROS", "same|identical", "stats", "cobra|gelato")
 
 	-- Advent calendar / gear / wheel
-	rule("TREECHRISTMAS", "advent", "calendar|name|called|theme")
+	rule("TREECHRISTMAS", "advent", "calendar|name|called|theme", "!streak|streaks|reward|rewards|prize|prizes|milestone|login|brainrot|brainrots|get|claim|unlock")
+	-- recompensas del advent calendar (cambian cada año) → que responda la IA con la memoria
+	rule("__NONE__", "advent|calendar|christmas|xmas", "streak|streaks|reward|rewards|prize|prizes|milestone|login", "brainrot|brainrots|name|get|what|which|called")
+
+	-- ================= NAVIDAD =================
+	rule("25", "christmas|xmas", "day|number")
+	rule("25", "christmas|xmas", "day", "month")
+	rule("DECEMBER25", "christmas|xmas", "date|when")
+	rule("DECEMBER", "christmas|xmas", "month", "!day")
+	rule("FRIDAY", "christmas|xmas", "day", "week|weekday") -- 25/12/2026 = viernes
+	rule("24", "christmas|xmas", "eve", "day|number")
+	rule("DECEMBER24", "christmas|xmas", "eve", "date|when")
 	rule("FLYINGBEE", NEWW, "bee|flying", "gear|gears")
 	rule("HACKERSLAP", NEWW, "gear|gears")
 	rule("HACKERWHEEL", NEWW .. "|hacker", "wheel")
@@ -687,6 +700,7 @@ do
 		["3 brainrots reworked"] = "sammynispyderiniunclitosamitogattatinonyanino",
 		["3 headed"] = "hydraserpent", ["3 headed brainrot"] = "hydraserpent",
 		["3 headed snake"] = "hydraserpent",
+		["admin abuse brainrot"] = "HEADLESSHORSEMAN",
 		["admin abuse trait"] = "sleepy",
 		["age"] = "24",
 		["all brainrots that got removed"] = "tungtungtungsahurcrocidilopenisini",
@@ -1506,15 +1520,23 @@ do
 		for _, t in ipairs(tk) do present[t] = true end
 		local best, bestN = nil, 0
 		for _, r in ipairs(RULES) do
-			local ok = true
+			local ok, npos = true, 0
 			for _, set in ipairs(r.groups) do
-				local hit = false
-				for w in pairs(set) do
-					if present[w] then hit = true; break end
+				if set.__neg then
+					for w in pairs(set.__neg) do
+						if present[w] then ok = false; break end
+					end
+				else
+					npos = npos + 1
+					local hit = false
+					for w in pairs(set) do
+						if present[w] then hit = true; break end
+					end
+					if not hit then ok = false end
 				end
-				if not hit then ok = false; break end
+				if not ok then break end
 			end
-			if ok and #r.groups > bestN then best, bestN = r, #r.groups end
+			if ok and npos > bestN then best, bestN = r, npos end
 		end
 		if best then return evaluate(best) end
 		return nil
@@ -1667,6 +1689,7 @@ do
 		if ranked then return string.rep(ranked, tailRepeat(tk)) end
 
 		local ruled = matchRule(tk)
+		if ruled == "__NONE__" then return nil end
 		if ruled then return string.rep(ruled, tailRepeat(tk)) end
 
 		local out, i = {}, 1
@@ -1738,6 +1761,10 @@ do
 
 	solveRiddle = function(raw)
 		local text = tostring(raw or "")
+		text = text:gsub("%?", "+")
+		for _, qw in ipairs({ "what", "whats", "which", "who", "whos", "how", "when", "where", "name" }) do
+			text = text:gsub("[Aa][Nn][Dd]%s+(" .. qw .. ")%f[%A]", "+%1")
+		end
 		local clauses = {}
 		for clause in (text .. "+"):gmatch("([^%+,;&|\n]*)[%+,;&|\n]") do
 			if clause:find("%S") then clauses[#clauses + 1] = clause end
@@ -1761,7 +1788,8 @@ do
 			else
 				a = solveClause(clause)
 			end
-			if a then out[#out + 1] = expandNumber(a) end
+			if a then out[#out + 1] = expandNumber(a)
+			elseif not frag[i] then return nil end -- una parte sin respuesta = respuesta incompleta → mejor que conteste la IA
 		end
 		if #out == 0 then return nil end
 		local s = table.concat(out)
