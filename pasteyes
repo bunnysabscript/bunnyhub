@@ -19,6 +19,8 @@ do
 	local SYNONYMS = {
 		fav = "favorite", favourite = "favorite", faves = "favorite", favorites = "favorite",
 		colour = "color", colours = "color", colors = "color",
+		rn = "now", u = "you", ur = "your", r = "are", pls = "please", plz = "please", wat = "what", wht = "what",
+		wut = "what", whta = "what", waht = "what", tha = "the", teh = "the", hte = "the", thats = "that", im = "i",
 	}
 	local ORDINALS, NUMBER_WORDS = {}, { one = 1, two = 2, three = 3, four = 4, five = 5, six = 6, seven = 7, eight = 8, nine = 9, ten = 10 }
 	for i, w in ipairs({ "first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth",
@@ -37,14 +39,22 @@ do
 
 	local LIMITED = {}
 	for i = 4, #MUTATIONS do LIMITED[#LIMITED + 1] = MUTATIONS[i] end
-	local SEQUENCES = { machine = MACHINES, mutation = LIMITED, trait = { "LIGHTNING" } }
+	local SEQUENCES = { machine = MACHINES, mutation = LIMITED }
 
+	local VOCAB, fixTypo -- corrector de errores de dedo (se arma la primera vez que se resuelve algo)
 	local function tokenize(text)
 		text = tostring(text or ""):lower()
 		text = text:gsub("\226\128\153", "'"):gsub("`", "'"):gsub("'", "")
 		text = text:gsub("[^%w%s]", " ")
 		local t = {}
-		for w in text:gmatch("%S+") do t[#t + 1] = SYNONYMS[w] or w end
+		for w in text:gmatch("%S+") do
+			w = SYNONYMS[w] or w
+			if VOCAB and not VOCAB[w] then
+				if #w > 3 and w:sub(-1) == "s" and VOCAB[w:sub(1, -2)] then w = w:sub(1, -2) -- "dogs name" → "dog name"
+				else w = fixTypo(w) end
+			end
+			t[#t + 1] = w
+		end
 		return t
 	end
 
@@ -71,13 +81,19 @@ do
 	fact("SAMMY", "creator|creator name|creator real name|owner|owner real name|real name|my name|what is my name|whats my name|my real name|sammy real name|sammys real name|who created sab|who is the owner|who made sab|who owns sab")
 	fact(function()
 		local d = os.date("*t")
-		return tostring(d.year - 2002 - (d.month < 2 and 1 or 0))
+		local before = d.month < 2 or (d.month == 2 and d.day < 24) -- cumple: 24 de febrero
+		return tostring(d.year - 2002 - (before and 1 or 0))
 	end, "age|my age|how old am i|how old is sammy|sammy age")
 	fact("SPYDERSAMMY", "username|my username|my roblox username|roblox name|roblox username|sammy roblox name|sammy username|my youtube|sammy youtube|youtube channel")
 	fact("YOUTUBE", "social media")
 	fact("NOVA", "my cats name|what is my cats name")
-	fact("FRIDAY", "birth day|birthday|born on|day born|day i was born|created on|day sab was made|day sab was released|game created on|game creation day|game made on|sab made on|sab release day")
-	fact("FEBRUARY", "birth month|month born|month i was born")
+	fact("FRIDAY", "created on|day sab was made|day sab was released|game created on|game creation day|game made on|sab made on|sab release day")
+	fact("FEBRUARY", "birth month|month born|month i was born|what month was i born|month was i born|month of my birthday|my birthday month")
+	fact("2002", "what year was i born|year was i born")
+	fact("2025", "what year was sab released|year was sab released|year sab was released|what year did sab come out|year sab came out")
+	fact("BRAZIL", "what country do i live in|country i live in|what country am i from|country am i from|what country do i live|where i live")
+	fact("FEBRUARY24", "when is my birthday|when is sammy birthday|when is sammys birthday|my birthday|birthday date|when was i born|my birth date|birth date|date of birth|date i was born")
+	fact("24", "day i was born|what day was i born|birthday day|day of my birthday|what day is my birthday|day of the month i was born")
 	fact("2002", "birth year|born year|year born|year i was born")
 	fact("ALGERIA", "birthplace|where i was born|where was i born|where was i born at")
 	fact("SAOPAULO", "city|my city|sammy city|state|my state|sammy state")
@@ -363,7 +379,8 @@ do
 
 	rule(DRAGON_ANSWER, NEWW, "dragon|dragons")
 	rule(DRAGON_ANSWER, "extinct", "dragon|dragons")
-	rule("SKULLLUCKYBLOCK", NEWW .. "|second|halloween", "lucky", BLOCKW)
+	rule("SKULLLUCKYBLOCK", "second|halloween", "lucky", BLOCKW)
+	rule("__NONE__", NEWW, "lucky", BLOCKW) -- cambia con cada evento → IA
 	rule("500M", "skull", "lucky", BLOCKW, "cost|costs|price|buy")
 	rule("SKULL", "skull|halloween", "lucky", BLOCKW, "rarity|rare")
 	rule(DRAGON_ANSWER, BESTW, BRAINW, "lucky", BLOCKW)
@@ -543,7 +560,8 @@ do
 
 	rule("PUFFINMUFFIN", NEWW, DLCW, "god|gods")
 	rule("KITSUNE", NEWW, DLCW, "brainrot|brainrots")
-	rule("KITSUNE", NEWW .. "|latest|recent", DLCW)
+	rule("KITSUNE", NEWW .. "|latest|recent", "dlc|merch|merchshop|minifigure|minifigures|figure|figures") -- "last CODE" = código de Sammy, no DLC
+	rule("__NONE__", NEWW .. "|latest|recent|previous|next", "code|codes", "!dlc|merch|merchshop|minifigure|minifigures|figure|figures|arca|kitsune")
 	rule("SLUSHIHUSKI", "first|1st", "husky|huskies", BRAINW)
 	rule("SLUSHIHUSKI", "first|1st", "husky|huskies")
 
@@ -569,6 +587,10 @@ do
 	eventRules("NOVEMBER", "24", "2026", "TUESDAY", "kitsune", "recipe|craft|machine")
 	eventRules("DECEMBER", "1", "2026", "TUESDAY", "advent", "calendar|begin|begins|start|starts|starting|open|opens|released|release", "!streak|streaks|reward|rewards|prize|prizes|milestone|login|brainrot|brainrots|get|claim|unlock")
 	rule("HACKER", "update", "76|seventysix")
+	eventRules("NOVEMBER", "14", "2026", "SATURDAY", "update", "75|seventyfive")
+	eventRules("NOVEMBER", "21", "2026", "SATURDAY", "update", "76|seventysix")
+	eventRules("NOVEMBER", "28", "2026", "SATURDAY", "update", "77|seventyseven")
+	rule("NEWYEARSMACHINE", "new", "year|years", "machine|machines")
 	rule("KEYMAN", "update", "77|seventyseven")
 
 	-- Keyman ritual (registered in tie-break order)
@@ -610,6 +632,13 @@ do
 	rule("__NONE__", "new|newest|latest|recent|newer|newly", "brainrot|brainrots|secret|secrets|og|mythic|legendary|epic|rare", "!first|1st|original|oldest|bros|machine|fuse|dlc|mutation|update|event|snake|headed|three|3|ltm|creature|mythical|halloween|spooky")
 
 	-- ================= NAVIDAD =================
+	rule(function()
+		local d = os.date("*t")
+		local now = os.time({ year = d.year, month = d.month, day = d.day, hour = 12 })
+		local target = os.time({ year = d.year, month = 12, day = 25, hour = 12 })
+		if target < now then target = os.time({ year = d.year + 1, month = 12, day = 25, hour = 12 }) end
+		return tostring(math.floor((target - now) / 86400 + 0.5))
+	end, "days|day", "until|till|til|before|left|away|to", "christmas|xmas")
 	rule("25", "christmas|xmas", "day|number")
 	rule("25", "christmas|xmas", "day", "month")
 	rule("DECEMBER25", "christmas|xmas", "date|when")
@@ -668,7 +697,7 @@ do
 	for _, m in ipairs(MUT_MULTI) do rule(m[2], m[1], MULTW) end
 	rule("HACKER", BESTW, MULTW)
 	rule("GOLD", WORSTW, MULTW)
-	rule("16", "how", "many", "mutation|mutations")
+	rule("16", "how", "many", "mutation|mutations", "!brainrot|brainrots|have|has|with|own|owned")
 	rule("13", "how", "many", "limited", "mutation|mutations")
 
 	rule("SPOOKY", "spooky", "lucky", "block|blocks", "rarity|rare")
@@ -684,8 +713,9 @@ do
 	rule("ANPALIBABELJINGLEJINGLESAHUR", CHG, "rarity|secret|secrets", "brainrot|brainrots")
 
 	fact("SPOOKYSCARYSKELETONS", "spooky scary skeletons|spooky scary skeleton")
-	rule("SPOOKYSCARYSKELETONS", "event|events|ltm",
-		"now|current|currently|today|happening|ongoing|active|live|present|going|new|newest|latest")
+	rule("SPOOKYSCARYSKELETONS", "halloween|spooky", "event|events|ltm")
+	-- "evento actual / nuevo" cambia cada semana → IA (memoria de anuncios)
+	rule("__NONE__", "event|events|ltm", "now|current|currently|today|happening|ongoing|active|live|present|going|new|newest|latest")
 
 	-- ==================== EXTERNAL DB INJECTION ====================
 	local ExternalDB = {
@@ -1541,7 +1571,7 @@ do
 			end
 			if ok and npos > bestN then best, bestN = r, npos end
 		end
-		if best then return evaluate(best) end
+		if best then return evaluate(best), best end
 		return nil
 	end
 
@@ -1581,6 +1611,8 @@ do
 
 	local function readRepeat(tk, p)
 		local a, b = tk[p], tk[p + 1]
+		local xn = a and (a:match("^x(%d+)$") or a:match("^(%d+)x$"))
+		if xn and tonumber(xn) >= 1 and tonumber(xn) <= 10 then return tonumber(xn), 1 end
 		if a == "twice" then return 2, 1 end
 		if a == "thrice" then return 3, 1 end
 		if b == "times" or b == "time" then
@@ -1618,7 +1650,17 @@ do
 		return prev[lb]
 	end
 
-	local MAXSPAN = 6
+	local FILLER, CONNECTOR = {}, {}
+	for w in ("what whats which who whos whose is are was were the a an of my your his her its it this that " ..
+		"do does did i im me you u in on at to for please guess tell say name names called call " ..
+		"sammy sammys spydersammy s be been am answer number thing one type write spell should would " ..
+		"exactly current currently now right real actual full here there know remember " ..
+		"can could tell give show riddle question quick hey guys ok okay so well how much many ever"):gmatch("%S+") do FILLER[w] = true end
+	for w in ("and plus then also with"):gmatch("%S+") do CONNECTOR[w] = true end
+	local PERSONAL_ANS = {}
+	for w in ("SAMMY SPYDERSAMMY YOUTUBE NOVA ROCKY SAMUEL FEBRUARY 2002 ALGERIA SAOPAULO BRAZIL BRAZILIAN BLUE PIZZA " ..
+		"FOOTBALL SPIDER ROBLOX 67 24 FEBRUARY24 FRIDAY"):gmatch("%S+") do PERSONAL_ANS[w] = true end
+	local MAXSPAN = 10
 
 	local MACHINE_RANKING = { "PHOENIX", "PLANTBROS" }
 
@@ -1682,20 +1724,93 @@ do
 		return string.format("%.0f", tonumber(n) * NUM_MULT[suf])
 	end
 
+	-- Palabras que CAMBIAN la respuesta ("my name BACKWARDS", "how many LETTERS"): las resuelve solveOps
+	local OPWORDS = {}
+	for w in ("letters letter characters character backwards backward reverse reversed opposite"):gmatch("%S+") do OPWORDS[w] = true end
+	-- Palabras de "tipo de respuesta": si la pregunta las tiene y la regla no, la regla responde otra cosa
+	local TYPEWORDS = {}
+	for w in ("cost costs price prices worth color rarity rare old age creator made " ..
+		"year years month months day days date when where who whos income generate generates generating " ..
+		"make makes earn earns per second sec " ..
+		"percent percentage chance odds"):gmatch("%S+") do TYPEWORDS[w] = true end
+	local function wantsNumber(tk)
+		for p = 1, #tk - 1 do
+			if tk[p] == "how" and (tk[p + 1] == "many" or tk[p + 1] == "much" or tk[p + 1] == "old" or tk[p + 1] == "long") then return true end
+		end
+		return false
+	end
+	local MONTHNAMES = { "JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER" }
+	-- "APRIL182026" → "APRIL", "18", "2026" · "JULY2025" → "JULY", nil, "2025"
+	local function splitDate(a)
+		local u = tostring(a or ""):upper()
+		for _, m in ipairs(MONTHNAMES) do
+			if u:sub(1, #m) == m then
+				local rest = u:sub(#m + 1)
+				if rest == "" then return nil end
+				if not rest:match("^%d+$") then return nil end
+				if #rest == 4 then return m, nil, rest end
+				if #rest >= 5 then return m, rest:sub(1, -5), rest:sub(-4) end
+				return m, rest, nil
+			end
+		end
+	end
+	local DATE_SOFT = {}
+	for w in ("when was were released release added come came out launched introduced did date day month year " ..
+		"days months years first"):gmatch("%S+") do DATE_SOFT[w] = true end
+	local RELW_T, ORDERW_T = {}, {}
+	for w in ("released release added came come out launched introduced created made"):gmatch("%S+") do RELW_T[w] = true end
+	for w in ("after before next previous following prior preceded followed"):gmatch("%S+") do ORDERW_T[w] = true end
+	local DATEW = { when = true, date = true, day = true, days = true, month = true, months = true, year = true, years = true, time = true, weekday = true, week = true }
+	local function typeOk(tk, ans)
+		if not ans then return true end
+		local u = tostring(ans):upper()
+		if wantsNumber(tk) and not u:find("%d") then return false end
+		-- respuesta = fecha ("APRIL182026") pero la pregunta no pide fecha ("what mutation came after cyber")
+		for _, m in ipairs(MONTHNAMES) do
+			if u:sub(1, #m) == m and u:sub(#m + 1):match("^%d+$") then
+				local asks, rel, order = false, false, false
+				for _, t in ipairs(tk) do
+					if DATEW[t] then asks = true end
+					if RELW_T[t] then rel = true end
+					if ORDERW_T[t] then order = true end
+				end
+				if rel and not order then asks = true end -- "when/what ... released" sí; "came AFTER cyber" no
+				if not asks then return false end
+				break
+			end
+		end
+		return true
+	end
+
 	local function solveClause(text)
 		local tk = tokenize(text)
 		local n = #tk
 		if n == 0 then return nil end
+		for _, t in ipairs(tk) do if OPWORDS[t] then return nil end end
 
 		local ranked = matchRanked(tk)
 		if ranked == false then return nil end
-		if ranked then return string.rep(ranked, tailRepeat(tk)) end
+		if ranked then
+			if not typeOk(tk, ranked) then return nil end
+			return string.rep(ranked, tailRepeat(tk))
+		end
 
-		local ruled = matchRule(tk)
+		local ruled, ruleObj = matchRule(tk)
 		if ruled == "__NONE__" then return nil end
-		if ruled then return string.rep(ruled, tailRepeat(tk)) end
+		if ruled then
+			local words = {}
+			for _, set in ipairs(ruleObj.groups) do
+				for w in pairs(set.__neg or set) do words[w] = true end
+			end
+			for _, t in ipairs(tk) do
+				if TYPEWORDS[t] and not words[t] then return nil end -- "how much does <highest multiplier> COST" ≠ HACKER
+			end
+			if not typeOk(tk, ruled) then return nil end
+			return string.rep(ruled, tailRepeat(tk))
+		end
 
 		local out, i = {}, 1
+		local covered, spans = {}, {}
 		while i <= n do
 			local matched = false
 			for j = math.min(n, i + MAXSPAN - 1), i, -1 do
@@ -1704,6 +1819,8 @@ do
 				if ans then
 					local c, used = readRepeat(tk, j + 1)
 					out[#out + 1] = string.rep(expandNumber(ans), c)
+					for p = i, j + used do covered[p] = true end
+					spans[#spans + 1] = { i, j + used }
 					i = j + 1 + used
 					matched = true
 					break
@@ -1711,7 +1828,50 @@ do
 			end
 			if not matched then i = i + 1 end
 		end
-		if #out > 0 then return table.concat(out) end
+		local spanOk = #out > 0
+		if spanOk then
+			-- COBERTURA: cada palabra con significado tiene que ser parte de lo que se reconoció.
+			-- Si sobra algo ("how many LEGS does a spider have", "the DOG BRAINROT", "PRICE of the lucky block")
+			-- la pregunta es sobre otra cosa → no adivinar (que conteste la IA).
+			local personal, allDates = false, #out == 1
+			for _, o in ipairs(out) do
+				if PERSONAL_ANS[tostring(o):upper()] then personal = true end
+				if not splitDate(o) then allDates = false end
+			end
+			for p = 1, n do
+				local t = tk[p]
+				if not covered[p] and not FILLER[t] and not CONNECTOR[t] then
+					-- "the keyman BRAINROT" ok · "the dog BRAINROT" (perro de Sammy) no
+					local soft = ((t == "brainrot" or t == "brainrots") and not personal) or (allDates and DATE_SOFT[t])
+					if not soft then spanOk = false end
+				end
+			end
+			-- Varias respuestas en una frase solo si van unidas con "and/plus/then"
+			-- ("how old is my brother" = edad DEL hermano, no "24" + "SAMUEL")
+			for k = 2, #spans do
+				local ok = false
+				for p = spans[k - 1][2] + 1, spans[k][1] - 1 do
+					if CONNECTOR[tk[p]] then ok = true break end
+				end
+				if not ok then spanOk = false end
+			end
+		end
+		if spanOk then
+			local res = table.concat(out)
+			-- "what MONTH was the egg incubator released" → APRIL ; "what YEAR..." → 2026
+			local mon, day, yr = splitDate(res)
+			if mon and #out == 1 then
+				local has = {}
+				for _, t in ipairs(tk) do has[t] = true end
+				local wM, wD, wY = has.month or has.months, has.day or has.days, has.year or has.years
+				if wM and not wD and not wY then res = mon
+				elseif wY and not wM and not wD and yr then res = yr
+				elseif wD and not wM and not wY and day and not (has.week or has.weekday) then res = day end
+			end
+			if not typeOk(tk, res) then return nil end
+			return res
+		end
+		-- (si sobró algo, se intenta como error de dedo más abajo; si tampoco → nil)
 
 		local c, used = readRepeat(tk, n)
 		if used == 0 then
@@ -1738,10 +1898,66 @@ do
 				end
 			end
 		end
-		if best and bestScore >= 0.8 and (bestScore - second) >= 0.05 then
-			return string.rep(evaluate(best.fact), c)
+		-- Fuzzy solo para ERRORES DE DEDO, nunca para cambiar una palabra
+		-- ("day i was born" ≠ "year i was born", "sammy cat" ≠ "sammy hat")
+		local function typoOnly(qs, ks)
+			local qa, ka = {}, {}
+			for w in qs:gmatch("%S+") do qa[#qa + 1] = w end
+			for w in ks:gmatch("%S+") do ka[#ka + 1] = w end
+			if #qa ~= #ka then
+				local j1, j2 = qs:gsub(" ", ""), ks:gsub(" ", "")
+				return #j1 >= 6 and lev(j1, j2, 2) <= 1
+			end
+			for k = 1, #qa do
+				local x, y = qa[k], ka[k]
+				if x ~= y then
+					if x:find("%d") or y:find("%d") then return false end
+					local lim = (#x >= 7 and #y >= 7) and 2 or ((#x >= 4 and #y >= 4) and 1 or 0)
+					local swapped = false -- letras cambiadas de lugar ("cretaor" = "creator")
+					if #x == #y and #x >= 4 then
+						for p = 1, #x - 1 do
+							if x:sub(1, p - 1) .. x:sub(p + 1, p + 1) .. x:sub(p, p) .. x:sub(p + 2) == y then swapped = true break end
+						end
+					end
+					if not swapped and (lim == 0 or lev(x, y, lim) > lim) then return false end
+				end
+			end
+			return true
+		end
+		if best and bestScore >= 0.8 and (bestScore - second) >= 0.05 and typoOnly(q, best.key) then
+			local res = evaluate(best.fact)
+			if not typeOk(tk, res) then return nil end
+			return string.rep(res, c)
 		end
 		return nil
+	end
+
+	-- Operaciones sobre la respuesta: "what is my name backwards" → YMMAS, "how many letters in my name" → 5,
+	-- "first letter of my name" → S
+	local OP_STRIP = {}
+	for w in ("spelled spell spelt written write backwards backward reverse reversed in how many letters letter characters character " ..
+		"are there does have has of first last the"):gmatch("%S+") do OP_STRIP[w] = true end
+	local function solveOps(text)
+		local tk = tokenize(text)
+		local has = {}
+		for _, t in ipairs(tk) do has[t] = true end
+		local op
+		if has.backwards or has.backward or has.reverse or has.reversed then op = "rev"
+		elseif (has.letters or has.characters) and has.many then op = "count"
+		elseif (has.letter or has.character) and has.first then op = "first"
+		elseif (has.letter or has.character) and has.last then op = "last"
+		end
+		if not op then return solveClause(text) end
+		local rest = {}
+		for _, t in ipairs(tk) do if not OP_STRIP[t] then rest[#rest + 1] = t end end
+		local inner = solveClause(table.concat(rest, " "))
+		if not inner then return nil end
+		inner = tostring(inner):upper():gsub("[^%w]", "")
+		if inner == "" then return nil end
+		if op == "rev" then return inner:reverse() end
+		if op == "count" then return tostring(#inner:gsub("%d", "")) end
+		if op == "first" then return inner:sub(1, 1) end
+		if op == "last" then return inner:sub(-1) end
 	end
 
 	local FIELD_WORDS = { month = true, months = true, day = true, days = true, year = true, years = true, date = true, week = true, weekday = true }
@@ -1762,8 +1978,148 @@ do
 		return table.concat(r, " ")
 	end
 
+	-- ==================== MATEMÁTICAS ====================
+	-- "what is 5 times 3" → 15 · "what is 2+2?" → 4 · "half of 100" → 50 · "square root of 144" → 12
+	local NUMW = { zero = 0, one = 1, two = 2, three = 3, four = 4, five = 5, six = 6, seven = 7, eight = 8, nine = 9,
+		ten = 10, eleven = 11, twelve = 12, thirteen = 13, fourteen = 14, fifteen = 15, sixteen = 16, seventeen = 17,
+		eighteen = 18, nineteen = 19, twenty = 20, thirty = 30, forty = 40, fifty = 50, sixty = 60, seventy = 70,
+		eighty = 80, ninety = 90, hundred = 100, thousand = 1000 }
+	local function evalExpr(e)
+		local pos = 1
+		local function peek() return e:sub(pos, pos) end
+		local expr
+		local function num()
+			if peek() == "(" then
+				pos = pos + 1
+				local v = expr()
+				if peek() ~= ")" then error("paren") end
+				pos = pos + 1
+				return v
+			end
+			if peek() == "-" then pos = pos + 1 return -num() end
+			local s0, e0 = e:find("^%d+%.?%d*", pos)
+			if not s0 then error("num") end
+			pos = e0 + 1
+			return tonumber(e:sub(s0, e0))
+		end
+		local function term()
+			local v = num()
+			while peek() == "*" or peek() == "/" do
+				local op = peek() pos = pos + 1
+				local r = num()
+				if op == "*" then v = v * r else
+					if r == 0 then error("div0") end
+					v = v / r
+				end
+			end
+			return v
+		end
+		expr = function()
+			local v = term()
+			while peek() == "+" or peek() == "-" do
+				local op = peek() pos = pos + 1
+				local r = term()
+				v = (op == "+") and v + r or v - r
+			end
+			return v
+		end
+		local v = expr()
+		if pos <= #e then error("trailing") end
+		return v
+	end
+	local function fmtNum(v)
+		if v ~= v or v == math.huge or v == -math.huge then return nil end
+		if math.abs(v - math.floor(v + 0.5)) < 1e-9 then return string.format("%.0f", v) end
+		return (string.format("%.2f", v):gsub("0+$", ""):gsub("%.$", ""))
+	end
+	local function solveMath(raw)
+		local t = " " .. tostring(raw or ""):lower() .. " "
+		t = t:gsub("[?!,]", " ")
+		-- "twenty five" → 25 (antes de convertir palabra por palabra)
+		for _, tw in ipairs({ "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety" }) do
+			for _, un in ipairs({ "one", "two", "three", "four", "five", "six", "seven", "eight", "nine" }) do
+				t = t:gsub("%f[%a]" .. tw .. "[%s%-]+" .. un .. "%f[%A]", tostring(NUMW[tw] + NUMW[un]))
+			end
+		end
+		for w, v in pairs(NUMW) do t = t:gsub("%f[%a]" .. w .. "%f[%A]", tostring(v)) end
+		local half = t:match("half of (%d+%.?%d*)")
+		if half then return fmtNum(tonumber(half) / 2) end
+		local dbl = t:match("double (%d+%.?%d*)") or t:match("twice (%d+%.?%d*)")
+		if dbl then return fmtNum(tonumber(dbl) * 2) end
+		local sq = t:match("square root of (%d+%.?%d*)")
+		if sq then return fmtNum(math.sqrt(tonumber(sq))) end
+		local b2 = t:match("(%d+%.?%d*) squared")
+		if b2 then return fmtNum(tonumber(b2) ^ 2) end
+		local b3 = t:match("(%d+%.?%d*) cubed")
+		if b3 then return fmtNum(tonumber(b3) ^ 3) end
+		local pa, pb = t:match("(%d+%.?%d*) percent of (%d+%.?%d*)")
+		if pa then return fmtNum(tonumber(pa) * tonumber(pb) / 100) end
+		t = t:gsub("multiplied by", "*"):gsub("divided by", "/"):gsub("%f[%a]times%f[%A]", "*")
+			:gsub("%f[%a]plus%f[%A]", "+"):gsub("%f[%a]minus%f[%A]", "-"):gsub("%f[%a]over%f[%A]", "/")
+			:gsub("(%d)%s*x%s*(%d)", "%1*%2"):gsub("×", "*"):gsub("÷", "/")
+		t = t:gsub("^%s*what%s+is%s+", " "):gsub("^%s*whats%s+", " "):gsub("^%s*what's%s+", " ")
+			:gsub("^%s*how%s+much%s+is%s+", " "):gsub("^%s*calculate%s+", " "):gsub("^%s*solve%s+", " ")
+			:gsub("%s*equals?%s*$", " "):gsub("%s*=%s*$", " ")
+		local e = t:gsub("%s+", "")
+		if e == "" or not e:find("^[%d%.%+%-%*/%(%)]+$") or not e:find("%d[%+%-%*/]") then return nil end
+		local ok, v = pcall(evalExpr, e)
+		if not ok or type(v) ~= "number" then return nil end
+		return fmtNum(v)
+	end
+
+	local function buildVocab()
+		local v = {}
+		for _, e in ipairs(KEYS) do for w in e.key:gmatch("%S+") do v[w] = true end end
+		for _, r in ipairs(RULES) do
+			for _, set in ipairs(r.groups) do for w in pairs(set.__neg or set) do v[w] = true end end
+		end
+		for w in pairs(FILLER) do v[w] = true end
+		for w in pairs(OP_STRIP) do v[w] = true end
+		local byLen = {}
+		for w in pairs(v) do
+			if #w >= 4 and not w:find("%d") then
+				byLen[#w] = byLen[#w] or {}
+				table.insert(byLen[#w], w)
+			end
+		end
+		local cache = {}
+		fixTypo = function(w)
+			if cache[w] then return cache[w] end
+			if #w < 5 or w:find("%d") then return w end
+			local found, ambiguous
+			for L = #w - 1, #w + 1 do for _, c in ipairs(byLen[L] or {}) do
+				do
+					local ok = false
+					if #c == #w then
+						-- letras cambiadas de lugar ("branirot") o una letra distinta en palabras largas ("brainrut")
+						for p = 1, #w - 1 do
+							if w:sub(1, p - 1) .. w:sub(p + 1, p + 1) .. w:sub(p, p) .. w:sub(p + 2) == c then ok = true break end
+						end
+						if not ok and #w >= 6 then ok = lev(w, c, 1) <= 1 end
+					elseif #w >= 7 and #c >= 7 then
+						ok = lev(w, c, 1) <= 1 -- letra de más/de menos solo en palabras largas ("monkey" ≠ "money")
+					end
+					if ok then
+						if found and found ~= c then ambiguous = true end -- dos candidatos: no adivinar
+						found = c
+					end
+				end
+			end end
+			local r = (not ambiguous and found) or w
+			cache[w] = r
+			return r
+		end
+		VOCAB = v
+	end
+
 	solveRiddle = function(raw)
+		if not VOCAB then buildVocab() end
 		local text = tostring(raw or "")
+		do
+			local m = solveMath(text)
+			if m then return m end
+		end
+		text = text:gsub("(%d)%s*%+%s*(%d)", "%1 plus %2") -- "2 + 2" no es separador de preguntas
 		text = text:gsub("%?", "+")
 		for _, qw in ipairs({ "what", "whats", "which", "who", "whos", "how", "when", "where", "name" }) do
 			text = text:gsub("[Aa][Nn][Dd]%s+(" .. qw .. ")%f[%A]", "+%1")
@@ -1789,7 +2145,7 @@ do
 					if a == solveClause(ctx) then a = nil end
 				end
 			else
-				a = solveClause(clause)
+				a = solveMath(clause) or solveOps(clause)
 			end
 			if a then out[#out + 1] = expandNumber(a)
 			elseif not frag[i] then return nil end -- una parte sin respuesta = respuesta incompleta → mejor que conteste la IA
