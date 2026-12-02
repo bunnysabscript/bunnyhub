@@ -631,6 +631,16 @@ do
 	-- "new/newest secret brainrot" cambia con cada update → que lo conteste Animals (datos del juego en vivo)
 	rule("__NONE__", "new|newest|latest|recent|newer|newly", "brainrot|brainrots|secret|secrets|og|mythic|legendary|epic|rare", "!first|1st|original|oldest|bros|machine|fuse|dlc|mutation|update|event|snake|headed|three|3|ltm|creature|mythical|halloween|spooky")
 
+	-- "what day is today WITH NUMBER" → día del mes (2), no el día de la semana
+	rule(function() return tostring(tonumber(os.date("%d"))) end, "today|todays", "day", "number|numbers|numeric|digit|digits")
+	rule(function() return tostring(tonumber(os.date("%d"))) end, "day", "month", "today|todays|it|now|current")
+	rule(function()
+		local d = os.date("*t")
+		local before = d.month < 2 or (d.month == 2 and d.day < 24)
+		return tostring(d.year - 2002 - (before and 1 or 0))
+	end, "age", "how|my|i|sammy", "!brainrot|brainrots|game|sab|server|account")
+	rule("CARNEASADA", "taco|tacos", "like|likes|favorite|love|loves|kind|type|prefer|eat", "!brainrot|brainrots|merchant|truck|block|lucky|tuesday|combination|combinasion")
+
 	-- ================= NAVIDAD =================
 	rule(function()
 		local d = os.date("*t")
@@ -1655,7 +1665,7 @@ do
 		"do does did i im me you u in on at to for please guess tell say name names called call " ..
 		"sammy sammys spydersammy s be been am answer number thing one type write spell should would " ..
 		"exactly current currently now right real actual full here there know remember " ..
-		"can could tell give show riddle question quick hey guys ok okay so well how much many ever"):gmatch("%S+") do FILLER[w] = true end
+		"can could tell give show riddle question quick hey guys ok okay so well how much many ever have has got"):gmatch("%S+") do FILLER[w] = true end
 	for w in ("and plus then also with"):gmatch("%S+") do CONNECTOR[w] = true end
 	local PERSONAL_ANS = {}
 	for w in ("SAMMY SPYDERSAMMY YOUTUBE NOVA ROCKY SAMUEL FEBRUARY 2002 ALGERIA SAOPAULO BRAZIL BRAZILIAN BLUE PIZZA " ..
@@ -2057,15 +2067,27 @@ do
 		t = t:gsub("multiplied by", "*"):gsub("divided by", "/"):gsub("%f[%a]times%f[%A]", "*")
 			:gsub("%f[%a]plus%f[%A]", "+"):gsub("%f[%a]minus%f[%A]", "-"):gsub("%f[%a]over%f[%A]", "/")
 			:gsub("(%d)%s*x%s*(%d)", "%1*%2"):gsub("×", "*"):gsub("÷", "/")
-		t = t:gsub("^%s*what%s+is%s+", " "):gsub("^%s*whats%s+", " "):gsub("^%s*what's%s+", " ")
-			:gsub("^%s*how%s+much%s+is%s+", " "):gsub("^%s*calculate%s+", " "):gsub("^%s*solve%s+", " ")
-			:gsub("%s*equals?%s*$", " "):gsub("%s*=%s*$", " ")
-		local e = t:gsub("%s+", "")
+		-- se queda solo con la cuenta: "guys how much is 5+5" → "5+5" (lo demás tiene que ser relleno)
+		local MATH_FILL = { what = 1, is = 1, whats = 1, ["what's"] = 1, how = 1, much = 1, many = 1, guys = 1, hey = 1, the = 1,
+			answer = 1, of = 1, calculate = 1, solve = 1, equals = 1, equal = 1, quick = 1, question = 1, sammy = 1, ok = 1,
+			okay = 1, so = 1, please = 1, pls = 1, tell = 1, me = 1, ["do"] = 1, you = 1, know = 1, does = 1, make = 1, ["="] = 1,
+			lol = 1, easy = 1, one = 1, now = 1, ["if"] = 1, add = 1, ["and"] = 1, result = 1, get = 1, ["you"] = 1, i = 1 }
+		local s0, e0 = t:find("[%d%(][%d%.%s%+%-%*/%(%)]*[%d%)]")
+		if not s0 then return nil end
+		for w in (t:sub(1, s0 - 1) .. " " .. t:sub(e0 + 1)):gmatch("%S+") do
+			if not MATH_FILL[w] then return nil end
+		end
+		local e = t:sub(s0, e0):gsub("%s+", "")
 		if e == "" or not e:find("^[%d%.%+%-%*/%(%)]+$") or not e:find("%d[%+%-%*/]") then return nil end
 		local ok, v = pcall(evalExpr, e)
 		if not ok or type(v) ~= "number" then return nil end
 		return fmtNum(v)
 	end
+
+	local DROP_ONLY = {}
+	for w in ("guys guess ok okay so hey well lol quick question riddle please pls sammy yo alright now next last " ..
+		"the a an is it this that what whats which who whos how when where are can could you tell me do does did i " ..
+		"was were much many"):gmatch("%S+") do DROP_ONLY[w] = true end
 
 	local function buildVocab()
 		local v = {}
@@ -2124,9 +2146,20 @@ do
 		for _, qw in ipairs({ "what", "whats", "which", "who", "whos", "how", "when", "where", "name" }) do
 			text = text:gsub("[Aa][Nn][Dd]%s+(" .. qw .. ")%f[%A]", "+%1")
 		end
+		-- preguntas pegadas sin "and": "where i live  what tacos i like" → dos preguntas
+		for _, qw in ipairs({ "what", "whats", "where", "how", "who", "when" }) do
+			text = text:gsub("(%w)%s+(" .. qw .. ")%f[%A]", "%1+%2")
+			text = text:gsub("(%w)%s+(" .. qw:upper() .. ")%f[%A]", "%1+%2")
+			text = text:gsub("(%w)%s+(" .. qw:sub(1, 1):upper() .. qw:sub(2) .. ")%f[%A]", "%1+%2")
+		end
 		local clauses = {}
 		for clause in (text .. "+"):gmatch("([^%+,;&|\n]*)[%+,;&|\n]") do
-			if clause:find("%S") then clauses[#clauses + 1] = clause end
+			-- partes que son puro relleno ("guys", "guess", "ok so") no cuentan como pregunta
+			local real = false
+			for _, t in ipairs(tokenize(clause)) do
+				if not DROP_ONLY[t] and not CONNECTOR[t] then real = true break end
+			end
+			if real then clauses[#clauses + 1] = clause end
 		end
 		local frag = {}
 		for i, c in ipairs(clauses) do frag[i] = isFragment(c) end
