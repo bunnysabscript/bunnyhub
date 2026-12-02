@@ -103,7 +103,7 @@ do
 	fact("FEBRUARY24", "when is my birthday|when is sammy birthday|when is sammys birthday|my birthday|birthday date|when was i born|my birth date|birth date|date of birth|date i was born")
 	fact("24", "day i was born|what day was i born|birthday day|day of my birthday|what day is my birthday|day of the month i was born")
 	fact("2002", "birth year|born year|year born|year i was born")
-	fact("ALGERIA", "birthplace|where i was born|where was i born|where was i born at")
+	fact("ALGERIA", "birthplace|where i was born|where was i born|where was i born at|country i was born in|what country was i born in|country was i born in|country i was born|birth country|my birth country|country of birth")
 	fact("SAOPAULO", "city|my city|sammy city|state|my state|sammy state")
 	fact("BRAZIL", "country|my country|sammy country|sammy location|where am i from|where do i live|where does sammy live|where is sammy from")
 	fact("BRAZILIAN", "nationality|my nationality|sammy nationality")
@@ -2057,9 +2057,92 @@ do
 		local now = os.date("*t")
 		-- si la pregunta pide OTRA cosa sobre el dato ("today spelled backwards", "current month COST") no es para aquí
 		for _, t in ipairs(tk) do
-			if OPWORDS[t] and not ((t == "letter" or t == "letters") and has.alphabet) then return nil end
-			if ({ cost = 1, costs = 1, price = 1, worth = 1, robux = 1, rarity = 1, rare = 1, color = 1, made = 1, creator = 1,
+			if OPWORDS[t] and not ((t == "letter" or t == "letters") and has.alphabet) and t ~= "opposite" then return nil end
+			if t == "color" and (has.mix or has.mixing or has.mixed or has.combine) then -- "what color if you mix…": sí es para aquí
+			elseif ({ cost = 1, costs = 1, price = 1, worth = 1, robux = 1, rarity = 1, rare = 1, color = 1, made = 1, creator = 1,
 				spelled = 1, spell = 1, name = 1, brainrot = 1, brainrots = 1, mutation = 1, update = 1 })[t] then return nil end
+		end
+
+		-- "what number comes after 66 / before 100"
+		do
+			local nA = low:match(" number comes after (%-?%d+) ") or low:match(" number after (%-?%d+) ") or low:match(" comes after (%-?%d+) ")
+			if nA then return tostring(tonumber(nA) + 1) end
+			local nB = low:match(" number comes before (%-?%d+) ") or low:match(" number before (%-?%d+) ") or low:match(" comes before (%-?%d+) ")
+			if nB then return tostring(tonumber(nB) - 1) end
+		end
+		-- "what day will it be in 3 days" · "what day was it 2 days ago"
+		do
+			local nIn = low:match(" in (%d+) days? ")
+			local nAgo = low:match(" (%d+) days? ago ")
+			if has.day and (nIn or nAgo) and not has.month then
+				local off = nIn and tonumber(nIn) or -tonumber(nAgo)
+				local wd = os.date("*t", noon(now.year, now.month, now.day) + off * 86400).wday
+				return WEEKDAYS[wd]
+			end
+		end
+		-- "how old will i be next year / in 5 years" · "how old was i last year / 3 years ago"
+		if (has.old or has.age) and (has.i or has.sammy or has.my or has.you) then
+			local before = now.month < 2 or (now.month == 2 and now.day < 24)
+			local age = now.year - 2002 - (before and 1 or 0)
+			local nY = low:match(" in (%d+) years? ")
+			local nAgo = low:match(" (%d+) years? ago ")
+			if nY then return tostring(age + tonumber(nY)) end
+			if nAgo then return tostring(age - tonumber(nAgo)) end
+			if has.next and has.year then return tostring(age + 1) end
+			if has.last and has.year then return tostring(age - 1) end
+		end
+		-- "how many days are left in the year / month"
+		if has.days and (has.left or has.remaining or has.remain) then
+			local today = noon(now.year, now.month, now.day)
+			if has.year then return tostring(math.floor((noon(now.year, 12, 31) - today) / 86400 + 0.5)) end
+			if has.month then return tostring(daysIn(now.month, now.year) - now.day) end
+		end
+		-- "what is the opposite of up"
+		do
+			local w = low:match(" opposite of (%a+) ")
+			if w then
+				local OPP = { up = "DOWN", down = "UP", hot = "COLD", cold = "HOT", yes = "NO", no = "YES", left = "RIGHT", right = "LEFT",
+					day = "NIGHT", night = "DAY", black = "WHITE", white = "BLACK", big = "SMALL", small = "BIG", win = "LOSE", lose = "WIN",
+					old = "NEW", new = "OLD", fast = "SLOW", slow = "FAST", happy = "SAD", sad = "HAPPY", open = "CLOSE", close = "OPEN",
+					["in"] = "OUT", out = "IN", top = "BOTTOM", bottom = "TOP", good = "BAD", bad = "GOOD", love = "HATE", hate = "LOVE",
+					light = "DARK", dark = "LIGHT", rich = "POOR", poor = "RICH", ["true"] = "FALSE", ["false"] = "TRUE", start = "END",
+					["end"] = "START", first = "LAST", last = "FIRST", front = "BACK", back = "FRONT", north = "SOUTH", south = "NORTH",
+					east = "WEST", west = "EAST", boy = "GIRL", girl = "BOY", on = "OFF", off = "ON", high = "LOW", low = "HIGH",
+					tall = "SHORT", short = "TALL", full = "EMPTY", empty = "FULL", hard = "SOFT", soft = "HARD", wet = "DRY", dry = "WET",
+					heavy = "LIGHT", early = "LATE", late = "EARLY", above = "BELOW", below = "ABOVE", inside = "OUTSIDE", outside = "INSIDE",
+					strong = "WEAK", weak = "STRONG", buy = "SELL", sell = "BUY", give = "TAKE", take = "GIVE", alive = "DEAD", dead = "ALIVE" }
+				return OPP[w]
+			end
+		end
+		-- "what color do you get if you mix blue and yellow"
+		if has.mix or has.mixing or has.mixed or has.combine then
+			local cols = {}
+			for _, c in ipairs({ "red", "blue", "yellow", "white", "black", "green" }) do if has[c] then cols[#cols + 1] = c end end
+			if #cols == 2 then
+				local key = cols[1] .. "+" .. cols[2]
+				local MIX = { ["red+blue"] = "PURPLE", ["blue+yellow"] = "GREEN", ["red+yellow"] = "ORANGE", ["red+white"] = "PINK",
+					["white+black"] = "GRAY", ["blue+white"] = "LIGHTBLUE", ["yellow+green"] = "LIME", ["blue+green"] = "TEAL" }
+				return MIX[key] or MIX[cols[2] .. "+" .. cols[1]]
+			end
+		end
+		-- "what is the capital of brazil" · "capital of the country i was born in"
+		do
+			local place = low:match(" capital of (.-) ?$") or low:match(" capital city of (.-) ?$")
+			if place then
+				local CAP = { brazil = "BRASILIA", algeria = "ALGIERS", usa = "WASHINGTON", ["united states"] = "WASHINGTON",
+					america = "WASHINGTON", france = "PARIS", spain = "MADRID", italy = "ROME", japan = "TOKYO", mexico = "MEXICOCITY",
+					argentina = "BUENOSAIRES", portugal = "LISBON", germany = "BERLIN", england = "LONDON", uk = "LONDON",
+					["united kingdom"] = "LONDON", canada = "OTTAWA", russia = "MOSCOW", china = "BEIJING", colombia = "BOGOTA",
+					peru = "LIMA", chile = "SANTIAGO", venezuela = "CARACAS", australia = "CANBERRA", egypt = "CAIRO", india = "NEWDELHI",
+					korea = "SEOUL", ["south korea"] = "SEOUL", philippines = "MANILA", indonesia = "JAKARTA", turkey = "ANKARA",
+					morocco = "RABAT", greece = "ATHENS", netherlands = "AMSTERDAM", poland = "WARSAW", ukraine = "KYIV",
+					cuba = "HAVANA", ecuador = "QUITO", bolivia = "LAPAZ", paraguay = "ASUNCION", uruguay = "MONTEVIDEO" }
+				place = place:gsub("^the ", "")
+				if CAP[place] then return CAP[place] end
+				local country = solveClause(place)
+				if country then return CAP[tostring(country):lower()] end
+				return nil
+			end
 		end
 
 		-- "how many days until christmas / new year / my birthday"
@@ -2101,7 +2184,7 @@ do
 				for i, m in ipairs(MONTHS_U) do
 					if has[m:lower()] then return tostring(daysIn(i, now.year)) end
 				end
-				if has.year and not has.week then
+				if has.year and not has.week and not has.left and not has.remaining then
 					local y = now.year
 					return tostring((y % 4 == 0 and (y % 100 ~= 0 or y % 400 == 0)) and 366 or 365)
 				end
@@ -2157,11 +2240,12 @@ do
 		return nil
 	end
 
+
 	-- Operaciones sobre la respuesta: "what is my name backwards" → YMMAS, "how many letters in my name" → 5,
 	-- "first letter of my name" → S
 	local OP_STRIP = {}
 	for w in ("spelled spell spelt written write backwards backward reverse reversed in how many letters letter characters character " ..
-		"are there does have has of first last the"):gmatch("%S+") do OP_STRIP[w] = true end
+		"are there does have has of first last the word"):gmatch("%S+") do OP_STRIP[w] = true end
 	local function solveOps(text)
 		local tk = tokenize(text)
 		local has = {}
@@ -2385,6 +2469,67 @@ do
 		return fmtNum(v)
 	end
 
+	-- ==================== CUENTAS CON DATOS ====================
+	-- "my age times my favorite number" → 1608 · "the year sab was released minus the year i was born" → 23
+	-- "how many letters does my cats name have plus my age" → 28 · "half my age" → 12
+	local function numOf(phrase)
+		phrase = tostring(phrase or ""):gsub("^%s+", ""):gsub("%s+$", "")
+		phrase = phrase:gsub("^what%s+is%s+", ""):gsub("^whats%s+", ""):gsub("^what's%s+", ""):gsub("^how%s+much%s+is%s+", "")
+			:gsub("^calculate%s+", ""):gsub("^the%s+", "")
+		if phrase == "" then return nil end
+		local n = tonumber(phrase) or NUMW[phrase]
+		if n then return n end
+		local a = solveMath(phrase) or solveGK(phrase) or solveOps(phrase)
+		a = a and tostring(a):gsub(",", "")
+		if a and a:match("^%-?%d+%.?%d*$") then return tonumber(a) end
+		return nil
+	end
+	local function solveFactMath(text)
+		local t = " " .. tostring(text or ""):lower():gsub("[?!,]", " "):gsub("%s+", " ") .. " "
+		t = t:gsub("^%s*what%s+is%s+", " "):gsub("^%s*whats%s+", " "):gsub("^%s*what's%s+", " "):gsub("^%s*how%s+much%s+is%s+", " ")
+		local A, B
+		local function both(x, y)
+			local a, b = numOf(x), numOf(y)
+			if a and b then return a, b end
+		end
+		-- formas con palabras primero
+		for _, pat in ipairs({ { "sum of (.+) and (.+)", "+" }, { "total of (.+) and (.+)", "+" }, { "product of (.+) and (.+)", "*" },
+			{ "difference between (.+) and (.+)", "d" } }) do
+			A, B = t:match(pat[1])
+			if A then
+				local a, b = both(A, B)
+				if a then
+					if pat[2] == "+" then return fmtNum(a + b) elseif pat[2] == "*" then return fmtNum(a * b) else return fmtNum(math.abs(a - b)) end
+				end
+				return nil
+			end
+		end
+		for _, pat in ipairs({ { "^%s*half%s+of%s+(.+)$", 0.5 }, { "^%s*half%s+(.+)$", 0.5 }, { "^%s*double%s+(.+)$", 2 },
+			{ "^%s*triple%s+(.+)$", 3 }, { "^%s*twice%s+(.+)$", 2 } }) do
+			A = t:match(pat[1])
+			if A then local a = numOf(A) if a then return fmtNum(a * pat[2]) end return nil end
+		end
+		A = t:match("^%s*(.+)%s+squared%s*$")
+		if A then local a = numOf(A) if a then return fmtNum(a * a) end return nil end
+		A = t:match("^%s*(.+)%s+cubed%s*$")
+		if A then local a = numOf(A) if a then return fmtNum(a * a * a) end return nil end
+		for _, op in ipairs({ { " multiplied by ", "*" }, { " divided by ", "/" }, { " times ", "*" }, { " plus ", "+" },
+			{ " minus ", "-" }, { " + ", "+" }, { " - ", "-" }, { " x ", "*" }, { " * ", "*" }, { " / ", "/" } }) do
+			local s0, e0 = t:find(op[1], 1, true)
+			if s0 then
+				A, B = t:sub(1, s0 - 1), t:sub(e0 + 1)
+				local a, b = both(A, B)
+				if a then
+					if op[2] == "*" then return fmtNum(a * b) elseif op[2] == "+" then return fmtNum(a + b)
+					elseif op[2] == "-" then return fmtNum(a - b) elseif b ~= 0 then return fmtNum(a / b) end
+				end
+				return nil
+			end
+		end
+		return nil
+	end
+
+
 	local DROP_ONLY = {}
 	for w in ("guys guess ok okay so hey well lol quick question riddle please pls sammy yo alright now next last " ..
 		"the a an is it this that what whats which who whos how when where are can could you tell me do does did i " ..
@@ -2445,6 +2590,29 @@ do
 			if m then return m end
 		end
 		repeat local before = text text = text:gsub("(%d)%s*%+%s*(%d)", "%1 plus %2") until text == before -- "2 + 2" no es separador
+		-- "without spaces / in one word / all together" no cambian la respuesta (ya va sin espacios)
+		for _, pat in ipairs({ "[Ww]ithout [Ss]paces?", "[Nn]o [Ss]paces?", "[Ii]n [Oo]ne [Ww]ord", "[Aa]ll [Tt]ogether", "[Ww]ith [Nn]o [Ss]paces?" }) do
+			text = text:gsub(pat, " ")
+		end
+		-- "first letter of my name, my cats name and my dogs name" → S N R (la operación aplica a TODA la lista)
+		do
+			local low = text:lower()
+			local which, list = low:match("(%a+) letters? of (.+)$")
+			if (which == "first" or which == "last") and list and (list:find(",") or list:find(" and ")) then
+				local items, outL = {}, {}
+				for it in (list:gsub("%s+and%s+", ","):gsub("[%?%.!]", "")):gmatch("[^,]+") do
+					if it:find("%w") then items[#items + 1] = it end
+				end
+				for _, it in ipairs(items) do
+					local a = solveGK(it) or solveClause(it)
+					if not a and it:match("^%s*%a+%s*$") then a = it end
+					if not a then outL = nil break end
+					a = tostring(a):upper():gsub("[^%w]", "")
+					outL[#outL + 1] = which == "first" and a:sub(1, 1) or a:sub(-1)
+				end
+				if outL and #outL > 0 then return table.concat(outL) end
+			end
+		end
 		text = text:gsub("%?", "+")
 		for _, qw in ipairs({ "what", "whats", "which", "who", "whos", "how", "when", "where", "name" }) do
 			text = text:gsub("[Aa][Nn][Dd]%s+(" .. qw .. ")%f[%A]", "+%1")
@@ -2486,7 +2654,7 @@ do
 					if a == solveClause(ctx) then a = nil end
 				end
 			else
-				a = solveMath(clause) or solveGK(clause) or solveOps(clause)
+				a = solveMath(clause) or solveFactMath(clause) or solveGK(clause) or solveOps(clause)
 			end
 			if a then out[#out + 1] = expandNumber(a)
 			elseif not frag[i] then return nil end -- una parte sin respuesta = respuesta incompleta → mejor que conteste la IA
