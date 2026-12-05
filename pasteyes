@@ -1,4 +1,7 @@
 --[[
+  UPDATE 78 · CHRISTMAS (Dec 5 2026) — Star Lucky Block, Dragon Frostini, Coco and Mallo, Santalucci Natalucci,
+              Ski Ski Tree, Pipi Santini, Tortuginni Festivini, X-Mas Spirit, Krampus, Bros Machine leaving
+  + "reskin OF WHAT brainrot" ya no se parte en dos preguntas · regla rechazada → busca el dato exacto
   UPDATE 77 · KEYMAN RITUAL (Nov 28 2026) — Keyman, Los Keymen, Bird Bros, Key/Sari Sponge traits, Advent Calendar
   UPDATE 76 · HACKER MUTATION (Nov 21 2026) — Timmy Bros, Ball Bros, Kitsune, Papafrito, Puffin Muffin,
               Turkey Base, Hacker Wheel/Slap, Drakonite Horns/Mazen Hat/Nachito Bear traits
@@ -324,6 +327,43 @@ do
 	fact("TREECHRISTMAS", "advent calendar|new advent calendar|advent calendar name|christmas advent calendar|advent calendar theme")
 	fact("DECEMBER12026", "advent calendar start|when does advent calendar start|advent calendar date|advent calendar release date|when does the advent calendar begin")
 	fact("BIRDBROSLOSKEYMENKEYMAN", "update 77 brainrots|update 77 new brainrots|new brainrots update 77")
+	-- ==================== UPDATE 78 · CHRISTMAS (Dec 5 2026) + ADVENT CALENDAR 2026 + LEAKS ====================
+	fact("DECEMBER52026", "update 78 release date|update 78 date|when was update 78 released|when is update 78|christmas update release date|christmas update 2026 date")
+	fact("BROSMACHINE", "machine leaving update 78|machine leaving|machine removed in update 78|what machine is leaving|machine that is leaving|leaving machine|removed machine")
+	-- Star Lucky Block (leak de Sammy en Taco Tuesday admin abuse)
+	fact("STARLUCKYBLOCK", "star lucky block|starluckyblock|star block|leaked lucky block|lucky block i leaked|lucky block sammy leaked|accidentally leaked lucky block|lucky block i accidentally leaked|new lucky block|newest lucky block|latest lucky block|upcoming lucky block|next lucky block|christmas lucky block|first lucky block with exclusive trait|lucky block with exclusive trait|star light star bright")
+	fact("STAR", "star lucky block rarity|rarity of star lucky block")
+	fact("DRAGONFROSTINI", "dragon frostini|dragonfrostini|frostini|star lucky block brainrot|brainrot in star lucky block|brainrot inside star lucky block|star lucky block best brainrot|best brainrot in star lucky block|brainrot from star lucky block|only obtained from star lucky block|brainrot only from star lucky block|ice dragon|dragon santanini|dragon winterini|ice dragon brainrot|scrapped dragon|scrapped christmas dragon|dragon that lost the poll|poll loser dragon|lost the poll|new dragon|newest dragon|latest dragon|new dragon brainrot|newest dragon brainrot|limited quantity brainrot|new limited brainrot|i will finally become a real brainrot")
+	fact("ICEDRAGON", "dragon frostini old name|dragon frostini original name|dragon frostini scrapped name|old name of dragon frostini")
+	fact("SECRET", "dragon frostini rarity|coco and mallo rarity|santalucci natalucci rarity|ski ski tree rarity")
+	fact("DRAGONCANNELLONI", "dragon frostini reskin of|dragon frostini is a reskin of|dragon frostini based on|original of dragon frostini")
+	fact("DRAGONGINGERINI", "first christmas reskin of dragon cannelloni|dragon that won the poll|poll winner dragon|won the poll")
+	fact("DRAGONAQUANINI", "replaced dragon frostini|dragon frostini replacement|replacement of dragon frostini")
+	-- Advent Calendar 2026
+	fact("COCOANDMALLO", "coco and mallo|cocoandmallo|coco mallo|cocomallo|cocomello|coco and mello|hot chocolate brainrot|marshmallow brainrot|hot chocolate and marshmallow|best advent calendar brainrot|best advent calendar secret|second christmas duo|second christmas duo brainrot|new duo brainrot|newest duo brainrot|we love marshmallows")
+	fact("15.5MS", "coco and mallo income|cocomello income|coco mallo income")
+	fact("FISHINOCLOWNINO", "same stats as coco and mallo|coco and mallo same stats")
+	fact("COCOANDMANGO", "duo brainrot with same start name as coco and mallo|other coco duo|first coco duo|coco duo before coco and mallo")
+	fact("SANTALUCCINATALUCCI", "santalucci natalucci|santalucci|natalucci|santaluccinatalucci|centrucci reskin|reskin of centrucci nuclucci|centrucci nuclucci reskin|first reskin of centrucci nuclucci|worst advent calendar secret|im so excited for christmas im gonna explode")
+	fact("3.6MS", "santalucci natalucci income|santalucci income")
+	fact("CENTRUCCINUCLUCCI", "santalucci natalucci reskin of|santalucci natalucci is a reskin of|original of santalucci natalucci")
+	fact("SKISKITREE", "ski ski tree|skiskitree|skiing tree|tree on skis|christmas tree skiing|second tree brainrot|gotta go fast")
+	fact("5.75MS", "ski ski tree income")
+	fact("1.05B", "ski ski tree cost|ski ski tree price")
+	fact("TREETREETREESAHUR", "first tree brainrot")
+	-- Leaks de principios de diciembre
+	fact("PIPISANTINI", "pipi santini|pipisantini|santa pipi|second reskin of pipi corni|pipi corni christmas reskin|christmas pipi|santa elf brainrot|secretly one of santas elves|im secretly one of santas elves")
+	fact("PIPICORNI", "pipi santini reskin of|pipi santini is a reskin of|original of pipi santini")
+	fact("TORTUGINNIFESTIVINI", "tortuginni festivini|tortugginifestivini|tortuginnifestivini|tortuginni presentini|christmas tortuginni|second reskin of torrtuginni dragonfrutini|tortuginni christmas reskin|surely people cant hate me")
+	fact("TORRTUGINNIDRAGONFRUTINI", "tortuginni festivini reskin of|tortuginni festivini is a reskin of|original of tortuginni festivini")
+	fact("TORTUGINNISANDCASTLINI", "first reskin of torrtuginni dragonfrutini|first reskin of tortuginni")
+	fact("XMASSPIRIT", "xmas spirit|x mas spirit|xmasspirit|christmas spirit|present ghost|ghost present|christmas ghost|ghost brainrot christmas|i can finally enjoy the holidays")
+	fact("KRAMPUS", "krampus|krampus brainrot|christmas demon|christmas villain|krampus base")
+	fact("ELFINABOX", "elf in a box|elfinabox|elf box")
+	fact("SANTASANTASANTA", "santa santa santa|santasantasanta|triple santa")
+	fact("GINGERANDTREE", "ginger and tree|gingerandtree|gingee and tree|gingerbread and tree")
+	fact("XMASMOBY", "xmas moby|x mas moby|xmasmoby|christmas moby|jolly moby")
+	fact("DRAGONFROSTINIELFINABOXSANTASANTASANTAGINGERANDTREEXMASMOBYKRAMPUS", "update 78 brainrots|update 78 new brainrots|new brainrots update 78|christmas update brainrots")
 	fact("TIMMYBROSBALLBROSKITSUNEPAPAFRITOPUFFINMUFFIN", "update 76 brainrots|update 76 new brainrots|new brainrots update 76")
 
 	-- ==================== MERCHSHOP DLC ====================
@@ -385,12 +425,13 @@ do
 	local BRAINW = "brainrot|brainrots|secret|secrets"
 	local BLOCKW = "block|blocks"
 
-	rule(DRAGON_ANSWER, NEWW, "dragon|dragons")
+	rule("DRAGONFROSTINI", NEWW, "dragon|dragons")
 	rule(DRAGON_ANSWER, "extinct", "dragon|dragons")
 	rule("SKULLLUCKYBLOCK", "second|halloween", "lucky", BLOCKW)
-	rule("__NONE__", NEWW, "lucky", BLOCKW) -- cambia con cada evento → IA
+	rule("STARLUCKYBLOCK", NEWW .. "|upcoming|next|leaked|leak|leaks", "lucky", BLOCKW) -- Update 78 (cambiar cuando salga otro)
 	rule("500M", "skull", "lucky", BLOCKW, "cost|costs|price|buy")
 	rule("SKULL", "skull|halloween", "lucky", BLOCKW, "rarity|rare")
+	rule("DRAGONFROSTINI", "star", BESTW, BRAINW, "lucky", BLOCKW) -- Star Lucky Block (Update 78)
 	rule(DRAGON_ANSWER, BESTW, BRAINW, "lucky", BLOCKW)
 	rule("CANDICORNI", WORSTW, BRAINW, "lucky", BLOCKW)
 	rule(DRAGON_ANSWER, "6th|sixth", "reskin", "cannelloni|dragon")
@@ -601,6 +642,48 @@ do
 	rule("NEWYEARSMACHINE", "new", "year|years", "machine|machines")
 	rule("KEYMAN", "update", "77|seventyseven")
 
+	-- ==================== UPDATE 78 · CHRISTMAS RULES ====================
+	eventRules("DECEMBER", "5", "2026", "SATURDAY", "update", "78|seventyeight", REL)
+	eventRules("DECEMBER", "5", "2026", "SATURDAY", "christmas|xmas", "update", REL)
+	rule("BROSMACHINE", "machine|machines", "leaving|leave|leaves|removed|remove|removing|gone|going")
+	-- Star Lucky Block
+	rule("DRAGONFROSTINI", "star", "lucky|block", "brainrot|brainrots|secret|inside|contains|contain|get|obtain|obtained|only|exclusive|best|what|which")
+	rule("STAR", "star", "lucky", BLOCKW, "rarity|rare")
+	rule("STARLUCKYBLOCK", "lucky", BLOCKW, "leaked|leak|leaks|accidentally|accident|star|exclusive|christmas|xmas")
+	rule("STARLUCKYBLOCK", "lucky", BLOCKW, "dragon|frostini", "!best|top|highest|rarest|strongest|first|1st|skeleton|skeletonini|extinct")
+	-- Dragon Frostini
+	rule("DRAGONCANNELLONI", "frostini|ice dragon", "reskin|based|original|copy|resembles")
+	rule("ICEDRAGON", "frostini", "old|original|scrapped|previous|first|before", "name|called")
+	rule("DRAGONGINGERINI", "dragon|poll", "won|win|winner|beat|beats")
+	rule("DRAGONFROSTINI", "dragon|brainrot", "lost|lose|loser|scrapped", "poll|vote|voting")
+	rule("DRAGONFROSTINI", "limited", "quantity|amount|stock", "brainrot|brainrots|new|christmas|dragon", "!skull|halloween|keyman|keymen|ritual")
+	rule("DRAGONAQUANINI", "replaced|replace|replacement", "frostini|ice dragon")
+	-- Advent Calendar 2026
+	rule("COCOANDMALLO", "advent|calendar", BESTW, BRAINW .. "|income|reward|rewards")
+	rule("SANTALUCCINATALUCCI", "advent|calendar", WORSTW, BRAINW .. "|income")
+	rule("COCOANDMALLO", "hot", "chocolate|cocoa", "brainrot|marshmallow|duo|scarf")
+	rule("COCOANDMALLO", "marshmallow|marshmallows", "brainrot|duo|love|loves|christmas|scarf")
+	rule("COCOANDMALLO", "second|2nd", "christmas|xmas", "duo")
+	rule("FISHINOCLOWNINO", "same|identical", "stats|income", "coco|mallo|cocomello")
+	rule("CENTRUCCINUCLUCCI", "santalucci|natalucci", "reskin|based|original|copy")
+	rule("SANTALUCCINATALUCCI", "reskin|reskinned|christmas", "centrucci|nuclucci")
+	rule("SKISKITREE", "tree", "ski|skis|skiing|skier")
+	rule("SKISKITREE", "second|2nd", "tree", "brainrot|brainrots")
+	rule("TREETREETREESAHUR", "first|1st", "tree", "brainrot|brainrots")
+	-- Leaks
+	rule("DRAGONCANNELLONI", "dragon|ice", "frostini|dragon", "reskin|based|original|copy|resembles", "!gingerini|aquanini|skeletonini|first|1st|second|2nd|6th|sixth")
+	rule("SECRET", "rarity|rare", "frostini|mallo|cocomello|cocomallo|santalucci|natalucci")
+	rule("SECRET", "rarity|rare", "ski", "tree")
+	rule("15.5MS", "mallo|cocomello|cocomallo", "make|makes|earn|earns|generate|generates|income|per|second|sec")
+	rule("3.6MS", "santalucci|natalucci", "make|makes|earn|earns|generate|generates|income|per|second|sec")
+	rule("5.75MS", "ski", "tree", "make|makes|earn|earns|generate|generates|income|per|second|sec")
+	rule("1.05B", "ski", "tree", "cost|costs|price|buy|worth")
+	rule("DRAGONFROSTINIELFINABOXSANTASANTASANTAGINGERANDTREEXMASMOBYKRAMPUS", "update", "78|seventyeight", "brainrot|brainrots", "!best|top|worst|rarest|first|last|dragon|secret|income|cost|price")
+	rule("PIPICORNI", "pipi", "santini", "reskin|based|original|copy")
+	rule("PIPISANTINI", "reskin|christmas|xmas|santa", "pipi", "corni|pipi", "!santini")
+	rule("TORRTUGINNIDRAGONFRUTINI", "festivini", "reskin|based|original|copy")
+	rule("XMASSPIRIT", "ghost|spirit", "christmas|xmas|present|holiday|holidays", "brainrot|brainrots|new|leaked|leak|what|which")
+	rule("KRAMPUS", "christmas|xmas", "demon|villain|monster|evil|horns")
 	-- Keyman ritual (registered in tie-break order)
 	rule("KEY", "key|keyman", "ritual", "trait|traits")
 	rule("KEY", NEWW, "ritual", "trait|traits")
@@ -1878,6 +1961,7 @@ do
 
 		local ruled, ruleObj = matchRule(tk)
 		if ruled == "__NONE__" then return nil end
+		local ruleRejected = false
 		if ruled then
 			local words = {}
 			for _, set in ipairs(ruleObj.groups) do
@@ -1885,11 +1969,12 @@ do
 			end
 			if not ruleObj.free then
 				for _, t in ipairs(tk) do
-					if TYPEWORDS[t] and not words[t] then return nil end -- "how much does <highest multiplier> COST" ≠ HACKER
+					if TYPEWORDS[t] and not words[t] then ruleRejected = true break end -- "how much does <highest multiplier> COST" ≠ HACKER
 				end
-				if not typeOk(tk, ruled) then return nil end
+				if not ruleRejected and not typeOk(tk, ruled) then ruleRejected = true end
 			end
-			return string.rep(ruled, tailRepeat(tk))
+			if not ruleRejected then return string.rep(ruled, tailRepeat(tk)) end
+			-- la regla no pide ese tipo de dato → solo vale un dato EXACTO (cobertura total, sin fuzzy)
 		end
 
 		local out, i = {}, 1
@@ -1955,6 +2040,7 @@ do
 			return res
 		end
 		-- (si sobró algo, se intenta como error de dedo más abajo; si tampoco → nil)
+		if ruleRejected then return nil end -- antes era nil directo: no adivinar con fuzzy
 
 		local c, used = readRepeat(tk, n)
 		if used == 0 then
@@ -2617,12 +2703,22 @@ do
 		for _, qw in ipairs({ "what", "whats", "which", "who", "whos", "how", "when", "where", "name" }) do
 			text = text:gsub("[Aa][Nn][Dd]%s+(" .. qw .. ")%f[%A]", "+%1")
 		end
+		-- "a reskin OF what brainrot", "comes FROM what" → es UNA pregunta, no partir ahí
+		local PREP_Q = { of = 1, from = 1, ["in"] = 1, by = 1, to = 1, ["for"] = 1, with = 1, on = 1, at = 1, about = 1, into = 1, inside = 1, like = 1 }
+		for _, qw in ipairs({ "what", "whats", "where", "how" }) do
+			for _, v in ipairs({ qw, qw:upper(), qw:sub(1, 1):upper() .. qw:sub(2) }) do
+				text = text:gsub("%f[%a](%a+)(%s+)(" .. v .. ")%f[%A]", function(a, sp, w)
+					if PREP_Q[a:lower()] then return a .. sp .. "\1" .. w end
+				end)
+			end
+		end
 		-- preguntas pegadas sin "and": "where i live  what tacos i like" → dos preguntas
 		for _, qw in ipairs({ "what", "whats", "where", "how" }) do
 			text = text:gsub("(%w)%s+(" .. qw .. ")%f[%A]", "%1+%2")
 			text = text:gsub("(%w)%s+(" .. qw:upper() .. ")%f[%A]", "%1+%2")
 			text = text:gsub("(%w)%s+(" .. qw:sub(1, 1):upper() .. qw:sub(2) .. ")%f[%A]", "%1+%2")
 		end
+		text = text:gsub("\1", "")
 		local clauses = {}
 		for clause in (text .. "+"):gmatch("([^%+,;&|\n]*)[%+,;&|\n]") do
 			-- partes que son puro relleno ("guys", "guess", "ok so") no cuentan como pregunta
