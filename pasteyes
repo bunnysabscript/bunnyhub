@@ -1,4 +1,7 @@
 --[[
+  PREDICCIONES (Dec 6 2026) — fiestas calculadas (Nochebuena/Año Nuevo/día de la semana), estaciones, cultura navideña,
+              update actual/siguiente calculado (cada sábado), Drake #1 artist (DRAKE6), edad de Sammy en otros momentos
+  + FIX: "days left in december" (daba 31), "my dogs age" (daba 24), cuentas con una parte desconocida ya no inventan
   UPDATE 78 · CHRISTMAS (Dec 5 2026) — Star Lucky Block, Dragon Frostini, Coco and Mallo, Santalucci Natalucci,
               Ski Ski Tree, Pipi Santini, Tortuginni Festivini, X-Mas Spirit, Krampus, Bros Machine leaving
   + "reskin OF WHAT brainrot" ya no se parte en dos preguntas · regla rechazada → busca el dato exacto
@@ -428,7 +431,8 @@ do
 	rule("DRAGONFROSTINI", NEWW, "dragon|dragons")
 	rule(DRAGON_ANSWER, "extinct", "dragon|dragons")
 	rule("SKULLLUCKYBLOCK", "second|halloween", "lucky", BLOCKW)
-	rule("STARLUCKYBLOCK", NEWW .. "|upcoming|next|leaked|leak|leaks", "lucky", BLOCKW) -- Update 78 (cambiar cuando salga otro)
+	rule("DRAGONFROSTINI", NEWW .. "|upcoming|next|leaked|leak|christmas|xmas|star", "lucky", BLOCKW, BRAINW .. "|inside|contains|contain|get|obtain|best|top|exclusive", "!first|1st|skull|halloween|bee|taco|cost|price|rarity|rare")
+	rule("STARLUCKYBLOCK", NEWW .. "|upcoming|next|leaked|leak", "lucky", BLOCKW) -- Update 78 (cambiar cuando salga otro)
 	rule("500M", "skull", "lucky", BLOCKW, "cost|costs|price|buy")
 	rule("SKULL", "skull|halloween", "lucky", BLOCKW, "rarity|rare")
 	rule("DRAGONFROSTINI", "star", BESTW, BRAINW, "lucky", BLOCKW) -- Star Lucky Block (Update 78)
@@ -645,11 +649,11 @@ do
 	-- ==================== UPDATE 78 · CHRISTMAS RULES ====================
 	eventRules("DECEMBER", "5", "2026", "SATURDAY", "update", "78|seventyeight", REL)
 	eventRules("DECEMBER", "5", "2026", "SATURDAY", "christmas|xmas", "update", REL)
-	rule("BROSMACHINE", "machine|machines", "leaving|leave|leaves|removed|remove|removing|gone|going")
+	rule("BROSMACHINE", "machine|machines", "leaving|leave|removed|remove|removing|gone|going")
 	-- Star Lucky Block
 	rule("DRAGONFROSTINI", "star", "lucky|block", "brainrot|brainrots|secret|inside|contains|contain|get|obtain|obtained|only|exclusive|best|what|which")
 	rule("STAR", "star", "lucky", BLOCKW, "rarity|rare")
-	rule("STARLUCKYBLOCK", "lucky", BLOCKW, "leaked|leak|leaks|accidentally|accident|star|exclusive|christmas|xmas")
+	rule("STARLUCKYBLOCK", "lucky", BLOCKW, "leaked|leak|accidentally|accident|star|exclusive|christmas|xmas")
 	rule("STARLUCKYBLOCK", "lucky", BLOCKW, "dragon|frostini", "!best|top|highest|rarest|strongest|first|1st|skeleton|skeletonini|extinct")
 	-- Dragon Frostini
 	rule("DRAGONCANNELLONI", "frostini|ice dragon", "reskin|based|original|copy|resembles")
@@ -684,6 +688,20 @@ do
 	rule("TORRTUGINNIDRAGONFRUTINI", "festivini", "reskin|based|original|copy")
 	rule("XMASSPIRIT", "ghost|spirit", "christmas|xmas|present|holiday|holidays", "brainrot|brainrots|new|leaked|leak|what|which")
 	rule("KRAMPUS", "christmas|xmas", "demon|villain|monster|evil|horns")
+	-- ==================== ARTISTA #1 DE SAMMY (Drake · "the 6") ====================
+	-- "who was my 1# artist this year and what is the number associated with them" → DRAKE6
+	rule("DRAKE6", "who|whos|and|also", "artist|singer|rapper|musician", "number|numbers", "associated|associate|linked|related|connected|represents|represent", "!plus|minus|divided|multiplied|sum|add|subtract|difference|product|squared")
+	RULES[#RULES].free = true -- todo en una frase sin "what" que la parta
+	rule("6", "number|numbers", "of|for", "artist|singer|rapper|musician", "!1|one|1st|first|top|best|most", "!plus|minus|divided|multiplied|sum|add|subtract|difference|product|squared")
+	RULES[#RULES].free = true -- "the number OF my favorite artist"
+	rule("DRAKE", "artist|singer|rapper|musician", "1|top|best|number|most|first|1st|wrapped|listened|main|one", "!associated|associate|linked|related|connected|and|plus|cat|dog|name|color|food")
+	RULES[#RULES].free = true -- lleva who/year/this year: sin chequeo de tipo
+	rule("DRAKE", "artist|singer|rapper|musician", "favorite|fav", "year|wrapped|2026|spotify", "!associated|associate|linked|related|connected|and|plus|cat|dog|name|color|food")
+	RULES[#RULES].free = true
+	rule("6", "number|numbers", "associated|associate|linked|related|connected|represents|represent", "them|him|drake|artist|they|he|rapper|singer|drakes", "!plus|minus|divided|multiplied|sum|add|subtract|difference|product|squared")
+	RULES[#RULES].free = true
+	rule("6", "drake|drakes", "number|numbers", "!album|albums|songs|song|grammys|grammy|old|age")
+	RULES[#RULES].free = true
 	-- Keyman ritual (registered in tie-break order)
 	rule("KEY", "key|keyman", "ritual", "trait|traits")
 	rule("KEY", NEWW, "ritual", "trait|traits")
@@ -729,7 +747,7 @@ do
 		local d = os.date("*t")
 		local before = d.month < 2 or (d.month == 2 and d.day < 24)
 		return tostring(d.year - 2002 - (before and 1 or 0))
-	end, "age", "how|my|i|sammy", "!brainrot|brainrots|game|sab|server|account")
+	end, "age", "how|my|i|sammy", "!brainrot|brainrots|game|sab|server|account|dog|cat|cats|brother|sister|sisters|mom|moms|dad|dads|mother|father|wife|friend|pet|girlfriend|boyfriend|son|daughter|family|grandma|grandpa|uncle|aunt|cousin|plus|minus|divided|multiplied|sum|add|subtract|difference|product|squared|half|double|triple|twice|time")
 	rule("CARNEASADA", "taco|tacos", "like|likes|favorite|love|loves|kind|type|prefer|eat", "!brainrot|brainrots|merchant|truck|block|lucky|tuesday|combination|combinasion")
 
 	-- ================= ADIVINANZAS CLÁSICAS (por si Sammy pone un riddle "de verdad") =================
@@ -807,9 +825,78 @@ do
 	rule("25", "christmas|xmas", "day", "month")
 	rule("DECEMBER25", "christmas|xmas", "date|when")
 	rule("DECEMBER", "christmas|xmas", "month", "!day")
-	rule("FRIDAY", "christmas|xmas", "day", "week|weekday") -- 25/12/2026 = viernes
-	rule("24", "christmas|xmas", "eve", "day|number")
-	rule("DECEMBER24", "christmas|xmas", "eve", "date|when")
+	-- días de la semana / fechas de fiestas CALCULADOS (sirven cualquier año)
+	local function hNoon(y, m, d) return os.time({ year = y, month = m, day = d, hour = 12 }) end
+	local function hNext(m, d)
+		local t = os.date("*t")
+		local today, tgt = hNoon(t.year, t.month, t.day), hNoon(t.year, m, d)
+		if tgt < today then tgt = hNoon(t.year + 1, m, d) end
+		return tgt
+	end
+	local function hWD(m, d) return function() return os.date("%A", hNext(m, d)):upper() end end
+	local function free() RULES[#RULES].free = true end
+	rule(hWD(12, 25), "christmas|xmas", "day|days|weekday", "week|weekday", "!eve") free()
+	rule(hWD(12, 24), "christmas|xmas", "eve", "week|weekday") free()
+	rule("24", "christmas|xmas", "eve", "day|number", "!week|weekday|until|till|left|many") free()
+	rule("DECEMBER24", "christmas|xmas", "eve", "date|when", "!week|weekday") free()
+	rule(hWD(12, 31), "new", "year|years", "eve", "week|weekday") free()
+	rule("DECEMBER31", "new", "year|years", "eve", "date|when", "!week|weekday") free()
+	rule(hWD(1, 1), "new", "year|years", "week|weekday", "!eve") free()
+	rule("JANUARY1", "new", "year|years", "date|when|day", "!eve|week|weekday|until|till|left|many|old|brainrot|update|event") free()
+	rule(function() return tostring(os.date("*t").year + 1) end, "next", "year", "what|which|whats", "!old|age|birthday|update|brainrot|brainrots|mutation|event|i|my|sammy|you") free()
+	rule(function() return tostring(os.date("*t").year + 1) end, "year", "after", "new", "year|years", "!old|age|birthday") free()
+	rule("CHRISTMAS", "holiday|holidays|celebrate|celebrated", "december|25|25th", "!eve|24|24th|31|31st") free()
+	rule("CHRISTMASEVE", "holiday|holidays|celebrate|celebrated", "december", "24|24th") free()
+	rule("NEWYEARSEVE", "holiday|holidays|celebrate|celebrated", "december", "31|31st") free()
+
+	-- ================= UPDATES (cada sábado: Update 78 = sáb 5 dic 2026) =================
+	local function updInfo()
+		local t = os.date("*t")
+		local weeks = math.floor((hNoon(t.year, t.month, t.day) - hNoon(2026, 12, 5)) / (7 * 86400))
+		return 78 + weeks, hNoon(2026, 12, 5) + (weeks + 1) * 7 * 86400
+	end
+	local UPDN = "!77|78|79|76|75|seventysix|seventyseven|seventyeight|name|called|brainrot|brainrots|mutation|date|when|release|released|day"
+	rule(function() return tostring((updInfo())) end, "update", "current|now|on|this|latest|newest|recent|new", "what|which|whats|number", UPDN, "!next|upcoming|last|previous") free()
+	rule(function() return tostring(updInfo() + 1) end, "update", "next|upcoming|coming", "what|which|whats|number", UPDN) free()
+	rule(function() local _, nxt = updInfo() return os.date("%B", nxt):upper() .. tonumber(os.date("%d", nxt)) .. os.date("%Y", nxt) end,
+		"update", "next|upcoming|coming", "when|date") free()
+	rule("SATURDAY", "update|admin|abuse", "day|days|weekday", "come|comes|out|release|released|happen|happens|is|are|what|which", "!next|upcoming|last|previous|77|78|79|76|75|date") free()
+	rule("TUESDAY", "taco", "tuesday|day", "day|weekday|what|which|when", "!lucky|block|brainrot|brainrots|merchant") free()
+
+	-- ================= ESTACIONES (hemisferio norte, calculado) =================
+	local function seasonNow()
+		local t = os.date("*t")
+		local md = t.month * 100 + t.day
+		if md >= 1221 or md < 320 then return "WINTER" elseif md < 621 then return "SPRING" elseif md < 922 then return "SUMMER" end
+		return "AUTUMN"
+	end
+	rule(seasonNow, "season", "it|now|current|currently|this|we|are|today", "!christmas|xmas|after|before|next|previous|halloween|easter|summer|winter|spring|autumn|fall|birthday|brazil|first|last") free()
+	rule("WINTER", "season", "christmas|xmas|december|snow|snowing") free()
+	rule("WINTER", "season", "after|next", "autumn|fall") free()
+	rule("SPRING", "season", "after|next", "winter") free()
+	rule("SUMMER", "season", "after|next", "spring") free()
+	rule("AUTUMN", "season", "after|next", "summer") free()
+	rule("TORONTO", "drake", "city|hometown|town") free()
+	rule("CANADA", "drake", "from|country|born|nationality", "!city|town|hometown") free()
+
+	-- ================= CULTURA NAVIDEÑA =================
+	classic("NORTHPOLE", "santa|santas|claus", "live|lives|home|from|house")
+	classic("RED", "santa|santas|claus", "suit|clothes|outfit|wear|coat", "!trait|traits")
+	classic("RUDOLPH", "red", "nose|nosed|nosed", "reindeer")
+	classic("HOHOHO", "santa|santas|claus", "say|laugh|laughs|catchphrase")
+	classic("STAR", "top|topper", "christmas|xmas", "tree")
+	classic("CHIMNEY", "santa|santas|claus", "get|gets|enter|come|comes|into|down|go|goes", "house|home|houses|homes|down")
+	classic("CARROT", "snowman|snowmans|snowmen", "nose")
+	classic("SLEIGH", "santa|santas|claus", "ride|rides|drive|drives|fly|flies|travel|travels|vehicle")
+	classic("ELVES", "help|helps|helpers|make|makes|build|builds", "santa|santas|claus", "toys|toy|gifts")
+	classic("COOKIES", "leave|left|give|out", "santa|santas|claus", "!bad|naughty|reindeer")
+	classic("COAL", "santa|santas|claus", "bad|naughty", "kids|children|people|boys|girls|list")
+	classic("MRSCLAUS", "santa|santas|claus", "wife")
+	classic("OLAF", "snowman", "frozen")
+	classic("GRINCH", "stole|steal|steals|stolen", "christmas|xmas")
+	classic("GREEN", "grinch", "color")
+	classic("SNOW", "falls|fall", "never|but|doesnt|dont", "hurt|hurts|broken|break|breaks", "winter|cold|white|december|christmas")
+	classic("PUDDLE", "snowman|snowmen", "summer|melt|melts|melted")
 	rule("FLYINGBEE", NEWW, "bee|flying", "gear|gears")
 	rule("HACKERSLAP", NEWW, "gear|gears")
 	rule("HACKERWHEEL", NEWW .. "|hacker", "wheel")
@@ -2141,6 +2228,18 @@ do
 		local has = {}
 		for _, t in ipairs(tk) do has[t] = true end
 		local now = os.date("*t")
+		-- edad de Sammy en otros momentos (antes del filtro: lleva "made"/"sab")
+		if (has.i or has.my or has.sammy) and not (has.dog or has.cat or has.brother or has.sister or has.mom or has.dad) then
+			local before0 = now.month < 2 or (now.month == 2 and now.day < 24)
+			local age0 = now.year - 2002 - (before0 and 1 or 0)
+			local turnN = low:match(" turn (%d+) ") or low:match(" be (%d+) ")
+			if turnN and (has["until"] or has.till or has.til or has.before) and (has.years or has.year) then
+				local dd = tonumber(turnN) - age0
+				if dd > 0 then return tostring(dd) end
+			end
+			-- SAB salió el 16 may 2025 → Sammy tenía 23
+			if (has.old or has.age) and has.was and (has.sab or has.game) and (has.made or has.released or has.created or has.release or has.make or has.came) then return "23" end
+		end
 		-- si la pregunta pide OTRA cosa sobre el dato ("today spelled backwards", "current month COST") no es para aquí
 		for _, t in ipairs(tk) do
 			if OPWORDS[t] and not ((t == "letter" or t == "letters") and has.alphabet) and t ~= "opposite" then return nil end
@@ -2175,13 +2274,15 @@ do
 			if nY then return tostring(age + tonumber(nY)) end
 			if nAgo then return tostring(age - tonumber(nAgo)) end
 			if has.next and has.year then return tostring(age + 1) end
+			if has.next and (has.birthday or has.bday) then return tostring(age + 1) end
+
 			if has.last and has.year then return tostring(age - 1) end
 		end
 		-- "how many days are left in the year / month"
 		if has.days and (has.left or has.remaining or has.remain) then
 			local today = noon(now.year, now.month, now.day)
 			if has.year then return tostring(math.floor((noon(now.year, 12, 31) - today) / 86400 + 0.5)) end
-			if has.month then return tostring(daysIn(now.month, now.year) - now.day) end
+			if has.month or has[MONTHS_U[now.month]:lower()] then return tostring(daysIn(now.month, now.year) - now.day) end
 		end
 		-- "what is the opposite of up"
 		do
@@ -2193,7 +2294,7 @@ do
 					["in"] = "OUT", out = "IN", top = "BOTTOM", bottom = "TOP", good = "BAD", bad = "GOOD", love = "HATE", hate = "LOVE",
 					light = "DARK", dark = "LIGHT", rich = "POOR", poor = "RICH", ["true"] = "FALSE", ["false"] = "TRUE", start = "END",
 					["end"] = "START", first = "LAST", last = "FIRST", front = "BACK", back = "FRONT", north = "SOUTH", south = "NORTH",
-					east = "WEST", west = "EAST", boy = "GIRL", girl = "BOY", on = "OFF", off = "ON", high = "LOW", low = "HIGH",
+					east = "WEST", west = "EAST", naughty = "NICE", nice = "NAUGHTY", summer = "WINTER", winter = "SUMMER", spring = "AUTUMN", autumn = "SPRING", fall = "SPRING", boy = "GIRL", girl = "BOY", on = "OFF", off = "ON", high = "LOW", low = "HIGH",
 					tall = "SHORT", short = "TALL", full = "EMPTY", empty = "FULL", hard = "SOFT", soft = "HARD", wet = "DRY", dry = "WET",
 					heavy = "LIGHT", early = "LATE", late = "EARLY", above = "BELOW", below = "ABOVE", inside = "OUTSIDE", outside = "INSIDE",
 					strong = "WEAK", weak = "STRONG", buy = "SELL", sell = "BUY", give = "TAKE", take = "GIVE", alive = "DEAD", dead = "ALIVE" }
@@ -2231,6 +2332,13 @@ do
 			end
 		end
 
+		-- "what is the 12th month" / "first month of the year"
+		if has.month and not has.days and not has.day then
+			local ORDM = { first = 1, second = 2, third = 3, fourth = 4, fifth = 5, sixth = 6, seventh = 7, eighth = 8, ninth = 9, tenth = 10, eleventh = 11, twelfth = 12, last = 12 }
+			local n = tonumber(low:match(" (%d+)st ") or low:match(" (%d+)nd ") or low:match(" (%d+)rd ") or low:match(" (%d+)th ") or "")
+			if not n then for w, v in pairs(ORDM) do if has[w] then n = v break end end end
+			if n and n >= 1 and n <= 12 and not has.after and not has.before and not has.birthday then return MONTHS_U[n] end
+		end
 		-- "how many days until christmas / new year / my birthday"
 		if has.days and (has["until"] or has.till or has.til or has.before or has.left or has.away) then
 			for _, h in ipairs(HOLIDAYS) do
