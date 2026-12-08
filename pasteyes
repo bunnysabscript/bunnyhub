@@ -1,4 +1,6 @@
 --[[
+  UPDATE 78 REAL (Dec 8 2026) — Christmas Fuse (16, best KRAMPUS 450M/s), Jolly Moby, Gingee and Tree, Santa Corni,
+              Torrtuginni Festivini, X-Mas Spirit, Tang Tang Krampulang, Frognog, Nutcracker, OG buffs, Skibidi license
   PREDICCIONES (Dec 6 2026) — fiestas calculadas (Nochebuena/Año Nuevo/día de la semana), estaciones, cultura navideña,
               update actual/siguiente calculado (cada sábado), Drake #1 artist (DRAKE6), edad de Sammy en otros momentos
   + FIX: "days left in december" (daba 31), "my dogs age" (daba 24), cuentas con una parte desconocida ya no inventan
@@ -46,7 +48,7 @@ do
 		"RAINBOWMACHINE", "BUBBLEGUMMACHINE", "FUSEMACHINE", "CRAFTMACHINE", "WITCHFUSE",
 		"BRAINROTDEALER", "BRAINROTTRADER", "SANTASFUSE", "SANTASSHOP", "NEWYEARSMACHINE",
 		"DUELSMACHINE", "CUPIDSMACHINE", "TRADEMACHINE", "DIVINEFUSE", "EGGINCUBATOR",
-		"CYBERCRAFTMACHINE", "SUMMERFUSE", "LOSTRADERS", "HAUNTEDFUSE", "BROSMACHINE" }
+		"CYBERCRAFTMACHINE", "SUMMERFUSE", "LOSTRADERS", "HAUNTEDFUSE", "BROSMACHINE", "CHRISTMASFUSE" }
 
 	local MUTATIONS = { "GOLD", "DIAMOND", "RAINBOW", "BLOODROT", "CANDY", "LAVA", "GALAXY",
 		"YINYANG", "RADIOACTIVE", "CURSED", "DIVINE", "CYBER", "PHANTOM", "CRYSTAL", "ECLIPSE", "HACKER" }
@@ -243,7 +245,7 @@ do
 	local BROS_ADMIN = {
 		{ n = "dragon cannelloni",   name = "DRAGONCANNELLONI",   income = "250MS", stock = "100", rarity = "SECRET", recipe = "GARAMAANDMADUNDUNGLASECRETCOMBINASION" },
 		{ n = "strawberry elephant", name = "STRAWBERRYELEPHANT", income = "750MS", stock = "1",   rarity = "OG",     recipe = "DRACULINOARCABROSPOLAROIDINIORCHIDOX" },
-		{ n = "meowl",               name = "MEOWL",              income = "600MS", stock = "2",   rarity = "OG",     recipe = "PLANTBROSCOLACAT" },
+		{ n = "meowl",               name = "MEOWL",              income = "700MS", stock = "2",   rarity = "OG",     recipe = "PLANTBROSCOLACAT" },
 		{ n = "kitsune",             name = "KITSUNE",            income = "240MS", stock = "1",   rarity = "SECRET", recipe = "PAPAFRITOPUFFINMUFFIN" },
 	}
 	for _, a in ipairs(BROS_ADMIN) do
@@ -355,18 +357,52 @@ do
 	fact("1.05B", "ski ski tree cost|ski ski tree price")
 	fact("TREETREETREESAHUR", "first tree brainrot")
 	-- Leaks de principios de diciembre
-	fact("PIPISANTINI", "pipi santini|pipisantini|santa pipi|second reskin of pipi corni|pipi corni christmas reskin|christmas pipi|santa elf brainrot|secretly one of santas elves|im secretly one of santas elves")
-	fact("PIPICORNI", "pipi santini reskin of|pipi santini is a reskin of|original of pipi santini")
-	fact("TORTUGINNIFESTIVINI", "tortuginni festivini|tortugginifestivini|tortuginnifestivini|tortuginni presentini|christmas tortuginni|second reskin of torrtuginni dragonfrutini|tortuginni christmas reskin|surely people cant hate me")
+	fact("SANTACORNI", "santa corni|santacorni|pipi santini|pipisantini|santa pipi|second reskin of pipi corni|pipi corni christmas reskin|christmas pipi|santa elf brainrot|secretly one of santas elves|im secretly one of santas elves")
+	fact("PIPICORNI", "pipi santini reskin of|pipi santini is a reskin of|original of pipi santini|santa corni reskin of|santa corni is a reskin of|original of santa corni")
+	fact("TORRTUGINNIFESTIVINI", "torrtuginni festivini|torrtuginnifestivini|tortuginni festivini|tortugginifestivini|tortuginnifestivini|tortuginni presentini|christmas tortuginni|second reskin of torrtuginni dragonfrutini|tortuginni christmas reskin|surely people cant hate me")
 	fact("TORRTUGINNIDRAGONFRUTINI", "tortuginni festivini reskin of|tortuginni festivini is a reskin of|original of tortuginni festivini")
 	fact("TORTUGINNISANDCASTLINI", "first reskin of torrtuginni dragonfrutini|first reskin of tortuginni")
 	fact("XMASSPIRIT", "xmas spirit|x mas spirit|xmasspirit|christmas spirit|present ghost|ghost present|christmas ghost|ghost brainrot christmas|i can finally enjoy the holidays")
-	fact("KRAMPUS", "krampus|krampus brainrot|christmas demon|christmas villain|krampus base")
+	fact("KRAMPUS", "krampus|krampus brainrot|christmas demon|christmas villain|krampus base|best christmas brainrot|best christmas secret|best christmas fuse brainrot|best secret|best secret brainrot|strongest secret|highest secret|best secret in the game|richest secret|syrup samurai reskin")
+	fact("450MS", "krampus income|krampus generate|krampus generates")
+	fact("450B", "krampus cost|krampus price")
+	fact("TANGTANGKRAMPULANG", "tang tang krampulang|tangtangkrampulang|krampulang")
+	fact("31.5MS", "tang tang krampulang income")
+	fact("FROGNOG", "frognog|frog nog|eggnog frog")
+	fact("292.5KS", "frognog income")
+	fact("NUTCRACKER", "nutcracker|nut cracker|best christmas brainrot god|best brainrot god in christmas fuse")
+	fact("324.75KS", "nutcracker income")
+	fact("207.5KS", "santa corni income")
+	fact("1.4MS", "torrtuginni festivini income|tortuginni festivini income")
+	fact("8MS", "gingee and tree income|ginger and tree income")
+	fact("1.3B", "gingee and tree cost|gingee and tree price|ginger and tree cost")
+	fact("PIZZAANDRANCH", "gingee and tree reskin of|gingee and tree is a reskin of|original of gingee and tree|ginger and tree reskin of")
+	fact("195MS", "jolly moby income|xmas moby income")
+	fact("190B", "jolly moby cost|jolly moby price|xmas moby cost")
+	fact("CAPITANOMOBY", "jolly moby reskin of|jolly moby is a reskin of|original of jolly moby|xmas moby reskin of")
+	fact("JELLYMOBY", "first reskin of capitano moby")
+	fact("100", "how many jolly moby did i give|jolly moby riddle prize|how many jolly moby in the riddle")
+	fact("76MS", "xmas spirit income|x mas spirit income|present ghost income")
+	fact("23B", "xmas spirit cost|x mas spirit cost|xmas spirit price")
+	fact("XMASSPIRIT", "first brainrot that starts with x|first brainrot starting with x|brainrot that starts with x|brainrot starting with x|first spirit brainrot|spirit brainrot")
+	fact("BATINTHEBOX", "elf in a box reskin of|elf in a box is a reskin of|original of elf in a box")
+	fact("DUGDUGDUG", "santa santa santa reskin of|santa santa santa is a reskin of|original of santa santa santa")
+	fact("NOOBINISANTANINI", "worst christmas fuse brainrot|worst brainrot in christmas fuse|worst christmas brainrot")
+	-- OGs (Update 78): Skibidi Toilet ya no sale (licencia vencida), buffs a los OG
+	fact("SKIBIDITOILET", "og that cant spawn|og that doesnt spawn|og that no longer spawns|og no longer obtainable|unobtainable og|og with expired license|expired license|brainrot with expired license|og that stopped spawning|brainrot that stopped spawning|license expired")
+	fact("LICENSE", "why cant skibidi toilet spawn|why skibidi toilet doesnt spawn|why is skibidi toilet unobtainable|why did skibidi toilet stop spawning")
+	fact("MEOWL", "og that got buffed the most|most buffed og|biggest og buff")
+	fact("650MS", "headless horseman income")
+	fact("550MS", "john pork income")
+	fact("500MS", "skibidi toilet income")
+	fact("4", "how many ogs got buffed|how many og got buffed|how many ogs did i buff")
+	-- Update 79 (12 dic): Star Lucky Block
+	fact("STARLUCKYBLOCK", "update 79|whats in update 79|what is coming in update 79|what is coming next update|update 79 lucky block|lucky block in update 79")
 	fact("ELFINABOX", "elf in a box|elfinabox|elf box")
 	fact("SANTASANTASANTA", "santa santa santa|santasantasanta|triple santa")
-	fact("GINGERANDTREE", "ginger and tree|gingerandtree|gingee and tree|gingerbread and tree")
-	fact("XMASMOBY", "xmas moby|x mas moby|xmasmoby|christmas moby|jolly moby")
-	fact("DRAGONFROSTINIELFINABOXSANTASANTASANTAGINGERANDTREEXMASMOBYKRAMPUS", "update 78 brainrots|update 78 new brainrots|new brainrots update 78|christmas update brainrots")
+	fact("GINGEEANDTREE", "gingee and tree|gingeeandtree|ginger and tree|gingerandtree|gingerbread and tree|gingerbread brainrot|gingerbread cookie and tree|first reskin of pizza and ranch|pizza and ranch reskin|christmas pizza and ranch")
+	fact("JOLLYMOBY", "jolly moby|jollymoby|xmas moby|x mas moby|xmasmoby|christmas moby|christmas ship|second reskin of capitano moby|capitano moby christmas reskin")
+	fact("SANTACORNIFROGNOGNUTCRACKERTORRTUGINNIFESTIVINIGINGEEANDTREETANGTANGKRAMPULANGXMASSPIRITJOLLYMOBYKRAMPUS", "update 78 brainrots|update 78 new brainrots|new brainrots update 78|christmas update brainrots")
 	fact("TIMMYBROSBALLBROSKITSUNEPAPAFRITOPUFFINMUFFIN", "update 76 brainrots|update 76 new brainrots|new brainrots update 76")
 
 	-- ==================== MERCHSHOP DLC ====================
@@ -417,6 +453,13 @@ do
 
 	local NEWW = "new|newest|latest|last|recent|newer|newly"
 
+	-- ==================== UPDATE 78 · CHRISTMAS FUSE (globo de nieve, 16 brainrots) ====================
+	local XF = "christmas|xmas|snow|globe|snowglobe|20th|twentieth"
+	rule("KRAMPUS", "best|top|highest|rarest|strongest|richest", "brainrot|brainrots|secret|one", XF, "machine|fuse|globe")
+	rule("NOOBINISANTANINI", "worst|lowest|weakest|cheapest|poorest", "brainrot|brainrots|one", XF, "machine|fuse|globe")
+	rule("16", "how", "many", XF, "machine|fuse|brainrot|brainrots")
+	rule("BROSMACHINE", XF, "fuse|machine", "before|previous|prior|last")
+	rule("CHRISTMASFUSE", "machine|fuse", "snow|globe|snowglobe|christmas|xmas", "!best|top|worst|how|many|before|previous|after|next|brainrot|brainrots")
 	rule("PHOENIX", "best|top|highest|rarest|strongest|richest", "brainrot|brainrots|secret", "haunted|19th|nineteenth", "machine|fuse")
 	rule("PHOENIX", "best|top|highest|rarest|strongest|richest", "brainrot|brainrots|secret", "machine|machines|fuse")
 
@@ -498,13 +541,12 @@ do
 	eventRules("NOVEMBER", "14", "2026", "SATURDAY", "update", "75", REL)
 
 	rule("BIRDBROS", NEWW, "bros", "brainrot|brainrots|secret")
-	rule("BROSMACHINE", NEWW, MACH)
+	rule("CHRISTMASFUSE", NEWW, MACH) -- Update 78 (antes Bros Machine)
 	rule("BROSMACHINE", "75|seventyfive", "update")
-	rule("BROSMACHINE", NEWW, "bros", MACH)
 	rule("HAUNTEDFUSE", "bros", MACH, PREVW .. "|" .. "before|prior|last")
 	rule("CHRISTMASFUSE", "bros", MACH, NEXTW)
 	rule("SCARYBROS", BESTW, "brainrot|brainrots|secret", "bros", MACH)
-	rule("SCARYBROS", BESTW, BRAINW, NEWW, MACH) -- newest machine = Bros Machine
+	rule("KRAMPUS", BESTW, BRAINW, NEWW, MACH, "!bros") -- newest machine = Christmas Fuse
 	rule("TIMMYBROS", WORSTW, "brainrot|brainrots|secret", "bros", MACH)
 	rule("13", "how", "many", "brainrot|brainrots|secret", "bros", MACH)
 	rule("13", "how", "many", "bros", "there|total|machine|brainrots|brainrot")
@@ -682,9 +724,21 @@ do
 	rule("3.6MS", "santalucci|natalucci", "make|makes|earn|earns|generate|generates|income|per|second|sec")
 	rule("5.75MS", "ski", "tree", "make|makes|earn|earns|generate|generates|income|per|second|sec")
 	rule("1.05B", "ski", "tree", "cost|costs|price|buy|worth")
-	rule("DRAGONFROSTINIELFINABOXSANTASANTASANTAGINGERANDTREEXMASMOBYKRAMPUS", "update", "78|seventyeight", "brainrot|brainrots", "!best|top|worst|rarest|first|last|dragon|secret|income|cost|price")
-	rule("PIPICORNI", "pipi", "santini", "reskin|based|original|copy")
-	rule("PIPISANTINI", "reskin|christmas|xmas|santa", "pipi", "corni|pipi", "!santini")
+	rule("SANTACORNIFROGNOGNUTCRACKERTORRTUGINNIFESTIVINIGINGEEANDTREETANGTANGKRAMPULANGXMASSPIRITJOLLYMOBYKRAMPUS", "update", "78|seventyeight", "brainrot|brainrots", "!best|top|worst|rarest|first|last|dragon|secret|income|cost|price")
+	rule("SANTACORNI", "christmas|xmas|santa", "reskin|version", "pipi", "corni")
+	rule("PIPICORNI", "pipi|santa", "santini|corni", "reskin|based|original|copy", "!christmas|xmas")
+	rule("JOLLYMOBY", "christmas|xmas", "reskin|version", "capitano|moby")
+	rule("450MS", "krampus", "make|makes|earn|earns|generate|generates|income|per|second|sec")
+	RULES[#RULES].free = true
+	rule("SECRET", "krampus|krampulang|jolly|moby|gingee|spirit|festivini", "rarity|rare")
+	RULES[#RULES].free = true
+	rule("195MS", "jolly|xmas", "moby", "make|makes|earn|earns|generate|generates|income|per|second|sec")
+	RULES[#RULES].free = true
+	rule("76MS", "xmas|spirit|present", "spirit|ghost", "make|makes|earn|earns|generate|generates|income|per|second|sec")
+	RULES[#RULES].free = true
+	rule("SKIBIDITOILET", "og|brainrot", "cant|cannot|doesnt|stopped|stop|no|longer|anymore|expired|license", "spawn|spawns|spawning|obtainable|license|expired|anymore")
+	rule("MEOWL", "og|brainrot", "buffed|buff", "most|biggest|highest|more")
+	rule("SANTACORNI", "reskin|christmas|xmas|santa", "pipi", "corni|pipi", "!santini")
 	rule("TORRTUGINNIDRAGONFRUTINI", "festivini", "reskin|based|original|copy")
 	rule("XMASSPIRIT", "ghost|spirit", "christmas|xmas|present|holiday|holidays", "brainrot|brainrots|new|leaked|leak|what|which")
 	rule("KRAMPUS", "christmas|xmas", "demon|villain|monster|evil|horns")
