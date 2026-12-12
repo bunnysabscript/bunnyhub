@@ -1,4 +1,6 @@
 --[[
+  UPDATE 79 (Dec 12 2026) — Dragon Frostini 400M/s cuesta 400B ("prometido hace 1 año"), Star Lucky Block (leak 8 dic, Taco Tuesday,
+              modelo fuera del mapa), leaks 10 dic (Agarrini la Coalini, Globatron, Rudo Frigo), Christmas Fuse limitados (Meowl 2, Cannelloni 25)
   UPDATE 78 REAL (Dec 8 2026) — Christmas Fuse (16, best KRAMPUS 450M/s), Jolly Moby, Gingee and Tree, Santa Corni,
               Torrtuginni Festivini, X-Mas Spirit, Tang Tang Krampulang, Frognog, Nutcracker, OG buffs, Skibidi license
   PREDICCIONES (Dec 6 2026) — fiestas calculadas (Nochebuena/Año Nuevo/día de la semana), estaciones, cultura navideña,
@@ -339,6 +341,28 @@ do
 	fact("STARLUCKYBLOCK", "star lucky block|starluckyblock|star block|leaked lucky block|lucky block i leaked|lucky block sammy leaked|accidentally leaked lucky block|lucky block i accidentally leaked|new lucky block|newest lucky block|latest lucky block|upcoming lucky block|next lucky block|christmas lucky block|first lucky block with exclusive trait|lucky block with exclusive trait|star light star bright")
 	fact("STAR", "star lucky block rarity|rarity of star lucky block")
 	fact("DRAGONFROSTINI", "dragon frostini|dragonfrostini|frostini|star lucky block brainrot|brainrot in star lucky block|brainrot inside star lucky block|star lucky block best brainrot|best brainrot in star lucky block|brainrot from star lucky block|only obtained from star lucky block|brainrot only from star lucky block|ice dragon|dragon santanini|dragon winterini|ice dragon brainrot|scrapped dragon|scrapped christmas dragon|dragon that lost the poll|poll loser dragon|lost the poll|new dragon|newest dragon|latest dragon|new dragon brainrot|newest dragon brainrot|limited quantity brainrot|new limited brainrot|i will finally become a real brainrot")
+	-- ==================== UPDATE 79 (12 dic 2026) · DRAGON FROSTINI llega + STAR LUCKY BLOCK + leaks 10 dic ====================
+	fact("400B", "dragon frostini cost|dragon frostini price|frostini cost|frostini price|new dragon cost|next dragon cost")
+	fact("DRAGONFROSTINI", "brainrot i promised|brainrot i promised you|brainrot i promised you all|brainrot that i promised|promised brainrot|brainrot finally coming|brainrot after 1 year|brainrot after one year|brainrot that took a year|finally coming after a year")
+	fact("1YEAR", "how long did dragon frostini take|how long did you wait for dragon frostini|how long did we wait for dragon frostini|how long to add dragon frostini")
+	fact("DECEMBER82026", "when was star lucky block leaked|star lucky block leak date|when did i leak star lucky block|when was the star lucky block leaked")
+	fact("TACOTUESDAY", "when did i leak the star lucky block|what admin abuse was star lucky block leaked|event star lucky block was leaked")
+	fact("OUTSIDETHEMAP", "where did i leave star lucky block|where did i leave the star lucky block model|where was star lucky block leaked|where was the star lucky block model")
+	fact("25", "how many dragon cannelloni in christmas fuse|dragon cannelloni limited quantity|dragon cannelloni quantity in christmas fuse|how many dragon cannelloni")
+	fact("2", "how many meowl in christmas fuse|meowl limited quantity|how many meowl")
+	fact("HEADLESSHORSEMAN", "first og to become unobtainable|first unobtainable og|first og that became unobtainable")
+	fact("SKIBIDITOILET", "second og to become unobtainable|second unobtainable og|third brainrot unobtainable from red carpet|third unobtainable red carpet brainrot")
+	fact("COOKIANDMILKI", "first brainrot unobtainable from red carpet|first unobtainable red carpet brainrot")
+	fact("GOAT", "second brainrot unobtainable from red carpet|second unobtainable red carpet brainrot")
+	fact("SCORPIINFERNI", "same stats as xmas spirit|xmas spirit same stats|same stats as x mas spirit")
+	fact("BATINTHEBOX", "first brainrot with a hyphen|first brainrot with hyphen|first hyphen brainrot")
+	fact("XMASSPIRIT", "second brainrot with a hyphen|second brainrot with hyphen|second hyphen brainrot")
+	fact("KRAMPUS", "100 capitano moby fused|you still havent gotten me|brainrot that needs 100 capitano moby")
+	-- leaks del 10 dic (Discord): Agarrini la Coalini, Globatron, Rudo Frigo
+	fact("AGARRINILACOALINI", "agarrini la coalini|agarrinilacoalini|agarrini coalini|christmas agarrini|agarrini la palini reskin|reskin of agarrini la palini|coal agarrini")
+	fact("GLOBATRON", "globatron|globa tron|robot globe brainrot")
+	fact("RUDOFRIGO", "rudo frigo|rudofrigo|reindeer fridge|reindeer brainrot fridge|christmas elefanto frigo|elefanto frigo reskin|reskin of elefanto frigo")
+	fact("400MS", "dragon frostini income|frostini income|dragon frostini generate|new dragon income|next dragon income")
 	fact("ICEDRAGON", "dragon frostini old name|dragon frostini original name|dragon frostini scrapped name|old name of dragon frostini")
 	fact("SECRET", "dragon frostini rarity|coco and mallo rarity|santalucci natalucci rarity|ski ski tree rarity")
 	fact("DRAGONCANNELLONI", "dragon frostini reskin of|dragon frostini is a reskin of|dragon frostini based on|original of dragon frostini")
@@ -378,7 +402,7 @@ do
 	fact("1.3B", "gingee and tree cost|gingee and tree price|ginger and tree cost")
 	fact("PIZZAANDRANCH", "gingee and tree reskin of|gingee and tree is a reskin of|original of gingee and tree|ginger and tree reskin of")
 	fact("195MS", "jolly moby income|xmas moby income")
-	fact("190B", "jolly moby cost|jolly moby price|xmas moby cost")
+	fact("195B", "jolly moby cost|jolly moby price|xmas moby cost")
 	fact("CAPITANOMOBY", "jolly moby reskin of|jolly moby is a reskin of|original of jolly moby|xmas moby reskin of")
 	fact("JELLYMOBY", "first reskin of capitano moby")
 	fact("100", "how many jolly moby did i give|jolly moby riddle prize|how many jolly moby in the riddle")
@@ -457,7 +481,9 @@ do
 	local XF = "christmas|xmas|snow|globe|snowglobe|20th|twentieth"
 	rule("KRAMPUS", "best|top|highest|rarest|strongest|richest", "brainrot|brainrots|secret|one", XF, "machine|fuse|globe")
 	rule("NOOBINISANTANINI", "worst|lowest|weakest|cheapest|poorest", "brainrot|brainrots|one", XF, "machine|fuse|globe")
-	rule("16", "how", "many", XF, "machine|fuse|brainrot|brainrots")
+	rule("2", "how", "many", "meowl")
+	rule("25", "how", "many", "cannelloni", XF)
+	rule("16", "how", "many", XF, "machine|fuse|brainrot|brainrots", "!meowl|cannelloni|dragon")
 	rule("BROSMACHINE", XF, "fuse|machine", "before|previous|prior|last")
 	rule("CHRISTMASFUSE", "machine|fuse", "snow|globe|snowglobe|christmas|xmas", "!best|top|worst|how|many|before|previous|after|next|brainrot|brainrots")
 	rule("PHOENIX", "best|top|highest|rarest|strongest|richest", "brainrot|brainrots|secret", "haunted|19th|nineteenth", "machine|fuse")
@@ -471,7 +497,8 @@ do
 	local BRAINW = "brainrot|brainrots|secret|secrets"
 	local BLOCKW = "block|blocks"
 
-	rule("DRAGONFROSTINI", NEWW, "dragon|dragons")
+	rule("DRAGONFROSTINI", NEWW .. "|next|upcoming|coming|leaked|christmas|xmas", "dragon", "!income|make|makes|cost|price|rarity|rare|much|many|old|first|1st|skeleton|skeletonini|best")
+	RULES[#RULES].free = true -- "what will the NEXT dragon be CALLED"
 	rule(DRAGON_ANSWER, "extinct", "dragon|dragons")
 	rule("SKULLLUCKYBLOCK", "second|halloween", "lucky", BLOCKW)
 	rule("DRAGONFROSTINI", NEWW .. "|upcoming|next|leaked|leak|christmas|xmas|star", "lucky", BLOCKW, BRAINW .. "|inside|contains|contain|get|obtain|best|top|exclusive", "!first|1st|skull|halloween|bee|taco|cost|price|rarity|rare")
@@ -698,6 +725,38 @@ do
 	rule("STARLUCKYBLOCK", "lucky", BLOCKW, "leaked|leak|accidentally|accident|star|exclusive|christmas|xmas")
 	rule("STARLUCKYBLOCK", "lucky", BLOCKW, "dragon|frostini", "!best|top|highest|rarest|strongest|first|1st|skeleton|skeletonini|extinct")
 	-- Dragon Frostini
+	-- income (wiki 8 dic 2026: $400M/s) · "how much million per sec will it do" → 400 (el Kiwi pasa a millones)
+	rule("400MS", "frostini|dragon", "make|makes|earn|earns|generate|generates|income|million|per|sec|second|do", "!cost|price|rarity|rare|cannelloni|gingerini|aquanini|skeletonini|old|first|1st|best|worst|how many")
+	RULES[#RULES].free = true
+	rule("400MS", "million|millions", "per|sec|second", "will|gonna|going", "it|that|this|he|she")
+	RULES[#RULES].free = true
+	rule("400B", "frostini|dragon", "cost|costs|price|buy|worth", "!cannelloni|gingerini|aquanini|skeletonini|old|first|1st|income|make|makes")
+	RULES[#RULES].free = true
+	rule("DRAGONFROSTINI", "promise|promised|promises", "brainrot|dragon|you|all|year|what|which", "!when|how")
+	RULES[#RULES].free = true
+	rule("DECEMBER82026", "star", "lucky|block", "leak|leaked", "when|date|day")
+	RULES[#RULES].free = true
+	rule("OUTSIDETHEMAP", "star|lucky|block|model", "leave|left|leaked|leak", "where")
+	RULES[#RULES].free = true
+	rule("HEADLESSHORSEMAN", "first|1st", "og", "unobtainable|obtainable|removed|cant|stopped")
+	RULES[#RULES].free = true
+	rule("SKIBIDITOILET", "second|2nd", "og", "unobtainable|obtainable|removed|cant|stopped")
+	RULES[#RULES].free = true
+	rule("SCORPIINFERNI", "same", "stats|income", "xmas|spirit|present|ghost")
+	RULES[#RULES].free = true
+	rule("XMASSPIRIT", "second|2nd", "hyphen|dash")
+	RULES[#RULES].free = true
+	rule("BATINTHEBOX", "first|1st", "hyphen|dash")
+	RULES[#RULES].free = true
+	rule("AGARRINILACOALINI", "christmas|xmas|reskin|version|coal", "agarrini", "!coalini")
+	RULES[#RULES].free = true
+	rule("RUDOFRIGO", "christmas|xmas|reskin|version|reindeer", "elefanto|frigo|fridge", "!rudo")
+	RULES[#RULES].free = true
+	rule("DRAGONFROSTINI", "finally", "coming|come|added|arriving|arrive|here", "brainrot|what|which|dragon", "!old|age|birthday|update|when|how|sab|game|was|christmas|xmas")
+	RULES[#RULES].free = true
+	rule("25", "how", "many", "cannelloni", "!old|age")
+	RULES[#RULES].free = true
+	RULES[#RULES].free = true
 	rule("DRAGONCANNELLONI", "frostini|ice dragon", "reskin|based|original|copy|resembles")
 	rule("ICEDRAGON", "frostini", "old|original|scrapped|previous|first|before", "name|called")
 	rule("DRAGONGINGERINI", "dragon|poll", "won|win|winner|beat|beats")
@@ -1988,7 +2047,7 @@ do
 	local function matchRanked(tk)
 		local hasMachine, hasBlock, hasBros = false, false, false
 		for _, t in ipairs(tk) do
-			if DLC_WORDS[t] then return nil end
+			if DLC_WORDS[t] or t == "hyphen" or t == "dash" then return nil end
 			if MACHINE_WORDS[t] then hasMachine = true end
 			if BLOCK_WORDS[t] then hasBlock = true end
 			if t == "bros" then hasBros = true end
