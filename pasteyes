@@ -362,6 +362,31 @@ do
 	fact("AGARRINILACOALINI", "agarrini la coalini|agarrinilacoalini|agarrini coalini|christmas agarrini|agarrini la palini reskin|reskin of agarrini la palini|coal agarrini")
 	fact("GLOBATRON", "globatron|globa tron|robot globe brainrot")
 	fact("RUDOFRIGO", "rudo frigo|rudofrigo|reindeer fridge|reindeer brainrot fridge|christmas elefanto frigo|elefanto frigo reskin|reskin of elefanto frigo")
+	-- ==================== 15 dic 2026 · riddle real de Rudo Frigo: altura y peso de Sammy = 6FT185LB ====================
+	fact("6FT", "my height|how tall am i|how tall is sammy|sammy height|sammys height|what is my height|how tall i am|my tall")
+	fact("185LB", "my weight|how much do i weigh|how much i weigh|sammy weight|sammys weight|what is my weight|how heavy am i")
+	-- Star Lucky Block (Update 79): 8 brainrots
+	fact("PIGGINODOLCINO", "piggino dolcino|pigginodolcino|pudding pig|pig brainrot|christmas pig|worst brainrot in star lucky block|worst star lucky block brainrot|most common star lucky block brainrot")
+	fact("TRISDIDOLCINI", "tris di dolcini|trisdidolcini|tris dolcini")
+	fact("DINOGINGERINO", "dino gingerino|dinogingerino|gingerbread dino|gingerbread robot|gingerbread mech")
+	fact("ELFINTHEBOX", "elf in the box|elfinthebox|elf in a box|elfinabox|elfini giftini|elf box")
+	fact("8", "how many brainrots in star lucky block|how many brainrots are in the star lucky block|star lucky block brainrots count")
+	fact("500M", "star lucky block cost|star lucky block price")
+	fact("500", "dragon frostini stock|dragon frostini limit|how many dragon frostini exist|how many dragon frostini can exist|dragon frostini limited quantity|how many dragon frostini")
+	fact("750", "dragon frostini original stock|dragon frostini old stock|dragon frostini stock before")
+	fact("1000", "dragon frostini chance|1 in how many dragon frostini")
+	fact("GRIFFIN", "same stats as dragon frostini|dragon frostini same stats")
+	fact("FISHINOCLOWNINO", "same stats as rudo frigo|rudo frigo same stats")
+	fact("120MS", "rudo frigo income")
+	fact("48.5B", "rudo frigo cost|rudo frigo price")
+	fact("47MS", "globatron income")
+	fact("24MS", "elf in the box income|elf in a box income")
+	fact("12MS", "dino gingerino income")
+	fact("5.2MS", "tris di dolcini income")
+	fact("1.8MS", "agarrini la coalini income")
+	fact("323KS", "piggino dolcino income")
+	fact("DRAGONFROSTINI", "first brainrot with serial numbers|first brainrot with serial number|brainrot with serial numbers|brainrot that can roar|dragon that can roar|i always come back")
+	fact("MOVIE", "what are we doing next week|collab next week|next week collab|collaboration next week")
 	fact("400MS", "dragon frostini income|frostini income|dragon frostini generate|new dragon income|next dragon income")
 	fact("ICEDRAGON", "dragon frostini old name|dragon frostini original name|dragon frostini scrapped name|old name of dragon frostini")
 	fact("SECRET", "dragon frostini rarity|coco and mallo rarity|santalucci natalucci rarity|ski ski tree rarity")
@@ -422,8 +447,7 @@ do
 	fact("4", "how many ogs got buffed|how many og got buffed|how many ogs did i buff")
 	-- Update 79 (12 dic): Star Lucky Block
 	fact("STARLUCKYBLOCK", "update 79|whats in update 79|what is coming in update 79|what is coming next update|update 79 lucky block|lucky block in update 79")
-	fact("ELFINABOX", "elf in a box|elfinabox|elf box")
-	fact("SANTASANTASANTA", "santa santa santa|santasantasanta|triple santa")
+		fact("SANTASANTASANTA", "santa santa santa|santasantasanta|triple santa")
 	fact("GINGEEANDTREE", "gingee and tree|gingeeandtree|ginger and tree|gingerandtree|gingerbread and tree|gingerbread brainrot|gingerbread cookie and tree|first reskin of pizza and ranch|pizza and ranch reskin|christmas pizza and ranch")
 	fact("JOLLYMOBY", "jolly moby|jollymoby|xmas moby|x mas moby|xmasmoby|christmas moby|christmas ship|second reskin of capitano moby|capitano moby christmas reskin")
 	fact("SANTACORNIFROGNOGNUTCRACKERTORRTUGINNIFESTIVINIGINGEEANDTREETANGTANGKRAMPULANGXMASSPIRITJOLLYMOBYKRAMPUS", "update 78 brainrots|update 78 new brainrots|new brainrots update 78|christmas update brainrots")
@@ -501,13 +525,14 @@ do
 	RULES[#RULES].free = true -- "what will the NEXT dragon be CALLED"
 	rule(DRAGON_ANSWER, "extinct", "dragon|dragons")
 	rule("SKULLLUCKYBLOCK", "second|halloween", "lucky", BLOCKW)
-	rule("DRAGONFROSTINI", NEWW .. "|upcoming|next|leaked|leak|christmas|xmas|star", "lucky", BLOCKW, BRAINW .. "|inside|contains|contain|get|obtain|best|top|exclusive", "!first|1st|skull|halloween|bee|taco|cost|price|rarity|rare")
+	rule("DRAGONFROSTINI", NEWW .. "|upcoming|next|leaked|leak|christmas|xmas|star", "lucky", BLOCKW, BRAINW .. "|inside|contains|contain|get|obtain|best|top|exclusive", "!first|1st|skull|halloween|bee|taco|cost|price|rarity|rare|worst|lowest|weakest|common|cheapest")
 	rule("STARLUCKYBLOCK", NEWW .. "|upcoming|next|leaked|leak", "lucky", BLOCKW) -- Update 78 (cambiar cuando salga otro)
 	rule("500M", "skull", "lucky", BLOCKW, "cost|costs|price|buy")
 	rule("SKULL", "skull|halloween", "lucky", BLOCKW, "rarity|rare")
 	rule("DRAGONFROSTINI", "star", BESTW, BRAINW, "lucky", BLOCKW) -- Star Lucky Block (Update 78)
 	rule(DRAGON_ANSWER, BESTW, BRAINW, "lucky", BLOCKW)
-	rule("CANDICORNI", WORSTW, BRAINW, "lucky", BLOCKW)
+	rule("PIGGINODOLCINO", WORSTW, BRAINW, "star", "lucky", BLOCKW) -- Star Lucky Block (Update 79)
+	rule("CANDICORNI", WORSTW, BRAINW, "lucky", BLOCKW, "!star")
 	rule(DRAGON_ANSWER, "6th|sixth", "reskin", "cannelloni|dragon")
 	rule(DRAGON_ANSWER, "resembles|resemble|similar|resemblance|like", "vulturino|skeletono")
 	rule(DRAGON_ANSWER, "first|1st", "extinct", "theme|themed|after|event")
@@ -720,7 +745,7 @@ do
 	eventRules("DECEMBER", "5", "2026", "SATURDAY", "christmas|xmas", "update", REL)
 	rule("BROSMACHINE", "machine|machines", "leaving|leave|removed|remove|removing|gone|going")
 	-- Star Lucky Block
-	rule("DRAGONFROSTINI", "star", "lucky|block", "brainrot|brainrots|secret|inside|contains|contain|get|obtain|obtained|only|exclusive|best|what|which")
+	rule("DRAGONFROSTINI", "star", "lucky|block", "brainrot|brainrots|secret|inside|contains|contain|get|obtain|obtained|only|exclusive|best|what|which", "!worst|lowest|weakest|common|cheapest|many|cost|price")
 	rule("STAR", "star", "lucky", BLOCKW, "rarity|rare")
 	rule("STARLUCKYBLOCK", "lucky", BLOCKW, "leaked|leak|accidentally|accident|star|exclusive|christmas|xmas")
 	rule("STARLUCKYBLOCK", "lucky", BLOCKW, "dragon|frostini", "!best|top|highest|rarest|strongest|first|1st|skeleton|skeletonini|extinct")
@@ -742,6 +767,18 @@ do
 	RULES[#RULES].free = true
 	rule("SKIBIDITOILET", "second|2nd", "og", "unobtainable|obtainable|removed|cant|stopped")
 	RULES[#RULES].free = true
+	rule("6FT185LB", "height|tall", "weigh|weight|heavy")
+	RULES[#RULES].free = true
+	rule("PIGGINODOLCINO", "worst|lowest|weakest|common|cheapest", "star", "lucky|block")
+	RULES[#RULES].free = true
+	rule("120MS", "rudo", "frigo", "make|makes|earn|earns|generate|generates|income|per|second|sec")
+	RULES[#RULES].free = true
+	rule("8", "how", "many", "star", "lucky|block", "!frostini|dragon|left|stock")
+	RULES[#RULES].free = true
+	rule("500", "frostini|dragon", "stock|limit|limited|quantity|exist|copies|capped", "!left|original|old|before|chance|odds")
+	RULES[#RULES].free = true
+	rule("1000", "frostini|dragon", "chance|percent|many", "1|one|in", "!left|stock|exist|limit")
+	RULES[#RULES].free = true
 	rule("SCORPIINFERNI", "same", "stats|income", "xmas|spirit|present|ghost")
 	RULES[#RULES].free = true
 	rule("XMASSPIRIT", "second|2nd", "hyphen|dash")
@@ -757,7 +794,9 @@ do
 	rule("25", "how", "many", "cannelloni", "!old|age")
 	RULES[#RULES].free = true
 	RULES[#RULES].free = true
-	rule("DRAGONCANNELLONI", "frostini|ice dragon", "reskin|based|original|copy|resembles")
+	rule("750", "frostini", "original|old|before|first|initial", "stock|limit|quantity|capped")
+	RULES[#RULES].free = true
+	rule("DRAGONCANNELLONI", "frostini|ice dragon", "reskin|based|original|copy|resembles", "!stock|limit|quantity|capped")
 	rule("ICEDRAGON", "frostini", "old|original|scrapped|previous|first|before", "name|called")
 	rule("DRAGONGINGERINI", "dragon|poll", "won|win|winner|beat|beats")
 	rule("DRAGONFROSTINI", "dragon|brainrot", "lost|lose|loser|scrapped", "poll|vote|voting")
@@ -1339,7 +1378,7 @@ do
 		["how many rainbow strawberry elephant exist"] = "87",
 		["how many strawberry elephant exist"] = "2348",
 		["how many strawberry elephants exist"] = "2348",
-		["how much weigh"] = "250",
+		["how much weigh"] = "185lb",
 		["how old"] = "24",
 		["hydra bunny color"] = "white",
 		["hydra serpent"] = "hydraserpent",
@@ -1676,7 +1715,7 @@ do
 		["valorant"] = "valorant",
 		["visually best mutation for meowl"] = "cyber",
 		["visually best mutation on meowl"] = "cyber",
-		["weigh"] = "250", ["weight"] = "250",
+		["weigh"] = "185lb", ["weight"] = "185lb",
 		["what color is my avatar"] = "red",
 		["what color is my hair"] = "black",
 		["what fuse machine is coming next"] = "hauntedfuse",
