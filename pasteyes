@@ -383,11 +383,172 @@ do
 	fact("GRABATRON", "globatron reskin of|globatron is a reskin of|original of globatron|reskin of grabatron|grabatron reskin|globatron based on|second tron brainrot|second tron|grabatron brainrot")
 	fact("BUMBATRON", "first tron brainrot|first tron|bumbatron brainrot")
 	fact("GLOBATRON", "third tron brainrot|third tron|3rd tron brainrot|3rd tron")
+	-- ==================== UPDATE 80 PARTE 2 (wiki 22 dic 2026) ====================
+	do
+		local function aliasesFor(n)
+			return {
+				n, n .. " income", "income of " .. n, "income of the " .. n, "how much does " .. n .. " make", "how much does " .. n .. " make per second", "how much does the " .. n .. " make", "how much money does " .. n .. " make", "how much money per second does " .. n .. " make", n .. " makes", n .. " generates", n .. " earn", n .. " earns", "what is the income of " .. n, "what is " .. n .. " income",
+			}, {
+				n .. " cost", n .. " price", "cost of " .. n, "price of " .. n, "cost of the " .. n, "how much does " .. n .. " cost", "how much does the " .. n .. " cost", "how much is " .. n, "what is the cost of " .. n, "what is the price of " .. n, "what is " .. n .. " cost", "what does " .. n .. " cost",
+			}
+		end
+		local B = {
+			{ "jack and karen|jackandkaren", "JACKANDKAREN", "2.4MS", "590M" },
+			{ "rock and kevin|rockandkevin", "ROCKANDKEVIN", "3.6MS", "775M" },
+			{ "snowfanto elefanto|snowfanto|snowfantoelefanto", "SNOWFANTOELEFANTO", "3.2MS", "720M", "COCOFANTOELEFANTO" },
+			{ "santa jockey|santajockey", "SANTAJOCKEY", "17.25MS", "2.4B", "SPYDERJOCKEY" },
+			{ "renito cabinito|renitocabinito", "RENITOCABINITO", "52.5MS", "11B" },
+			{ "jolletti tualetti|jollettitualetti", "JOLLETTITUALETTI", "127.5MS", "52.5B", "SPAGHETTITUALETTI" },
+			{ "festivora", "FESTIVORA", "215MS", "215B", "ORCHIDOX" },
+			{ "sammyni santanini|sammynisantanini", "SAMMYNISANTANINI", "80MS", "25B" },
+			{ "la yummy combinasion|layummycombinasion|yummy combinasion", "LAYUMMYCOMBINASION", "115MS", "48.5B" },
+			{ "nutcracko turbo express|nutcrackoturboexpress", "NUTCRACKOTURBOEXPRESS", "12MS", "1.7B" },
+			{ "la ginger grande|laginger grande|ginger grande", "LAGINGERGRANDE", "55MS", nil },
+		}
+		for _, e in ipairs(B) do
+			local al = {}
+			local incA, costA, rarA, creA, resA = {}, {}, {}, {}, {}
+			for n in e[1]:gmatch("[^|]+") do
+				al[#al + 1] = n
+				local ia, ca = aliasesFor(n)
+				for _, x in ipairs(ia) do if x ~= n then incA[#incA + 1] = x end end
+				for _, x in ipairs(ca) do costA[#costA + 1] = x end
+				rarA[#rarA + 1] = n .. " rarity|rarity of " .. n .. "|what rarity is " .. n .. "|what is the rarity of " .. n .. "|what is " .. n .. " rarity"
+				creA[#creA + 1] = "who created " .. n .. "|who made " .. n .. "|creator of " .. n .. "|" .. n .. " creator|who is the creator of " .. n
+				resA[#resA + 1] = "what is " .. n .. " a reskin of|what brainrot is " .. n .. " a reskin of|" .. n .. " reskin of|" .. n .. " is a reskin of|original of " .. n .. "|what is the original of " .. n .. "|" .. n .. " original|" .. n .. " original variant|what is the original variant of " .. n .. "|what is " .. n .. " based on|" .. n .. " based on"
+			end
+			fact(e[2], table.concat(al, "|"))
+			fact(e[3], table.concat(incA, "|"))
+			if e[4] then fact(e[4], table.concat(costA, "|")) end
+			fact("SECRET", table.concat(rarA, "|"))
+			if e[1] ~= "sammyni santanini|sammynisantanini" and not e[2]:find("YUMMY") and not e[2]:find("NUTCRACKO") and not e[2]:find("GINGERGRANDE") then
+				fact("BRAZILIANSPYDER", table.concat(creA, "|"))
+			end
+			if e[5] then
+				fact(e[5], table.concat(resA, "|"))
+				-- "reskin of <original>" tambien en sentido inverso se deja a las reglas
+			end
+		end
+	end
+	do
+		local U = { "festivora", "jack and karen", "rock and kevin", "snowfanto elefanto", "santa jockey", "renito cabinito", "jolletti tualetti" }
+		local al = {}
+		for _, n in ipairs(U) do
+			for _, v in ipairs({ "what update was %s added in", "what update was %s added", "what update was %s released in", "what update was %s released", "what update did %s come out in", "what update did %s come out", "in what update was %s added", "in what update was %s released", "which update was %s added in", "which update was %s released in", "what update is %s from", "what update is %s in", "%s update", "%s release update" }) do
+				al[#al + 1] = v:format(n)
+			end
+		end
+		fact("80", table.concat(al, "|"))
+	end
+	fact("CHRISTMASFUSE", "what machine comes before santas conveyor|what machine came before santas conveyor|which machine comes before santas conveyor|which machine came before santas conveyor|machine that comes before santas conveyor|machine that came before santas conveyor|what machine is before santas conveyor|which machine is before santas conveyor|machine just before santas conveyor|machine right before santas conveyor")
+	-- Festivora (reskin de Orchidox) · riddle real de Sammy del 19 dic: "what brainrot is festivora a reskin of and how many rainbow orchidox exist" = ORCHIDOX7
+	fact("7", "how many rainbow orchidox exist|how many rainbow orchidox are there|how many rainbow orchidoxes exist|how many rainbow orchidox|rainbow orchidox count|rainbow orchidox exist|how many orchidox are rainbow")
+	fact("DECEMBER192026", "when was festivora released|when did festivora release|festivora release date|when was festivora added|when did festivora come out|when does festivora release|date festivora was released|what day was festivora released")
+	fact("ORCHIDOX", "same stats as festivora|brainrot with same stats as festivora|festivora same stats|festivora original|original of festivora|festivora original variant|festivora is a reskin of|festivora reskin of|festivora reskin|reskin of festivora")
+	fact("NOOMYRESUME", "other reskin with same stats as original|other reskin that shares stats with original|other reskin sharing stats with original|only other reskin with same stats")
+	fact("ORCHIDOX", "what poll did sammy make for christmas|sammy poll reskin|reskin sammy asked in poll|poll reskin")
+	-- Santa's Conveyor (maquina navidena)
+	fact("SANTASCONVEYOR", "santas conveyor|santa conveyor|santas conveyor machine|north pole v2|christmas conveyor|conveyor machine|new christmas machine|the christmas conveyor|conveyor feliz navidad|machine with candy canes|candy cane machine|machine with a shop|machine with a global board|machine with global board|machine with festivora|machine that gives festivora|machine with wish token")
+	fact("CHRISTMASFUSE", "previous machine before santas conveyor|machine before santas conveyor|machine before santa conveyor|previous machine of santas conveyor|santas conveyor previous machine|machine prior to santas conveyor|last machine before santas conveyor")
+	fact("4", "how many brainrots in santas conveyor|how many brainrots does santas conveyor have|how many brainrots santas conveyor|how many brainrots in santa conveyor|how many brainrots are in santas conveyor|santas conveyor brainrots count|how many rewards in santas conveyor")
+	fact("5", "how many candy canes for giftini spyderini in conveyor|giftini spyderini conveyor candy canes|how many candy canes do you get from the conveyor at least|smallest candy cane reward|minimum candy canes from conveyor")
+	fact("25", "biggest candy cane reward from conveyor|largest candy cane reward|maximum candy canes from conveyor|how many candy canes does the biggest conveyor reward give")
+	fact("100", "how many candy canes for giftini spyderini|giftini spyderini candy cane cost|giftini spyderini candy canes|cost of giftini spyderini in candy canes|price of giftini spyderini in candy canes|how many candy canes is giftini spyderini|how many candy canes to buy giftini spyderini|how many candy canes for giftini")
+	fact("300", "how many candy canes for snowfanto elefanto|snowfanto elefanto candy cane cost|snowfanto elefanto candy canes|cost of snowfanto elefanto in candy canes|how many candy canes is snowfanto elefanto|how many candy canes to buy snowfanto elefanto|how many candy canes for snowfanto|snowfanto candy canes")
+	fact("500", "how many candy canes for star lucky block|star lucky block candy cane cost|star lucky block candy canes|cost of star lucky block in candy canes|how many candy canes is star lucky block|how many candy canes to buy star lucky block|how many candy canes for a star lucky block|how many candy canes does the star lucky block cost")
+	fact("3500", "how many candy canes for santa jockey|santa jockey candy cane cost|santa jockey candy canes|cost of santa jockey in candy canes|how many candy canes is santa jockey|how many candy canes to buy santa jockey")
+	fact("10000", "how many candy canes for renito cabinito|renito cabinito candy cane cost|renito cabinito candy canes|cost of renito cabinito in candy canes|how many candy canes is renito cabinito|how many candy canes to buy renito cabinito|most expensive item in candy cane shop|most expensive item in santas conveyor shop|most expensive item in the shop|most expensive candy cane item|how many candy canes for the most expensive item")
+	fact("RENITOCABINITO", "most expensive brainrot in santas conveyor shop|most expensive brainrot in the shop|most expensive brainrot in candy cane shop of santas conveyor|best brainrot in santas conveyor shop|best brainrot you can buy with candy canes|most expensive brainrot you can buy with candy canes")
+	fact("GIFTINISPYDERINI", "cheapest brainrot in santas conveyor shop|cheapest brainrot in the shop|cheapest brainrot you can buy with candy canes|cheapest candy cane brainrot|worst brainrot in santas conveyor shop")
+	fact("PRETZOROBO", "same stats as renito cabinito|renito cabinito same stats|renito cabinito shares stats with|brainrot with same stats as renito cabinito|what brainrot has the same stats as renito cabinito")
+	fact("FESTIVORA", "brainrot from the global board|brainrot shown on the global board|global board brainrot|what appears on the global board|brainrot announced on the global board|what does the global board show|what does the global board show when people get")
+	fact("WISHTOKEN", "what else does the global board show|other item on the global board|global board wish token|what item is announced on the global board with festivora")
+	-- Eventos (wiki): Feliz Navidad / Flying Reindeers / Jumanji
+	fact("PRESENTBOW", "what trait does feliz navidad give|trait of feliz navidad|feliz navidad trait|what trait does the feliz navidad event give|what trait does the feliz navidad event apply|feliz navidad event trait|trait from feliz navidad|what trait do the notes give|what do the notes give|what do the notes from the guitar give|what trait does the guitar give|what trait do the guitar notes give|present bow|present bow trait")
+	fact("REINDEERANTLERS", "what trait does flying reindeers give|trait of flying reindeers|flying reindeers trait|what trait does the flying reindeers event give|what trait does the flying reindeers event apply|flying reindeers event trait|trait from flying reindeers|what trait do the reindeers give|what do the reindeers give|what trait do the flying reindeers give|reindeer antlers|reindeer antlers trait|what trait does the reindeer event give|reindeer event trait|trait of the reindeer event")
+	fact("FLYINGREINDEERS", "flying reindeers|flying reindeer|flying reindeers event|flying reindeer event|reindeer event|the reindeer event|what is the reindeer event|what is the reindeer event called|name of the reindeer event|reindeers event|what event has flying reindeers|event with flying reindeers|event with reindeers|what event has reindeers|what is the event with flying reindeers|event where reindeers fly|event where the reindeers fly|what is the event where reindeers fly|name of the reindeer event|second event in update 80|second event of update 80|what is the second event in update 80|second new event in update 80|event in update 79|what is the event in update 79|new event in update 79|update 79 event|what event came with update 79|event of update 79|name of the update 79 event|christmas event update 79|first christmas event")
+	fact("DECEMBER122026", "when did flying reindeers start|when does flying reindeers start|flying reindeers start date|when did the flying reindeers event start|when did the reindeer event start|reindeer event start date|when was flying reindeers released|when did flying reindeers come out|start date of flying reindeers|when did the flying reindeers event begin")
+	fact("DECEMBER192026", "when did feliz navidad start|when does feliz navidad start|feliz navidad start date|when did the feliz navidad event start|feliz navidad event start date|when was feliz navidad released|when did feliz navidad come out|start date of feliz navidad|when did the feliz navidad event begin|when did jumanji start|jumanji start date|jumanji event start date|when does the jumanji event start|when did the jumanji event start|when was jumanji released")
+	fact("HACKEREVENT", "event before feliz navidad|last event before feliz navidad|what event was before feliz navidad|previous event before feliz navidad|what was the last event before feliz navidad|what is the last event of feliz navidad|feliz navidad last event|event before flying reindeers|last event before flying reindeers|what event was before flying reindeers|previous event before flying reindeers|what was the last event before flying reindeers|flying reindeers last event")
+	fact("GIFTSPLOSION", "event before jumanji|last event before jumanji|what event was before jumanji|previous event before jumanji|what was the last event before jumanji|jumanji last event|what event was before the jumanji event|event before the jumanji event|what was the event before the jumanji collab|event before the jumanji collab|last event before the jumanji collab")
+	fact("GUITAR", "what does sammy play on top of the gifts machine|what does sammy play in feliz navidad|instrument sammy plays on the gifts machine|what instrument does sammy play during feliz navidad|what instrument does sammy play during the event")
+	fact("GIFTSMACHINE", "where does sammy sit during feliz navidad|where does sammy sit during the event|what does sammy sit on during feliz navidad|what does sammy sit on top of during the event|what does sammy sit on during the event|what does sammy sit ontop of")
+	fact("3", "how many traits does the jumanji event give|how many traits does jumanji give|how many traits in the jumanji event|how many animal traits does the jumanji event have|how many animal traits in jumanji")
+	fact("HIPPOGIRAFFEOSTRICH", "what are the jumanji traits|jumanji traits|what traits does the jumanji event give|what traits does jumanji give")
+	fact("HIPPO", "first jumanji trait|first jumanji animal|first trait of the jumanji event|first animal of the jumanji event")
+	fact("GIRAFFE", "second jumanji trait|second jumanji animal|second trait of the jumanji event|second animal of the jumanji event")
+	fact("OSTRICH", "third jumanji trait|third jumanji animal|last jumanji trait|last jumanji animal|third trait of the jumanji event|third animal of the jumanji event")
+	-- Jumanji: los brainrots del collab son 2 duos (wiki)
+	fact("4", "how many characters in the collab|how many characters in the jumanji collab|how many jumanji characters|how many jumanji characters are there|how many characters does the collab have|how many characters does jumanji have|how many actors in the collab|how many actors in the jumanji collab")
+	fact("ROCKANDKEVIN", "jumanji brainrot with the most income|best jumanji brainrot|best brainrot of the collab|best collab brainrot|best brainrot in the jumanji collab|most expensive jumanji brainrot|most expensive collab brainrot|most expensive brainrot of the collab|most expensive brainrot in the jumanji collab|highest income jumanji brainrot|strongest jumanji brainrot|most op jumanji brainrot|which jumanji brainrot is better|which collab brainrot is better|which jumanji brainrot makes more|which collab brainrot makes more|dwayne johnson and kevin hart brainrot|brainrot with dwayne johnson and kevin hart|rock and kevin jumanji|brainrot with the rock and kevin hart|dwayne johnson kevin hart brainrot|the rock and kevin hart brainrot")
+	fact("JACKANDKAREN", "worst jumanji brainrot|worst collab brainrot|worst brainrot of the collab|worst brainrot in the jumanji collab|cheapest jumanji brainrot|cheapest collab brainrot|cheapest brainrot of the collab|cheapest brainrot in the jumanji collab|lowest income jumanji brainrot|weakest jumanji brainrot|which jumanji brainrot is worse|which collab brainrot is worse|which jumanji brainrot makes less|which collab brainrot makes less|jack black and karen gillan brainrot|brainrot with jack black and karen gillan|jack black karen gillan brainrot|brainrot with jack black and karen|jack and karen jumanji|jack and karen minecraft movie|brainrot of jack black and karen gillan|first brainrot in update 80|first new brainrot in update 80|first brainrot of update 80|first new brainrot of update 80|cheapest brainrot in update 80|worst brainrot in update 80|lowest income brainrot in update 80")
+	fact("FESTIVORA", "best brainrot in update 80|best new brainrot in update 80|best brainrot of update 80|best brainrot added in update 80|most expensive brainrot in update 80|highest income brainrot in update 80|last brainrot in update 80|last new brainrot in update 80|top brainrot in update 80|strongest brainrot in update 80|most op brainrot in update 80|best christmas part 3 brainrot|best brainrot in christmas part 3|best brainrot added on december 19|best brainrot added december 19|best brainrot added last saturday|best brainrot last saturday|best brainrot added in christmas part 3")
+	fact("7", "how many new brainrots in update 80|how many brainrots in update 80|how many brainrots are in update 80|how many new brainrots are in update 80|how many brainrots does update 80 have|how many brainrots were added in update 80|how many new brainrots does update 80 have|how many new brainrots did update 80 add|how many brainrots in christmas part 3|how many new brainrots in christmas part 3|how many brainrots are in christmas part 3|how many brainrots does christmas part 3 have")
+	fact("8", "how many new brainrots in update 79|how many brainrots in update 79|how many brainrots are in update 79|how many new brainrots are in update 79|how many brainrots does update 79 have|how many brainrots were added in update 79|how many new brainrots does update 79 have|how many new brainrots did update 79 add")
+	fact("4", "how many new events in update 80|how many events in update 80|how many events are in update 80|how many new events are in update 80|how many events does update 80 have|how many events were added in update 80")
+	fact("FELIZNAVIDAD", "first event in update 80|first event of update 80|what is the first event in update 80|first new event in update 80")
+	fact("JUMANJI", "third event in update 80|third event of update 80|what is the third event in update 80|third new event in update 80")
+	fact("SANTASCONVEYOR", "fourth event in update 80|fourth event of update 80|what is the fourth event in update 80|fourth new event in update 80|last event in update 80|last event of update 80|what is the last event in update 80|last new event in update 80")
+	fact("KRAMPUSBASESKIN", "what base skin was added in update 80|new base skin in update 80|base skin in update 80|new base skin update 80|what base skin came with update 80|krampus base skin|what is the new base skin|new base skin added in update 80|what base skin did update 80 add")
+	fact("3", "how many events are on the event board|how many events in the event board|how many events does the event board have|how many events on the board|how many new events on the board in update 80")
+	fact("ICEFISHING", "first event on the event board|first event in the event board|first event of the event board|first event on the board|event board first|first thing on the event board|what is the first event on the event board|first event board event")
+	fact("KRAMPUSMERCHANT", "second event on the event board|second event in the event board|second event of the event board|second event on the board|event board second|second thing on the event board|what is the second event on the event board|second event board event|merchant on the event board|what merchant is on the event board|new merchant|upcoming merchant|the new merchant|what is the new merchant|what is the upcoming merchant|what is the new merchant called|upcoming merchant name|merchant leaked on december 19|merchant leaked in admin abuse|krampus merchant|krampusmerchant|christmas merchant|santa sleigh shop|santas sleigh shop|santas sleigh turned into a shop")
+	fact("CANDYCANESHOP", "third event on the event board|third event in the event board|third event of the event board|third event on the board|event board third|last event on the event board|last event in the event board|last event of the event board|last event on the board|third thing on the event board|what is the third event on the event board|candy cane shop|candycaneshop|shop with ginger gerat|ginger gerat shop|ginger gerat house|gingerbread house shop|gingerbread house with ginger gerat|small gingerbread house|tiny gingerbread house|shop in a gingerbread house|christmas shop with a countdown")
+	fact("GINGERGERAT", "who works in the candy cane shop|who works in the shop|who works in the gingerbread house|who is working in the candy cane shop|who is inside the candy cane shop|who is inside the gingerbread house|who is in the candy cane shop|who runs the candy cane shop|who is the shopkeeper of the candy cane shop|candy cane shop worker|candy cane shop employee|candy cane shop shopkeeper|who is working in the gingerbread house|who works in the tiny gingerbread house")
+	fact("2", "how many jars of gumballs in the candy cane shop|how many gumball jars in the candy cane shop|how many gumball jars does the candy cane shop have|how many jars of gumballs does the candy cane shop have|how many jars of gumballs are in the candy cane shop|how many jars in the candy cane shop|how many jars does the candy cane shop have|how many large candy canes form the gate|how many large candy canes form the gate of the candy cane shop|how many big candy canes form the gate|how many large candy canes does the candy cane shop gate have|how many halves of an advent wreath hang on the windows|how many halves of the advent wreath are hanging|how many windows does the candy cane shop have|how many windows in the candy cane shop")
+	fact("3", "how many candy canes in the candy cane shop|how many candy canes does the candy cane shop have|how many candy canes are in the candy cane shop|how many candy canes inside the candy cane shop|how many lollipops in the candy cane shop|how many lollipops does the candy cane shop have|how many lollipops are in the candy cane shop|how many packs of chocolate in the candy cane shop|how many chocolate packs in the candy cane shop|how many packs of chocolate does the candy cane shop have|how many packs of chocolate are in the candy cane shop")
+	fact("SANTASSHOP", "not to be confused with candy cane shop|candy cane shop not to be confused with|shop not to be confused with candy cane shop|what shop is not to be confused with the candy cane shop|what is the candy cane shop not to be confused with")
+	fact("FISHINGEVENT", "not to be confused with ice fishing|ice fishing not to be confused with|what is ice fishing not to be confused with|what event is not to be confused with ice fishing|event not to be confused with ice fishing")
+	fact("RADIOACTIVEROD", "what rod does the man cast in ice fishing|what rod is the man casting in ice fishing|what rod does the man use in ice fishing|what rod is in the pond in ice fishing|rod in ice fishing|ice fishing rod|what rod does the fisherman have in ice fishing|what rod does the man in ice fishing use|rod used in ice fishing|which rod is used in ice fishing|what rod is used in ice fishing|what fishing rod is used in ice fishing")
+	fact("FISHINGRODSSHOP", "where is the man in ice fishing from|where does the man in ice fishing come from|which shop is the man in ice fishing from|what shop is the man in ice fishing from|what shop does the man in ice fishing come from|who is casting the rod in ice fishing|who casts the rod in ice fishing|who is the man in ice fishing|who is fishing in ice fishing|who is in the ice fishing event|who is in ice fishing")
+	fact("EDGEOFTHEMAP", "where is ice fishing|where is ice fishing located|where is the ice fishing event|where is the ice fishing located|where is the krampus merchant|where is the krampus merchant located|where was the krampus merchant leaked|where was the krampus merchant first leaked|where is the candy cane shop|where is the candy cane shop located")
+	fact("DECEMBER192026", "when was the krampus merchant leaked|when was the krampus merchant first leaked|when did the krampus merchant leak|krampus merchant leak date|date the krampus merchant was leaked|what day was the krampus merchant leaked|when was the krampus merchant leaked in admin abuse")
+	fact("3", "in how many days is the krampus merchant expected to open|how many days until the krampus merchant opens|how many days until the krampus merchant|krampus merchant expected to open in how many days|how many days after the leak does the krampus merchant open|when is the krampus merchant expected to open in days")
+	fact("HEADLESSMERCHANT", "previous machine before krampus merchant|machine before krampus merchant|previous machine of krampus merchant|krampus merchant previous machine|what machine was before krampus merchant|merchant before krampus merchant|previous merchant before krampus merchant|krampus merchant previous merchant|last merchant before krampus merchant|what merchant was before krampus merchant|merchant before the krampus merchant|merchant previous to krampus merchant")
+	fact("SANTASSLEIGH", "what is the krampus merchant shop made of|what did the krampus merchant turn into|what does the krampus merchant look like|what is the krampus merchant shop|what is the krampus merchant shop based on|what is the krampus merchant shop built from|what vehicle is the krampus merchant shop|what vehicle was turned into the krampus merchant shop|what was turned into a shop with krampus")
+	fact("KRAMPUS", "who is inside the krampus merchant|who is in the krampus merchant|who works in the krampus merchant|who is the krampus merchant|who is inside the krampus merchant shop|who is in the krampus merchant shop|who is inside the sleigh shop|who is in the sleigh shop|who is inside the santas sleigh shop|who is in the santas sleigh shop|who is the shopkeeper of the krampus merchant|who runs the krampus merchant")
+	fact("PRESENTSANDCOAL", "what decorations does the krampus merchant have|krampus merchant decorations|what decoration does the krampus merchant have|what decorates the krampus merchant|krampus merchant decoration")
+	-- Wish Token / Update 80 otros
+	fact("CHRISTMASDAY", "when is the wish token awarded|when do you get the wish token reward|when is the wish token reward given|when do you get the wish token item|when is your wish awarded|when is the wish given|when do you receive the wish|when do you receive the wish token reward|when does sammy give the wish|when does sammy give you what you wished for|when do you get what you wished for|when is the wish token item awarded|when is the gear awarded|when is the base awarded|on what day is the wish token awarded|what day is the wish token awarded|what day is the wish token reward given|what day do you get the wish token reward|what day is the wish awarded|what day is the wish given|what day do you get your wish")
+	fact("SAMMY", "who do you submit the wish token to|who do you submit your wish to|who receives the wish token|who do you submit the wish to|who do you send the wish token to|who do you send your wish to|who gets your wish|who gets the wish token submission|who do you give the wish token to|who do you give your wish to")
+	fact("GEARORBASE", "what can you pick with the wish token|what can you pick in the wish token|what can you choose with the wish token|what can you choose in the wish token|what can you wish for|what can you wish for with the wish token|what does the wish token let you pick|what does the wish token let you choose|what do you pick in the wish token|what do you choose in the wish token")
+	fact("CHRISTMASPART3", "christmas part|which christmas part is update 80|what christmas part is update 80|update 80 christmas part|what part of christmas is update 80|what part of christmas is december 19|what part of christmas was added on december 19")
+	fact("CHRISTMAS", "map added in update 80|new map in update 80|what map was added in update 80|what map did update 80 add|what map came with update 80|what map is in update 80|what map is added in update 80|new map update 80|what map was added on december 19|what theme is the new map|what theme is the new map in update 80|theme of the new map|theme of the new map in update 80|what is the theme of the new map in update 80")
+	-- Globatron (wiki nuevo)
+	fact("3", "how manyth tron is globatron|which tron is globatron number|what number of tron is globatron|globatron tron number|globatron is the what tron")
+	fact("GRABATRON", "second tron after bumbatron|tron after bumbatron|tron brainrot after bumbatron|second tron brainrot|the tron after bumbatron|what is the second tron|what is the tron between bumbatron and globatron|tron between bumbatron and globatron")
+	fact("MONEYMONEYBROS", "same income and cost as globatron|same income as globatron|same cost as globatron|globatron shares income and cost with|globatron same stats|brainrot that shares stats with globatron|what brainrot has the same stats as globatron|what brainrot shares stats with globatron|what brainrots share stats with globatron|globatron same income|globatron same cost|same stats as globatron")
+	fact("FISHINOCLOWNINO", "second brainrot that shares stats with globatron|other brainrot that shares stats with globatron|also same stats as globatron|globatron second same stats")
+	fact("GLOBE", "what was missing when sammy first leaked globatron|what was missing in the first globatron leak|what was missing from globatron when it was leaked|what was missing from globatron in the leak|what did globatron not have when it was leaked|what did globatron not have in the first leak|what did globatron lack when leaked|what was missing when globatron was leaked|what was missing in globatrons first leak|globatron wip missing|globatron first leak missing")
+	fact("BRAZILIANSPYDER", "who created globatron|who made globatron|creator of globatron|globatron creator|who is the creator of globatron")
+	fact("GINGERGLOBO", "globatron not to be confused with|not to be confused with globatron|what brainrot is not to be confused with globatron|first brainrot not to be confused with globatron")
+	fact("STARLUCKYBLOCK", "where do you get globatron|how do you get globatron|how to get globatron|how can you obtain globatron|how do you obtain globatron|where can you get globatron|where to get globatron|where is globatron obtained|where is globatron from|globatron obtainable from|what lucky block gives globatron|what lucky block has globatron")
+	-- Grabatron (wiki nuevo): existen y mutaciones
+	fact("2043", "how many grabatron exist|how many grabatrons exist|how many grabatron are there|how many grabatrons are there|how many grabatron exist in total|grabatron exist|grabatron count|how many total grabatron exist|how many grabatron in total")
+	fact("4", "how many rainbow grabatron exist|how many rainbow grabatrons exist|how many rainbow grabatron are there|rainbow grabatron exist|rainbow grabatron count")
+	fact("1210", "how many default grabatron exist|how many default grabatrons exist|how many default grabatron are there|default grabatron exist|default grabatron count|how many normal grabatron exist")
+	fact("108", "how many gold grabatron exist|how many gold grabatrons exist|how many gold grabatron are there|gold grabatron exist|gold grabatron count")
+	fact("44", "how many diamond grabatron exist|how many diamond grabatrons exist|how many diamond grabatron are there|diamond grabatron exist|diamond grabatron count")
+	fact("2", "how many galaxy grabatron exist|how many galaxy grabatrons exist|how many galaxy grabatron are there|galaxy grabatron exist|galaxy grabatron count")
+	fact("7", "how many crystal grabatron exist|how many crystal grabatrons exist|how many crystal grabatron are there|crystal grabatron exist|crystal grabatron count")
+	fact("0", "how many hacker grabatron exist|how many hacker grabatrons exist|how many hacker grabatron are there|hacker grabatron exist|hacker grabatron count")
+	fact("RADIOACTIVE", "what is the rarest mutation of grabatron|rarest mutation of grabatron|grabatron rarest mutation|rarest grabatron mutation|what is grabatron rarest mutation|what mutation is the rarest for grabatron")
+	fact("58", "what update was grabatron released|what update was grabatron added|what update was grabatron released in|what update was grabatron added in|grabatron release update|grabatron update|in what update was grabatron released|in what update was grabatron added|which update was grabatron released|which update was grabatron added|what update did grabatron come out|what update did grabatron come in|update grabatron was released|update grabatron was added")
+	fact("STRAWBERRYSTRAWBERRY", "what trait does the only traited grabatron have|trait of the only traited grabatron|what trait does mrguests grabatron have|what trait does mrguest grabatron have|mrguest grabatron trait|trait of mrguests grabatron|only traited grabatron trait")
+	fact("15B", "grabatron cost|grabatron price|how much does grabatron cost|cost of grabatron|price of grabatron|how much is grabatron|what is the cost of grabatron|what is the price of grabatron|what is grabatron cost")
+	fact("SPAGHETTITUALETTI", "what brainrot has the same price as grabatron|brainrot with the same price as grabatron|same price as grabatron|grabatron same price|grabatron price is the same as|what brainrot costs the same as grabatron|brainrot that costs the same as grabatron")
+	fact("RICODINERO", "what brainrot is worse than grabatron|brainrot worse than grabatron|grabatron is better than|what brainrot is grabatron better than")
+	fact("PANCAKEANDSYRUP", "what brainrot is better than grabatron|brainrot better than grabatron|grabatron is worse than|what brainrot is grabatron worse than")
+	fact("7", "how many 1of1 banners does grabatron have|how many 1 of 1 banners does grabatron have|grabatron 1of1 banners|grabatron 1 of 1 banners|how many 1of1 banners grabatron has|how many 1of1 banners grabatron")
+	fact("CLAWMACHINE", "what machine is grabatron|grabatron is an anthropomorphic|what is grabatron an anthropomorphic|what kind of machine is grabatron|what kind of machine is grabatron based on|grabatron machine type|what type of machine is grabatron")
+	fact("BLUE", "what color is the claw machine grabatron|what color is grabatron|grabatron color|what color is grabatrons chair|what color is grabatrons joystick|color of grabatron|color of grabatrons joystick|color of grabatrons chair|color of the claw machine in grabatron|what color is the joystick in grabatron|what color is the chair in grabatron")
+	fact("SAB", "what does the screen on top of grabatron read|what does grabatrons screen say|what does grabatrons screen read|what is written on grabatrons screen|what does the screen of grabatron say|grabatron screen text")
+	fact("SAMMYNIFATTINI", "who is sitting in grabatron|who is sitting inside grabatron|who sits in grabatron|who is in grabatron|who is inside grabatron|who is controlling grabatron|who controls grabatron|who is the spydersammy in grabatron|who is the little spydersammy in grabatron|who is the little spydersammy inside grabatron|who is the little spydersammy sitting in grabatron")
 	-- ==================== UPDATE 80 (19 dic 2026) · CHRISTMAS PART 3 · COLLAB JUMANJI OPEN WORLD ====================
 	-- Jumanji: Open World x Steal a Brainrot (video oficial): 4 brainrots nuevos, "here for 2 weeks"
 	fact("JUMANJI", "jumanji|jumanji collab|jumanji collaboration|collab with jumanji|movie collab|movie collaboration|the movie collab|collab movie|movie we are collabing with|movie i am collabing with|movie we collab with|movie i collab with|movie collab next week|new movie collab|new collab|new collaboration|upcoming collab|upcoming collaboration|next collab|next collaboration|latest collab|latest collaboration|collab next week|collab update 80|update 80 collab|whats in update 80|what is coming in update 80|what is update 80 about|update 80")
 	fact("JUMANJIOPENWORLD", "jumanji open world|jumanjiopenworld|jumanji game|jumanji roblox game|roblox game collab|game collab|collab game|game we collab with|game i collab with|game we are collabing with|name of the collab game|full name of the collab|full name of the jumanji collab|full name of the jumanji game")
-	fact("4", "how many new brainrots in the collab|how many brainrots in the collab|how many brainrots does the collab have|how many brainrots are in the collab|how many new brainrots are in the collab|how many jumanji brainrots|how many new jumanji brainrots|how many brainrots in the jumanji collab|how many brainrots are in the jumanji collab|how many new brainrots in the jumanji collab|how many new brainrots are in the jumanji collab|how many brainrots does the jumanji collab have|how many characters in the collab|how many characters in the jumanji collab|jumanji brainrots count|collab brainrots count|how many brainrots does jumanji have|how many new brainrots does the collab have|how many new brainrots does the jumanji collab have|how many brainrots come with the collab")
+	fact("2", "how many new brainrots in the collab|how many brainrots in the collab|how many brainrots does the collab have|how many brainrots are in the collab|how many new brainrots are in the collab|how many jumanji brainrots|how many new jumanji brainrots|how many brainrots in the jumanji collab|how many brainrots are in the jumanji collab|how many new brainrots in the jumanji collab|how many new brainrots are in the jumanji collab|how many brainrots does the jumanji collab have|jumanji brainrots count|collab brainrots count|how many brainrots does jumanji have|how many new brainrots does the collab have|how many new brainrots does the jumanji collab have|how many brainrots come with the collab")
 	fact("2WEEKS", "how long is the collab|how long will the collab last|how long does the collab last|how long is the collab here|how long will the collab be here|how long is the jumanji collab|how long is the jumanji collab here|how long will the jumanji collab be here|how long will the jumanji collab last|how long does the jumanji collab last|how long will jumanji be here|how long is jumanji here|how long will the jumanji brainrots be here|how long are the jumanji brainrots here|how long will the brainrots be here|how long are the brainrots here|how long will they be here|how long are they here|collab duration|jumanji collab duration|duration of the collab|duration of the jumanji collab|how long will the collab brainrots be here|how long are the collab brainrots here")
 	fact("DRSMOLDERBRAVESTONE", "smolder bravestone|dr smolder bravestone|doctor smolder bravestone|drsmolderbravestone|smolder|bravestone|bald jumanji brainrot|bald jumanji|name of the bald jumanji brainrot|dwayne johnson brainrot|dwayne johnson|dwayne johnson character|the rock brainrot|the rock character|character played by dwayne johnson|bald muscular jumanji brainrot|first jumanji brainrot|first jumanji brainrot revealed|first jumanji character|first collab brainrot|first brainrot of the collab")
 	fact("MOUSEFINBAR", "mouse finbar|mousefinbar|finbar|kevin hart brainrot|kevin hart|kevin hart character|character played by kevin hart|second jumanji brainrot|second jumanji brainrot revealed|second jumanji character|second collab brainrot|second brainrot of the collab|jumanji brainrot with a red scarf|jumanji brainrot with a red bandana")
@@ -877,11 +1038,31 @@ do
 	rule("RUDOFRIGO", "christmas|xmas|reskin|version|reindeer", "elefanto|frigo|fridge", "!rudo")
 	RULES[#RULES].free = true
 	rule("GRABATRON", "reskin|reskinned|based|original|copy|version|resembles", "globatron|globa tron", "!bumbatron|stock|exist")
+	-- ==================== UPDATE 80 PARTE 2 · REGLAS ====================
+	do
+		local function F(ans, ...)
+			rule(ans, ...)
+			RULES[#RULES].free = true
+		end
+		F("4", "how", "many", "event|events", "update", "80", "!long|end|start")
+		F("2", "how", "many", "brainrot|brainrots", "jumanji", "event", "!long|end|start|character|characters|actor|actors")
+		F("7", "how", "many", "brainrot|brainrots", "update", "80", "!long|end|start|event|events|machine|machines|secret|secrets|jumanji|collab")
+		local CC = "candy|candycane|candycanes|canes|cane"
+		F("500", "how", "many", CC, "star", "lucky|block", "!dragon|frostini|left|stock")
+		F("100", "how", "many", CC, "giftini|spyderini")
+		F("300", "how", "many", CC, "snowfanto|elefanto")
+		F("3500", "how", "many", CC, "santa", "jockey")
+		F("10000", "how", "many", CC, "renito|cabinito")
+		F("COCOFANTOELEFANTO", "snowfanto", "elefanto", "reskin|reskinned|original|version|based|copy", "what|which|brainrot|is|of", "!rudo|frigo|first|how|many")
+	end
 	-- ==================== UPDATE 80 · REGLAS ====================
 	local JUMW = "jumanji|collab|collabs|collaboration|collabing|collaborating|crossover"
 	rule("JUMANJI", "movie|film", JUMW, "!how|many|long|name|full|who|actor|plays|played|brainrot|brainrots|character|characters")
 	rule("JUMANJIOPENWORLD", "game|roblox", JUMW, "!how|many|long|brainrot|brainrots|who|actor|plays|played|character|characters")
-	rule("4", "how", "many", JUMW, "brainrot|brainrots|character|characters", "!long|old|age|week|day|exist|stock|cost|price")
+	rule("2", "how", "many", JUMW, "brainrot|brainrots", "!character|characters|actor|actors|long|old|age|week|day|exist|stock|cost|price")
+	RULES[#RULES].free = true
+	rule("4", "how", "many", JUMW, "character|characters|actor|actors", "!brainrot|brainrots|long|old|age|week|day|exist|stock|cost|price")
+	RULES[#RULES].free = true
 	rule("2WEEKS", "how", "long", JUMW .. "|brainrots|brainrot|they", "last|here|stay|available|run|going|be|are|is|will|does", "!cost|price|take|takes|income|many|make|makes")
 	rule("DRSMOLDERBRAVESTONE", "first|1st", JUMW, "brainrot|brainrots|character|characters|revealed|shown|introduced", "!how|many|actor|plays|played|last|fourth")
 	rule("MOUSEFINBAR", "second|2nd", JUMW, "brainrot|brainrots|character|characters|revealed|shown|introduced", "!how|many|actor|plays|played|last")
@@ -941,7 +1122,10 @@ do
 	rule("14", "how", "many", "days", JUMW, "last|here|stay|available|run|be|will|long", "!weeks")
 	rule("2", "how", "many", "weeks", JUMW, "last|here|stay|available|run|be|will|long")
 	-- preguntas dobles con pronombre ("... and how many brainrots does IT have")
-	rule("JUMANJI4", "name|called|what|which", JUMW, "how", "many", "brainrot|brainrots|character|characters", "!actor|plays|played|long")
+	rule("JUMANJI2", "name|called|what|which", JUMW, "how", "many", "brainrot|brainrots", "!actor|plays|played|long|character|characters")
+	RULES[#RULES].free = true
+	RULES[#RULES].whole = true
+	rule("JUMANJI4", "name|called|what|which", JUMW, "how", "many", "character|characters", "!actor|plays|played|long|brainrot|brainrots|in|inside|within")
 	RULES[#RULES].free = true
 	RULES[#RULES].whole = true
 	rule("JUMANJI2WEEKS", "movie|film|name|called|what|which", JUMW, "how", "long", "!actor|plays|played|many")
@@ -978,13 +1162,13 @@ do
 	RULES[#RULES].free = true
 	rule("1", "how", "many", "new", "machine|machines", "update", "80")
 	RULES[#RULES].free = true
-	fact("JANUARY22027", "when does the jumanji collab end|when will the jumanji collab end|when does the collab end|when will the collab end|collab end date|jumanji collab end date|when does jumanji end|when does jumanji leave|when does the collab leave|when will the jumanji brainrots leave|when do the jumanji brainrots leave|when does the jumanji collab finish|when will the collab finish|when does the collab finish|when will the collab be over|when is the collab over")
-	rule("SATURDAY", "day|weekday", JUMW, "end|ends|leave|finish|finishes|over|ending", "!how|many|long|start|begin")
+	fact("JANUARY62027", "when does the jumanji collab end|when will the jumanji collab end|when does the collab end|when will the collab end|collab end date|jumanji collab end date|when does jumanji end|when does jumanji leave|when does the collab leave|when will the jumanji brainrots leave|when do the jumanji brainrots leave|when does the jumanji collab finish|when will the collab finish|when does the collab finish|when will the collab be over|when is the collab over")
+	rule("WEDNESDAY", "day|weekday", JUMW, "end|ends|leave|finish|finishes|over|ending", "!how|many|long|start|begin")
 	RULES[#RULES].free = true
 	rule("SATURDAY", "day|weekday", JUMW, "start|starts|begin|begins|release|released|come|comes|launch|launches|started", "!how|many|long|end|ends|leave|finish")
 	RULES[#RULES].free = true
 	fact("DECEMBER192026", "when does the collab start|when did the collab start|when is the collab|when is the jumanji collab|when does the collab come out|when did the collab come out|when does the collab release|when is the collab released|collab release date|collab start date|collab date|when does jumanji start|when did jumanji start|when does jumanji come out")
-	fact("4", "how many in the collab|how many are in the collab|how many are there in the collab|how many in the jumanji collab|how many are in the jumanji collab|how many are there in the jumanji collab|how many jumanji characters|how many jumanji characters are there")
+	fact("2", "how many in the collab|how many are in the collab|how many are there in the collab|how many in the jumanji collab|how many are in the jumanji collab|how many are there in the jumanji collab")
 	fact("JUMANJI", "name collab|collab name|name jumanji collab|jumanji collab name|name movie collab|movie collab name|name new collab|new collab name|name of collab|name of jumanji collab|name of movie collab|name of new collab|name of the collab|name of the jumanji collab|what is the collab called|what is the collab|what is the new collab called|what is the name of the new collab|what is the name of the collab|what is the name of the movie collab|name of the movie collab|name of the new collab|name of the movie|what is the name of the movie|the new collab|what is the new collab|what is the latest collab|what is the next collab|what is the upcoming collab")
 	rule("FELIZNAVIDADJOSEFELICIANO", "song|music", "playing|play|plays|played|event|navidad|guitar", "who", "sings|sang|singer|artist|wrote|composer|made|performs", "!how|many")
 	RULES[#RULES].free = true
@@ -2410,7 +2594,12 @@ do
 		local tk = tokenize(text)
 		local n = #tk
 		if n == 0 then return nil end
-		for _, t in ipairs(tk) do if OPWORDS[t] then return nil end end
+		local jc, nm = false, false
+		for _, t in ipairs(tk) do
+			if t == "jumanji" or t == "collab" then jc = true end
+			if t == "name" or t == "word" or t == "letters" or t == "spelled" then nm = true end
+		end
+		for _, t in ipairs(tk) do if OPWORDS[t] and not (jc and not nm and t == "characters") then return nil end end
 
 		local ranked = matchRanked(tk)
 		if ranked == false then return nil end
@@ -2821,7 +3010,7 @@ do
 		if has.backwards or has.backward or has.reverse or has.reversed then op = "rev"
 		elseif (has.vowels or has.vowel) and has.many then op = "vowels"
 		elseif (has.consonants or has.consonant) and has.many then op = "consonants"
-		elseif (has.letters or has.characters) and has.many then op = "count"
+		elseif (has.letters or has.characters) and has.many and not (has.characters and (has.jumanji or has.collab) and not has.name and not has.word and not has.letters) then op = "count"
 		elseif (has.letter or has.character) and has.first then op = "first"
 		elseif (has.letter or has.character) and has.last then op = "last"
 		elseif has.letter or has.character then
