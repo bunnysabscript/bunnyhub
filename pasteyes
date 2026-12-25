@@ -383,6 +383,114 @@ do
 	fact("GRABATRON", "globatron reskin of|globatron is a reskin of|original of globatron|reskin of grabatron|grabatron reskin|globatron based on|second tron brainrot|second tron|grabatron brainrot")
 	fact("BUMBATRON", "first tron brainrot|first tron|bumbatron brainrot")
 	fact("GLOBATRON", "third tron brainrot|third tron|3rd tron brainrot|3rd tron")
+	-- ==================== UPDATE 80 PARTE 4 (wiki 25 dic 2026) ====================
+	do
+		local function G(ans, tm, subs)
+			local t = {}
+			for _, sname in ipairs(subs) do
+				for _, v in ipairs(tm) do t[#t + 1] = v:format(sname) end
+			end
+			fact(ans, table.concat(t, "|"))
+		end
+		local SS = { "santa santa santa" }
+		G("68MS", { "how much does %s make", "%s income", "income of %s", "how much money does %s make", "how much money per second does %s make", "how much does %s make per second" }, SS)
+		G("17.5B", { "how much does %s cost", "%s cost", "%s price", "cost of %s", "price of %s", "how much is %s" }, SS)
+		G("1999", { "how many robux for %s", "%s robux cost", "%s robux price", "how many robux does %s cost", "how much robux does %s cost", "how many robux is %s" }, SS)
+		G("10000", { "how many %s are there", "how many %s exist", "how many %s can exist", "how many %s are in the limited stock", "how many %s in the limited stock", "what is the limited stock of %s", "what is the stock of %s", "%s stock", "%s limited stock", "%s max stock", "how many %s total", "how many %s were made", "how many %s are sold", "how many %s in total" }, SS)
+		G("KRAMPUSMERCHANT", { "where can you buy %s", "where do you buy %s", "where do you get %s", "where can you get %s", "where is %s sold", "what sells %s", "who sells %s", "what shop sells %s", "what merchant sells %s", "where to buy %s", "how do you get %s", "how can you get %s", "how do i get %s", "how can i get %s" }, SS)
+		G("DUGDUGDUG", { "what brainrot is %s a reskin of", "what is %s a reskin of", "%s is a reskin of what brainrot", "what is the original of %s", "what is the original brainrot of %s", "%s reskin of", "what brainrot is %s based on", "what brainrot is %s a variant of", "what is %s a variant of" }, SS)
+		G("GORILLOSUBWOOFERO", { "what brainrot has the same stats as %s", "which brainrot has the same stats as %s", "what has the same stats as %s", "brainrot with the same stats as %s", "same stats as %s", "what brainrot shares the same stats as %s", "which brainrot shares stats with %s", "what brainrot has the same income as %s", "which brainrot makes the same as %s", "%s same stats" }, SS)
+		G("4", { "which reskin of dug dug dug is %s", "what number reskin of dug dug dug is %s", "the what reskin of dug dug dug is %s", "which number reskin is %s" }, SS)
+		G("SECOND", { "what number brainrot with serial numbers is %s", "which brainrot with serial numbers is %s" }, SS)
+		fact("DRAGONFROSTINI", "what is the first brainrot with serial numbers|what was the first brainrot with serial numbers|first brainrot with serial numbers|first brainrot to have serial numbers|what is the first brainrot to have serial numbers|which brainrot was the first to have serial numbers|which brainrot has serial numbers first")
+		fact("SANTASANTASANTA", "what is the second brainrot with serial numbers|second brainrot with serial numbers|second brainrot to have serial numbers|what is the second brainrot to have serial numbers|which brainrot is the second to have serial numbers|what is the newest brainrot with serial numbers|which brainrot has serial numbers after dragon frostini|what brainrot has serial numbers besides dragon frostini|what is the other brainrot with serial numbers|what is the fourth reskin of dug dug dug|fourth reskin of dug dug dug|4th reskin of dug dug dug|what is the 4th reskin of dug dug dug|what is the latest reskin of dug dug dug|what is the newest reskin of dug dug dug|which brainrot is the fourth reskin of dug dug dug|what is the best krampus merchant brainrot|what brainrot can you buy from the krampus merchant|what brainrot is sold by the krampus merchant|what brainrot does the krampus merchant sell|which brainrot is sold in the krampus merchant|what is the limited stock brainrot in the krampus merchant|what is the limited stock of the krampus merchant|what limited stock does the krampus merchant have|what is the best brainrot in the krampus merchant|what brainrot is in the krampus merchant")
+		fact("GOLDGOLDGOLD", "what is the first reskin of dug dug dug|first reskin of dug dug dug|which brainrot is the first reskin of dug dug dug|what is the 1st reskin of dug dug dug")
+		fact("SANDSANDSAND", "what is the second reskin of dug dug dug|second reskin of dug dug dug|which brainrot is the second reskin of dug dug dug|what is the 2nd reskin of dug dug dug")
+		fact("PUMPUMPUM", "what is the third reskin of dug dug dug|third reskin of dug dug dug|which brainrot is the third reskin of dug dug dug|what is the 3rd reskin of dug dug dug|pum pum pum|pumpumpum")
+		fact("DECEMBER32026", "when was santa santa santa leaked|when did santa santa santa leak|santa santa santa leak date|what day was santa santa santa leaked|on what date was santa santa santa leaked")
+		fact("1", "how many limited stock brainrots does the krampus merchant have|how many limited stocks does the krampus merchant have|how many limited stock brainrots are in the krampus merchant|how many brainrots does the krampus merchant have in limited stock")
+		fact("3", "")
+		-- Dug Dug Family
+		fact("35MS", "how much does dug dug dug make|dug dug dug income|income of dug dug dug")
+		fact("5B", "how much does dug dug dug cost|dug dug dug cost|dug dug dug price|cost of dug dug dug")
+		fact("45MS", "how much does gold gold gold make|gold gold gold income|income of gold gold gold")
+		fact("8B", "how much does gold gold gold cost|gold gold gold cost|gold gold gold price|cost of gold gold gold")
+		fact("90MS", "how much does duggy bros make|duggy bros income|income of duggy bros")
+		fact("30B", "how much does duggy bros cost|duggy bros cost|duggy bros price|cost of duggy bros")
+		fact("30MS", "how much does sand sand sand make|sand sand sand income|income of sand sand sand")
+		fact("3B", "how much does sand sand sand cost|sand sand sand cost|sand sand sand price|cost of sand sand sand")
+		fact("31MS", "how much does pum pum pum make|pum pum pum income|income of pum pum pum|how much does pumpumpum make")
+		fact("3.7B", "how much does pum pum pum cost|pum pum pum cost|pum pum pum price|cost of pum pum pum|how much does pumpumpum cost")
+		fact("DUGDUGDUG", "which dug dug family brainrot is obtained from the craft machine|which dug dug family brainrot comes from the craft machine|what dug dug family brainrot is from the craft machine|which dug dug dug family brainrot is the worst|what is the worst dug dug family brainrot|what is the cheapest dug dug family brainrot|what is the original of the dug dug family")
+		fact("DUGGYBROS", "what is the best dug dug family brainrot|what is the strongest dug dug family brainrot|what is the highest income dug dug family brainrot|best dug dug family brainrot|which is the best dug dug family brainrot|what is the most expensive dug dug family brainrot")
+		fact("SANDSANDSAND", "what is the worst dug dug family brainrot|worst dug dug family brainrot|which is the worst dug dug family brainrot|what is the lowest income dug dug family brainrot|what is the cheapest dug dug family brainrot|cheapest dug dug family brainrot")
+		fact("CRAFTMACHINE", "where do you get dug dug dug|how do you get dug dug dug|where can you get dug dug dug|how can you get dug dug dug|where is dug dug dug obtained")
+		fact("LEPRECHAUNLUCKYBLOCK", "where do you get gold gold gold|how do you get gold gold gold|where can you get gold gold gold|how can you get gold gold gold|where is gold gold gold obtained")
+		fact("CYBERCRAFTMACHINE", "where do you get duggy bros|how do you get duggy bros|where can you get duggy bros|how can you get duggy bros|where is duggy bros obtained")
+		fact("OCTOLUCKYBLOCK", "where do you get sand sand sand|how do you get sand sand sand|where can you get sand sand sand|how can you get sand sand sand|where is sand sand sand obtained")
+		fact("GRAVEHUNT", "where do you get pum pum pum|how do you get pum pum pum|where can you get pum pum pum|how can you get pum pum pum|where is pum pum pum obtained")
+		-- Krampus / Meowl
+		fact("7", "meowl buff count|how many buff did meowl get|how many buff has meowl got|how many buff does meowl have|meowl number of buff|meowl got buffed how many time")
+		fact("450MS", "how much does krampus make|krampus income|income of krampus")
+		fact("450B", "how much does krampus cost|krampus cost|krampus price|cost of krampus")
+		fact("SKIBIDITOILET", "what brainrot makes the same as krampus|which brainrot makes the same as krampus|what has the same income as krampus|krampus makes the same as what|what did skibidi toilet make before its third buff|what brainrot made the same as krampus before its 3rd buff|what brainrot has the same income as krampus")
+		fact("HEADLESSHORSEMAN", "what fuse machine brainrot makes more than krampus|which fuse machine brainrot makes more than krampus|what is the only fuse machine brainrot that makes more than krampus|what fuse machine brainrot makes more than krampus income|what brainrot makes more than krampus in the fuse machine")
+		fact("DRAGONFROSTINI", "what christmas brainrot follows krampus by income|what is the second best brainrot in the christmas 2026 update by income|what is the second best christmas brainrot by income|what is the second best brainrot of the christmas update by income|what is the best christmas update brainrot after krampus")
+		fact("PHANTOMMEOWL", "what is the best brainrot in the game|what is the best brainrot in the game right now|what is the best brainrot in the whole game|what is the best individual brainrot in the game|what is the best brainrot in the game by income|what is the best brainrot in the game currently|what is the best brainrot in steal a brainrot|what is the best brainrot in steal a brainrot right now")
+		fact("52.1B", "how much does the best brainrot in the game make|how much does the best brainrot in the game make per second|what is the income of the best brainrot in the game|how much money does the best brainrot in the game make|how much does the phantom meowl make|how much does the traitfarmed phantom meowl make|how much does the best phantom meowl make|best brainrot in the game income|best brainrot income")
+		fact("DECEMBER222026", "when was the best brainrot in the game claimed|when was the phantom meowl claimed|what day was the best phantom meowl claimed|on what day was the phantom meowl claimed from the christmas fuse|when was the best brainrot in the game made")
+		fact("CHRISTMASFUSE", "where was the best phantom meowl claimed from|where was the phantom meowl claimed from|where was the best brainrot in the game claimed from|where did the best phantom meowl come from|where did the best brainrot in the game come from|where was the best brainrot in the game obtained")
+		fact("TACOTUESDAY", "during what event was the best phantom meowl claimed|during what event was the phantom meowl claimed|what event was the best phantom meowl claimed in|on what event was the phantom meowl claimed")
+		fact("STRAWBERRYELEPHANT", "what is the best brainrot obtainable through normal gameplay|what is the best brainrot obtainable|what is the best obtainable brainrot|what is the best brainrot you can obtain through normal gameplay|what is the best brainrot you can get through normal gameplay")
+		fact("HEADLESSHORSEMAN", "what brainrot is tied with meowl as second best obtainable|what brainrot is tied with meowl|which brainrot is tied with meowl|which brainrot ties with meowl|what brainrot ties with meowl|what brainrot makes the same as meowl|what brainrot has the same income as meowl")
+		fact("7", "")
+		fact("21", "what update was meowl added in|what update was meowl released in|what update was meowl added|what update was meowl released|in what update was meowl added|what update did meowl come out in|meowl update|meowl release update|what update did meowl release in")
+		fact("2", "what number og is meowl|which number og is meowl|the what og is meowl|what number og brainrot is meowl")
+		fact("ZHUMAOKELE", "who created meowl|who made meowl|who is the creator of meowl|meowl creator|creator of meowl|who designed meowl")
+		fact("OCTOBER182026", "meowl birthday|when did meowl turn 1|when did meowl turn one year old|what day did meowl turn 1 year old")
+		-- Gears (wiki)
+		fact("40", "how many gears are there in the gear shop|how many obtainable gears are there|how many gears are obtainable in the gear shop|how many gears are in the gear shop|how many gears can you buy in the gear shop|how many gears are there|how many gears can you buy|how many gears exist|how many obtainable gears are in the gear shop|how many gears does the gear shop have")
+		fact("GRIEFSHIELD", "what is the most expensive gear|what is the most expensive gear in the gear shop|what is the most expensive item in the gear shop|most expensive gear|most expensive gear in the gear shop|what gear costs 10b|what gear costs 10 billion|which gear costs 10b|what is the last gear in the gear shop|what gear needs 19 rebirths|which gear needs 19 rebirths|what gear requires 19 rebirths")
+		fact("ZENLAMP", "what gear has the longest cooldown|which gear has the longest cooldown|what is the gear with the longest cooldown|longest cooldown gear|what item has the longest cooldown in the game|what has the longest cooldown in the game")
+		fact("AGARRINISHOVEL", "what is the first gear that helps to get brainrots|what was the first gear that helps get brainrots|what is the first gear that helps you get brainrots|which gear was the first to help get brainrots|first gear that helps get brainrots")
+		fact("FISHINGRODS", "what is the second gear that helps to get brainrots|what is the second gear that helps get brainrots|which gear is the second to help get brainrots|second gear that helps get brainrots")
+		fact("AGARRINILAPALINI", "what brainrot does the agarrini shovel show|what brainrot is shown on the agarrini shovel|what brainrot appears on the agarrini shovel|which brainrot is on the agarrini shovel|what brainrot is the agarrini shovel showing")
+		fact("BAT", "what is the default gear|what gear do you start with|what is the starting gear|what is the first gear you get|what gear do you get when you join|which gear do you get when you join|what is the default weapon")
+		fact("TUNGBAT", "what was the bat formerly called|what was the bat called before|what was the old name of the bat|bat former name|bat old name|what was bat originally called|what was the bat originally named")
+		fact("F22RAPTOR", "what is the radioactive jet from the radioactive airstrike based on|what is the radioactive airstrike jet based on|what plane is the radioactive airstrike based on|what plane is the radioactive jet based on|what jet is the radioactive airstrike based on|the radioactive airstrike is based on what plane|the radioactive airstrike is based on what jet")
+		fact("QUANTUMENTANGLER", "what was the quantum cloners original name|what was the quantum cloner originally called|what was the old name of the quantum cloner|quantum cloner original name|quantum cloner old name|quantum cloner former name|what was the quantum cloner called before|what was the quantum cloner originally named")
+		fact("5000", "how many rainbow hammers exist|how many rainbow hammer exist|rainbow hammer exist count|how many rainbow hammers are there|how many rainbow hammers are in the game")
+		fact("1100", "how many bloodmoon hammers exist|how many bloodmoon hammer exist|bloodmoon hammer exist count|how many bloodmoon hammers are there|how many bloodmoon hammers are in the game")
+		fact("2", "how many gears has sammy leaked|how many gears did sammy leak|how many gears has spydersammy leaked|how many gears did spydersammy leak")
+		fact("RAINBOWHAMMERBLOODMOONHAMMER", "what gears has sammy leaked|which gears has sammy leaked|what gears did sammy leak|which gears did sammy leak")
+		fact("BLOODMOONSLAP", "what were the first wheel gears|what was the first wheel gear|what was the first wheel item|what is the first wheel gear")
+		fact("BLOODMOONHAMMER", "what was the second wheel gear|what was the second wheel item|what is the second wheel gear")
+		fact("SLAPGLOVE", "what is the cheapest gear|what is the cheapest gear in the gear shop|cheapest gear|cheapest gear in the gear shop|what is the first gear in the gear shop|what gear costs 500|what gear costs $500|which gear costs 500|which gear costs $500")
+		local GEAR = {
+			{ "slap glove|slap", "500", 0, "" }, { "speed coil", "750", 0, "" }, { "trap", "1K", 0, "" }, { "iron slap", "2.5K", 1, "" },
+			{ "gravity coil", "3K", 1, "" }, { "bee launcher", "10K", 1, "10S" }, { "gold slap", "15K", 2, "" }, { "coil combo", "20K", 2, "" },
+			{ "rage table", "25K", 2, "4S" }, { "diamond slap", "50K", 3, "" }, { "grapple hook|grapple gun", "75K", 3, "3S" }, { "taser gun|taser", "100K", 3, "5S" },
+			{ "emerald slap", "200K", 4, "" }, { "invisibility cloak", "300K", 4, "" }, { "boogie bomb", "500K", 4, "10S" }, { "ruby slap", "1M", 5, "" },
+			{ "medusas head|medusa head", "5M", 5, "25S" }, { "dark matter slap", "1.5M", 6, "" }, { "web slinger", "2M", 6, "12S" }, { "flame slap", "2.5M", 7, "" },
+			{ "quantum cloner", "3.5M", 7, "10S" }, { "all seeing sentry|all-seeing sentry", "5M", 7, "5S" }, { "nuclear slap", "6M", 8, "" }, { "rainbowrath sword", "10M", 8, "" },
+			{ "galaxy slap", "15M", 9, "" }, { "laser cape", "20M", 9, "1S" }, { "glitched slap", "25M", 10, "" }, { "body swap potion", "50M", 10, "30S" },
+			{ "splatter slap", "75M", 11, "" }, { "paintball gun", "100M", 11, "" }, { "heart balloon", "150M", 12, "15S" }, { "magnet", "200M", 12, "15S" },
+			{ "megaphone", "250M", 13, "20S" }, { "beehive", "300M", 13, "60S" }, { "gummy bear|gummy slap", "400M", 14, "" }, { "subspace mine", "500M", 14, "" },
+			{ "heatseeker", "700M", 15, "10S" }, { "attack doge", "1B", 16, "30S" }, { "giant potion", "1.5B", 17, "40S" }, { "flash teleport", "3B", 18, "20S" },
+			{ "grief shield", "10B", 19, "20S" },
+		}
+		for _, g in ipairs(GEAR) do
+			local costA, rebA, cdA = {}, {}, {}
+			for n in g[1]:gmatch("[^|]+") do
+				for _, v in ipairs({ "how much does the %s cost", "how much does %s cost", "%s cost", "%s price", "cost of the %s", "price of the %s", "how much is the %s", "how much is %s", "how much is the %s in the gear shop", "what is the price of the %s", "what is the cost of the %s" }) do costA[#costA + 1] = v:format(n) end
+				for _, v in ipairs({ "how many rebirths for the %s", "how many rebirths does the %s need", "how many rebirths are needed for the %s", "how many rebirths to unlock the %s", "how many rebirths are required for the %s", "%s rebirths required", "%s rebirths", "how many rebirths do you need for the %s", "how many rebirths for %s" }) do rebA[#rebA + 1] = v:format(n) end
+				for _, v in ipairs({ "what is the cooldown of the %s", "%s cooldown", "how long is the cooldown of the %s", "how long is the %s cooldown" }) do cdA[#cdA + 1] = v:format(n) end
+			end
+			fact(g[2], table.concat(costA, "|"))
+			fact(tostring(g[3]), table.concat(rebA, "|"))
+			if g[4] ~= "" then fact(g[4], table.concat(cdA, "|")) end
+		end
+	end
 	-- ==================== UPDATE 80 PARTE 3 (wiki 24 dic 2026) ====================
 	do
 		local function G(ans, tm, subs)
@@ -415,10 +523,10 @@ do
 		fact("2026", "what year does jumanji open world come out|what year was jumanji open world released|jumanji open world release year|what year is jumanji open world|in what year does jumanji open world come out")
 		-- Candy Cane Shop (wiki real)
 		fact("4", "how many brainrots are in the candy cane shop|how many brainrots does the candy cane shop have|how many brainrots can you buy in the candy cane shop|how many brainrots can you get from the candy cane shop|how many brainrots does the candy cane shop sell|how many brainrots are sold in the candy cane shop|how many secrets are in the candy cane shop|how many brainrots are there in the candy cane shop|how many brainrots does the candy shop have|how many brainrots are in the candy shop|how many brainrots does la yummy combinasion consist of|how many brainrots is la yummy combinasion made of|how many brainrots make up la yummy combinasion")
-		fact("SAMMYNISANTANINI", "what is the second best brainrot in the candy cane shop|second best brainrot in the candy cane shop|what is the second most op brainrot in the candy cane shop|what is the second best brainrot you can get from the candy cane shop|what is the second most op brainrot you can get from the candy cane shop|what is the second best brainrot you can buy in the candy cane shop|what is the second best brainrot in the candy shop|what is the second most expensive brainrot in the candy cane shop|what is the second strongest brainrot in the candy cane shop|which brainrot in the candy cane shop makes 80 million|which candy cane shop brainrot costs 3000 candy canes|what brainrot costs 3000 candy canes|what brainrot costs 1999 robux|which brainrot costs 1999 robux")
-		fact("LAGINGERGRANDE", "what is the second worst brainrot in the candy cane shop|second worst brainrot in the candy cane shop|what is the second least op brainrot in the candy cane shop|what is the second worst brainrot you can get from the candy cane shop|what is the second least op brainrot you can get from the candy cane shop|what is the second worst brainrot you can buy in the candy cane shop|what is the second worst brainrot in the candy shop|what is the second cheapest brainrot in the candy cane shop|what is the second weakest brainrot in the candy cane shop|which brainrot costs 1500 candy canes|what brainrot costs 1500 candy canes|what brainrot costs 499 robux|which brainrot costs 499 robux|what brainrot has a stock of 50k to 25k")
-		fact("NUTCRACKOTURBOEXPRESS", "which brainrot costs 500 candy canes|what brainrot costs 500 candy canes|what brainrot costs 99 robux|which brainrot costs 99 robux|which candy cane shop brainrot costs 500 candy canes|which candy cane shop brainrot has the biggest stock|which candy cane shop brainrot has the most stock|what brainrot has the most stock in the candy cane shop|what brainrot has the largest stock in the candy cane shop|which brainrot in the candy cane shop has 50k stock|what brainrot has a stock of 50k")
-		fact("LAYUMMYCOMBINASION", "which brainrot costs 7500 candy canes|what brainrot costs 7500 candy canes|what brainrot costs 4999 robux|which brainrot costs 4999 robux|which brainrot has the lowest stock in the candy cane shop|what brainrot has the lowest stock in the candy cane shop|which candy cane shop brainrot has the least stock|which candy cane shop brainrot is the most limited|what is the most limited brainrot in the candy cane shop|what brainrot has a stock of 500|which brainrot has a stock of 500|which candy cane shop brainrot has 500 stock")
+		fact("SAMMYNISANTANINI", "what is the second best brainrot in the candy cane shop|second best brainrot in the candy cane shop|what is the second most op brainrot in the candy cane shop|what is the second best brainrot you can get from the candy cane shop|what is the second most op brainrot you can get from the candy cane shop|what is the second best brainrot you can buy in the candy cane shop|what is the second best brainrot in the candy shop|what is the second most expensive brainrot in the candy cane shop|what is the second strongest brainrot in the candy cane shop|which brainrot in the candy cane shop makes 80 million|which candy cane shop brainrot costs 7000 candy canes|what brainrot costs 7000 candy canes|what brainrot costs 1999 robux|which brainrot costs 1999 robux")
+		fact("LAGINGERGRANDE", "what is the second worst brainrot in the candy cane shop|second worst brainrot in the candy cane shop|what is the second least op brainrot in the candy cane shop|what is the second worst brainrot you can get from the candy cane shop|what is the second least op brainrot you can get from the candy cane shop|what is the second worst brainrot you can buy in the candy cane shop|what is the second worst brainrot in the candy shop|what is the second cheapest brainrot in the candy cane shop|what is the second weakest brainrot in the candy cane shop|which brainrot costs 2500 candy canes|what brainrot costs 2500 candy canes|what brainrot costs 499 robux|which brainrot costs 499 robux|what brainrot has a stock of 50k to 25k")
+		fact("NUTCRACKOTURBOEXPRESS", "which brainrot costs 750 candy canes|what brainrot costs 750 candy canes|what brainrot costs 99 robux|which brainrot costs 99 robux|which candy cane shop brainrot costs 750 candy canes|which candy cane shop brainrot has the biggest stock|which candy cane shop brainrot has the most stock|what brainrot has the most stock in the candy cane shop|what brainrot has the largest stock in the candy cane shop|which brainrot in the candy cane shop has 50k stock|what brainrot has a stock of 50k")
+		fact("LAYUMMYCOMBINASION", "which brainrot costs 10000 candy canes|what brainrot costs 10000 candy canes|what brainrot costs 4999 robux|which brainrot costs 4999 robux|which brainrot has the lowest stock in the candy cane shop|what brainrot has the lowest stock in the candy cane shop|which candy cane shop brainrot has the least stock|which candy cane shop brainrot is the most limited|what is the most limited brainrot in the candy cane shop|what brainrot has a stock of 500|which brainrot has a stock of 500|which candy cane shop brainrot has 500 stock")
 		fact("LOSCANDIES", "which brainrot holds up a banana in la yummy combinasion|what brainrot holds the banana in la yummy combinasion|which brainrot holds a banana in la yummy combinasion")
 		fact("GINGERGERAT", "which brainrot is on top of flancito in la yummy combinasion")
 		fact("FLANCITO", "which brainrot rests at the bottom of la yummy combinasion with coco and mallo|what brainrot rests at the bottom of la yummy combinasion with coco and mallo|which brainrot sits under ginger gerat in la yummy combinasion|what brainrot is under the santa hat in la yummy combinasion")
@@ -429,10 +537,10 @@ do
 		fact("LAGRANDECOMBINASION", "what is la ginger grande a reskin of|what brainrot is la ginger grande a reskin of|la ginger grande reskin of|what is the original of la ginger grande|la ginger grande is a reskin of what brainrot|what brainrot is la ginger grande based on|what is the original brainrot of la ginger grande")
 		fact("LAJOLLYGRANDE", "what was the la grande reskin last year|what was last years la grande reskin|what was the christmas la grande reskin last year|what is the first christmas la grande reskin|what was the first christmas la grande reskin|what was the christmas la grande combinasion reskin last year|which la grande reskin was added last christmas")
 		fact("5", "how many sammyni brainrots are there|how many sammyni brainrots exist|sammyni santanini is the what sammyni|which number sammyni is sammyni santanini")
-		fact("7500", "how many candy canes for la yummy combinasion|how many candy canes does la yummy combinasion cost|la yummy combinasion candy cane cost|la yummy combinasion candy canes|cost of la yummy combinasion in candy canes|how many candy canes is la yummy combinasion")
-		fact("3000", "how many candy canes for sammyni santanini|how many candy canes does sammyni santanini cost|sammyni santanini candy cane cost|sammyni santanini candy canes|cost of sammyni santanini in candy canes|how many candy canes is sammyni santanini")
-		fact("1500", "how many candy canes for la ginger grande|how many candy canes does la ginger grande cost|la ginger grande candy cane cost|la ginger grande candy canes|cost of la ginger grande in candy canes|how many candy canes is la ginger grande")
-		fact("500", "how many candy canes for nutcracko turbo express|how many candy canes does nutcracko turbo express cost|nutcracko turbo express candy cane cost|nutcracko turbo express candy canes|cost of nutcracko turbo express in candy canes|how many candy canes is nutcracko turbo express")
+		fact("10000", "how many candy canes for la yummy combinasion|how many candy canes does la yummy combinasion cost|la yummy combinasion candy cane cost|la yummy combinasion candy canes|cost of la yummy combinasion in candy canes|how many candy canes is la yummy combinasion")
+		fact("7000", "how many candy canes for sammyni santanini|how many candy canes does sammyni santanini cost|sammyni santanini candy cane cost|sammyni santanini candy canes|cost of sammyni santanini in candy canes|how many candy canes is sammyni santanini")
+		fact("2500", "how many candy canes for la ginger grande|how many candy canes does la ginger grande cost|la ginger grande candy cane cost|la ginger grande candy canes|cost of la ginger grande in candy canes|how many candy canes is la ginger grande")
+		fact("750", "how many candy canes for nutcracko turbo express|how many candy canes does nutcracko turbo express cost|nutcracko turbo express candy cane cost|nutcracko turbo express candy canes|cost of nutcracko turbo express in candy canes|how many candy canes is nutcracko turbo express")
 		fact("4999", "how many robux for la yummy combinasion|la yummy combinasion robux cost|la yummy combinasion robux price|how many robux does la yummy combinasion cost")
 		fact("1999", "how many robux for sammyni santanini|sammyni santanini robux cost|sammyni santanini robux price|how many robux does sammyni santanini cost")
 		fact("499", "how many robux for la ginger grande|la ginger grande robux cost|la ginger grande robux price|how many robux does la ginger grande cost")
@@ -1183,6 +1291,7 @@ do
 		F("1000", "how", "many", CC, "santa", "jockey")
 		F("3000", "how", "many", CC, "renito|cabinito")
 		F("COCOFANTOELEFANTO", "snowfanto", "elefanto", "reskin|reskinned|original|version|based|copy", "what|which|brainrot|is|of", "!rudo|frigo|first|how|many")
+		F("7", "how", "many", "meowl", "buff|buffs|buffed", "!christmas|fuse|stock|limited|og")
 	end
 	-- ==================== UPDATE 80 · REGLAS ====================
 	local JUMW = "jumanji|collab|collabs|collaboration|collabing|collaborating|crossover"
@@ -2610,7 +2719,7 @@ do
 			if t == "shop" or t == "store" then hasShopW = true end
 			if t == "ice" then hasIceW = true end
 			if t == "fishing" then hasFishW = true end
-			if DLC_WORDS[t] or t == "hyphen" or t == "dash" then return nil end
+			if DLC_WORDS[t] or t == "hyphen" or t == "dash" or t == "serial" then return nil end
 			if MACHINE_WORDS[t] then hasMachine = true end
 			if BLOCK_WORDS[t] then hasBlock = true end
 			if t == "bros" then hasBros = true end
