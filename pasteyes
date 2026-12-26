@@ -383,6 +383,268 @@ do
 	fact("GRABATRON", "globatron reskin of|globatron is a reskin of|original of globatron|reskin of grabatron|grabatron reskin|globatron based on|second tron brainrot|second tron|grabatron brainrot")
 	fact("BUMBATRON", "first tron brainrot|first tron|bumbatron brainrot")
 	fact("GLOBATRON", "third tron brainrot|third tron|3rd tron brainrot|3rd tron")
+	-- Riddle de Sammy (25 dic): "how much is the next limited quantity" -> 7499 (codigo NOVA7499)
+	fact("7499", "how much is the next limited quantity|how much is the next limited quantity brainrot|how much is the next limited quantity brainrot in robux|how many robux is the next limited quantity|how many robux is the next limited quantity brainrot|how many robux does the next limited quantity brainrot cost|how much robux is the next limited quantity brainrot|what is the price of the next limited quantity|what is the price of the next limited quantity brainrot|how much does the next limited quantity cost|how much does the next limited quantity brainrot cost|next limited quantity price|next limited quantity robux price|how much is the next limited stock|how much is the next limited stock brainrot|how much robux is the next limited stock brainrot|how much does the next limited stock brainrot cost|next limited stock price")
+	-- ==================== UPDATE 80 PARTE 6 (wiki 26 dic) ====================
+	do
+		local function G(ans, tm, subs)
+			local t = {}
+			for _, sname in ipairs(subs) do
+				for _, v in ipairs(tm) do t[#t + 1] = v:format(sname) end
+			end
+			fact(ans, table.concat(t, "|"))
+		end
+		local TINC = { "how much does %s make", "%s income", "income of %s", "how much money does %s make", "how much does %s make per second", "how much money per second does %s make" }
+		local TCOST = { "how much does %s cost", "%s cost", "%s price", "cost of %s", "price of %s", "how much is %s" }
+		local TROB = { "how many robux for %s", "%s robux cost", "%s robux price", "how many robux does %s cost", "how many robux is %s" }
+		local TSAME = { "what brainrot has the same stats as %s", "which brainrot has the same stats as %s", "what has the same stats as %s", "same stats as %s", "brainrot with the same stats as %s", "what brainrot shares the same stats with %s" }
+		local TRES = { "what is %s a reskin of", "what brainrot is %s a reskin of", "%s reskin of", "what is the original of %s", "%s is a reskin of what brainrot", "what brainrot is %s based on" }
+		local TMAKER = { "who made %s", "who created %s", "who is the creator of %s", "%s creator" }
+		local TWHERE = { "where can you buy %s", "where do you buy %s", "where do you get %s", "where can you get %s", "how do you get %s", "how can you get %s", "how do you obtain %s", "where can you find %s", "where is %s obtained", "where is %s sold" }
+		local TREL = { "when was %s released", "when did %s come out", "what update was %s added in", "what update was %s released in", "what update added %s", "in what update was %s added" }
+		-- name, income, cost, robux, same, reskin, creator, where, update
+		local SP = {
+			{ { "santatron" }, "205000000", "205000000000", "7499", "CABINBROS", "BUMBATRON", "BRAZILIANSPYDER", "KRAMPUSMERCHANT" },
+			{ { "noelito spinito" }, "57500000", nil, "1499", nil, nil, nil, "KRAMPUSMERCHANT" },
+			{ { "honey honey narwhal" }, "950000", "237500000", nil, "RANITOPEPITO", nil, "BRAZILIANSPYDER", "BEELUCKYBLOCK" },
+			{ { "x mas spirit", "xmas spirit" }, "76000000", "23000000000", nil, "SCORPIINFERNI", nil, "BRAZILIANSPYDER", "CHRISTMASFUSE" },
+			{ { "ref ref ref sahur" }, "2700000", "650000000", nil, "BUHODEVOLTO", "TOTOTOSAHUR", "BRAZILIANSPYDER", "SOCCERBOARD", "55" },
+			{ { "co co co sahur" }, "1750000", "525000000", nil, "PELICANPACHETTO", "TOTOTOSAHUR", "BRAZILIANSPYDER", "SPOOKYSCARYSKELETONS" },
+			{ { "chicken zombie" }, "5500000", "1000000000", nil, "LOSNOOOMYHOTSPOTSITOS", "ZOMBIETRALALA", "BRAZILIANSPYDER", "SPOOKYSCARYSKELETONS" },
+			{ { "chillin chili" }, "25000000", "2500000000", nil, nil, nil, "BRAZILIANSPYDER", "TACOTRUCK" },
+			{ { "gattatino neonino" }, "35000", "7500000", nil, nil, nil, "SPYDERSAMMY", "TACOTUESDAY" },
+			{ { "chicleteira surfeiteira" }, "16000000", "2100000000", nil, "BASKITO", "CHICLETEIRABICICLETEIRA", "BRAZILIANSPYDER", "REDCARPET", "54" },
+			{ { "odin din din dun" }, "75000", "15000000", nil, nil, nil, "SEBASMZ30", "REDCARPET", "1" },
+			{ { "torrtuginni festivini", "tortuginni festivini" }, "1400000", "400000000", nil, "GELATOLUMACHO", "TORRTUGINNIDRAGONFRUTINI", "BRAZILIANSPYDER", "CHRISTMASFUSE" },
+			{ { "granny" }, "4000000", "850000000", nil, nil, nil, "MIAMIXO", "GRANNYSFUNERAL", "43" },
+			{ { "tree tree tree sahur" }, "17000", "4900000", nil, nil, nil, "BRAZILIANSPYDER", "CHRISTMASFUSE" },
+			{ { "frogato pirato" }, "240", "39000", nil, nil, nil, "BRAZILIANSPYDER", "WITCHFUSE" },
+			{ { "noodle noodle poodle" }, "27500000", "3000000000", nil, "TRALALEDON", nil, "BRAZILIANSPYDER", "REDCARPET", "58" },
+			{ { "money money puggy" }, "21000000", "2600000000", nil, "CHURRITOBUNNITO", nil, "SPYDERSAMMY", "REDCARPET" },
+			{ { "caylusaurus" }, "55000000", "12500000000", nil, "HOPILIKALIKAHOPILIKALAKO", nil, "JOHNNYLAVA", "TACOTRUCK", "52" },
+			{ { "steakini fattini" }, "55000000", "12500000000", nil, "HOPILIKALIKAHOPILIKALAKO", nil, "BRAZILIANSPYDER", "TACOTRUCK", "52" },
+			{ { "brunito marsito" }, "3500000", "750000000", nil, nil, nil, "BRAZILIANSPYDER", "ADMINABUSE" },
+			{ { "noobini santanini" }, "11", "1300", nil, nil, "NOOBINIPIZZANINI", "BRAZILIANSPYDER", "SANTASFUSE", "28" },
+			{ { "bravestone and mouse", "rock and kevin" }, "3600000", "775000000", nil, nil, nil, "BRAZILIANSPYDER", "JUMANJIEVENT" },
+		}
+		for _, r in ipairs(SP) do
+			local nm = r[1]
+			if r[2] then G(r[2], TINC, nm) end
+			if r[3] then G(r[3], TCOST, nm) end
+			if r[4] then G(r[4], TROB, nm) end
+			if r[5] then G(r[5], TSAME, nm) end
+			if r[6] then G(r[6], TRES, nm) end
+			if r[7] then G(r[7], TMAKER, nm) end
+			if r[8] then G(r[8], TWHERE, nm) end
+			if r[9] then G(r[9], TREL, nm) end
+		end
+		-- Santatron / Tronic Family / Krampus Merchant (4 brainrots)
+		fact("BUMBATRON", "what is the first reskin of bumbatron|first reskin of bumbatron|what brainrot is the first reskin of bumbatron")
+		fact("SANTATRON", "what brainrot costs 7499 robux|which brainrot costs 7499 robux|what is the most expensive brainrot in the krampus merchant|which is the most expensive brainrot in the krampus merchant|what is the best brainrot in the krampus merchant|what is the strongest brainrot in the krampus merchant|what is the most op brainrot in the krampus merchant|what is the highest income brainrot in the krampus merchant|which brainrot in the krampus merchant makes 205 million")
+		fact("NOELITOSPINITO", "what brainrot costs 1499 robux|which brainrot costs 1499 robux|what is the cheapest brainrot in the krampus merchant|which is the cheapest brainrot in the krampus merchant|what is the worst brainrot in the krampus merchant|what is the weakest brainrot in the krampus merchant|what is the least op brainrot in the krampus merchant|what is the lowest income brainrot in the krampus merchant|what is the most common brainrot in the krampus merchant|which brainrot in the krampus merchant makes 57 million")
+		fact("SANTASANTASANTA", "what is the second cheapest brainrot in the krampus merchant|second cheapest brainrot in the krampus merchant|what is the second most common brainrot in the krampus merchant|what brainrot costs 1999 robux in the krampus merchant|what was the first brainrot released from the krampus merchant|what was the first brainrot in the krampus merchant|what was the first krampus merchant brainrot|what was the first brainrot added to the krampus merchant|which brainrot was the first to be released from the krampus merchant")
+		fact("HYDRAREINDEER", "what brainrot costs 4999 robux|which brainrot costs 4999 robux in the krampus merchant|what is the second most expensive brainrot in the krampus merchant|what is the third cheapest brainrot in the krampus merchant|what is the first reskin of hydra bunny|first reskin of hydra bunny|what is the technical first reskin of hydra bunny")
+		fact("4", "how many brainrots does the krampus merchant have|how many brainrots are in the krampus merchant|how many brainrots does the krampus merchant sell|how many brainrots can you buy from the krampus merchant|how many limited stock brainrots does the krampus merchant have|how many limited stocks does the krampus merchant have|how many limited stock brainrots are in the krampus merchant|how many brainrots does the krampus merchant have in limited stock|how many limited stock brainrots does krampus merchant have|how many robux brainrots does the krampus merchant sell|how many brainrots are in the tronic family|how many tronic brainrots are there")
+		fact("DECEMBER22026", "when was santa santa santa leaked|when did santa santa santa leak|santa santa santa leak date|what day was santa santa santa leaked|on what date was santa santa santa leaked")
+		fact("DECEMBER232026", "when was santa santa santa added|when was santa santa santa added to the game|when was santa santa santa actually added|what day was santa santa santa added|when did santa santa santa release|when was santa santa santa released|what date was santa santa santa added")
+		fact("15B", "how much more does hydra reindeer cost than medusini and demonini|how much more does hydra reindeer cost than the brainrot with the same income|how much more expensive is hydra reindeer than medusini and demonini")
+		fact("MEDUSINIANDDEMONINI", "what brainrot has the same income as hydra reindeer|which brainrot has the same income as hydra reindeer|what has the same income as hydra reindeer|same income as hydra reindeer")
+		fact("DRAGONFROSTINI", "what is the first brainrot with serial numbers|what was the first brainrot with serial numbers|first brainrot with serial numbers|first brainrot to have serial numbers|which brainrot was the first to have serial numbers")
+		-- Tronic Family
+		fact("GRABATRON", "which tronic brainrot is from the merchshop dlc|which tronic brainrot is obtainable from the merchshop|what tronic brainrot is from the merchshop")
+		fact("BUMBATRON", "which tronic brainrot is from the bee shop|what tronic brainrot is from the bee shop|which tronic brainrot is unobtainable|which tronic brainrot is the most expensive|which tronic brainrot costs 140b")
+		fact("GLOBATRON", "which tronic brainrot is from the star lucky block|what tronic brainrot is from the star lucky block|which tronic brainrot is the cheapest|which tronic brainrot costs 9b")
+		-- Narwhals
+		fact("DIGINARWHAL", "what is the first narwhal brainrot|which was the first narwhal brainrot|first narwhal brainrot")
+		fact("HONEYHONEYNARWHAL", "what is the second narwhal brainrot|which was the second narwhal brainrot|second narwhal brainrot|what is the second brainrot with honey in the name|second brainrot with honey in the name")
+		fact("HONEYHONEYBEAR", "what is the first brainrot with honey in the name|first brainrot with honey in the name|what is the first brainrot with the word honey in the name")
+		fact("GOAT", "what other brainrot has the same stats as honey honey narwhal|which other brainrot has the same stats as honey honey narwhal")
+		-- HasteD
+		fact("813163219", "what is hasteds roblox user id|what is hasteds user id|hasted roblox id|hasted user id|what is yhasteeds roblox user id|what is hasteds id")
+		fact("SLASHINGMASTERS", "what game did hasted create|which game did hasted create|what game did yhasteed create|what game did hasted make|hasted created which game")
+		fact("SUPERWOLFSTUDIOS", "what studio does hasted co own|which studio does hasted co own|what studio does hasted own|what studio does yhasteed co own")
+		fact("WIGGITY", "what studio was hasted a lead developer for|which studio did hasted work for as lead developer|what studio did hasted lead develop for")
+		fact("BLADEBALL", "what game did wiggity contribute to with hasted|what game did hasted contribute to at wiggity|what game did hasted work on at wiggity")
+		fact("WHASTED", "what does sammy say when hasted fixes something|what does sammy say when hasted fixes a bug|what does sammy say to hasted when he fixes something")
+		fact("BRAZIL", "what country is hasted from|where is hasted from|what nationality is hasted")
+		fact("DEVELOPER", "what is hasteds role|what is hasteds in game status|what is hasteds job|what does hasted do|who is hasted|what is hasted")
+		-- X-Mas Spirit
+		fact("XMASSPIRIT", "what is the first spirit brainrot|first spirit brainrot|what brainrot starts with the letter x|which brainrot starts with x|what is the brainrot that starts with x|what is the only brainrot that starts with x|first brainrot that starts with x|what is the brainrot with the letter x|what is the first brainrot with the letter x")
+		fact("BATINTHEBOX", "what is the first brainrot with a hyphen in its name|first brainrot with a hyphen in its name|what is the first brainrot to include a hyphen in its name|what was the first brainrot with a hyphen|what is the first brainrot with a hyphen")
+		fact("XMASSPIRIT", "what is the second brainrot with a hyphen in its name|second brainrot with a hyphen in its name|what is the second brainrot to include a hyphen in its name|what is the second brainrot with a hyphen")
+		-- Sahurs
+		fact("REFREFREFSAHUR", "what is the third reskin of to to to sahur|third reskin of to to to sahur|which brainrot is the third reskin of to to to sahur|what is the 3rd reskin of to to to sahur")
+		fact("COCOCOSAHUR", "what is the worst to to to sahur reskin|worst to to to sahur reskin|which is the worst to to to sahur reskin|what is the first halloween sahur brainrot|first halloween sahur brainrot|what is the first sahur brainrot related to halloween|what is the first halloween themed sahur|what is the first halloween sahur")
+		fact("CUPIDCUPIDSAHUR", "what is the first reskin of to to to sahur|first reskin of to to to sahur|what is the 1st reskin of to to to sahur")
+		fact("HOHOHOSAHUR", "what is the second reskin of to to to sahur|second reskin of to to to sahur|what is the 2nd reskin of to to to sahur")
+		fact("HOREGINIBOOM", "what other brainrot has the same stats as ref ref ref sahur|which other brainrot has the same stats as ref ref ref sahur")
+		fact("YELLOWCHECKEREDFLAG", "what does ref ref ref sahur hold|what does ref ref ref sahur hold in its hand|what is ref ref ref sahur holding|what flag does ref ref ref sahur hold")
+		fact("OFFSIDE", "what is the yellow checkered flag ref ref ref sahur holds used for|what does the flag of ref ref ref sahur call|what is the yellow flag of ref ref ref sahur used to call")
+		fact("PELICANPACHETTO", "what brainrot has the same stats as co co co sahur|which brainrot has the same stats as co co co sahur|what other brainrot has the same stats as co co co sahur")
+		-- Chicken Zombie
+		fact("TIRILIKALIKATIRILIKALAKO", "what is the first chicken brainrot|first chicken brainrot|which was the first chicken brainrot|what is the first chicken brainrot in the game")
+		fact("CHICKENZOMBIE", "what is the second chicken brainrot|second chicken brainrot|which is the second chicken brainrot|what is the second chicken brainrot in the game")
+		fact("CHICKENJOCKEY", "what does chicken zombie reference|what is chicken zombie a reference to|what is chicken zombie referencing|what meme is chicken zombie a reference to|what minecraft meme is chicken zombie|what is the chicken zombie meme")
+		fact("OCTOBER172026", "when was chicken zombie released|when did chicken zombie come out|what date was chicken zombie released|what day was chicken zombie released|chicken zombie release date")
+		fact("LAGRANDECOMBINASION", "what brainrot has the same cost as chicken zombie|which brainrot has the same cost as chicken zombie|what brainrot costs the same as chicken zombie|which brainrot costs the same as chicken zombie|what brainrot has the same price as chicken zombie")
+		fact("SERAFINNAMEDUSELLA", "what other brainrot has the same stats as chicken zombie|which other brainrot has the same stats as chicken zombie")
+		fact("TIRILIKALIKA", "what other chicken brainrot is there|what is the other chicken brainrot")
+		-- Chillin Chili
+		fact("CHASPARITOCHASPARA", "what is chillin chilis real name|what is chillin chilis original name|what was chillin chili originally called|what was the original name of chillin chili|chillin chili real name|what is the real name of chillin chili|what is the original name of chillin chili")
+		fact("SEPTEMBER302025", "when was chillin chili added|when was chillin chili released|what date was chillin chili added|what day was chillin chili added|chillin chili release date")
+		fact("67LOSNOOOMYHOTSPOTSITOSQUESADILLACROCODILA", "what is the recipe for chillin chili|what is the craft recipe for chillin chili|how do you craft chillin chili|what do you need to craft chillin chili|what are the ingredients of chillin chili|what is the crafting recipe for chillin chili")
+		fact("30MS", "how much did chillin chili make in the leak|how much did chillin chili make in the leak shown by sammy|what was chillin chilis income in the leak|how much did chillin chili make before the nerf")
+		fact("TACOTUESDAY", "what day was chillin chili added|what event was chillin chili added on|chillin chili was added on which event")
+		fact("PERRITOBURRITO", "what brainrot was obtainable with chillin chili on taco tuesday|what other brainrot was in the taco truck with chillin chili|what brainrot was stocked with chillin chili on taco tuesday|what other brainrot was on the taco truck on september 30|what was the other brainrot on the taco truck with chillin chili")
+		-- Chill Chili
+		fact("CHILLINCHILI", "what is chill chili a variant of|what is chill chili a reskin of|what brainrot is chill chili a variant of|chill chili is a variant of what|what is the first variant of chillin chili|first variant of chillin chili|what is the first ever variant of chillin chili")
+		-- Gattatino Neonino
+		fact("GATTATINONYANINO", "what replaced gattatino neonino|what brainrot replaced gattatino neonino|what brainrot replaced neonino|what replaced gattatino neonino back|what did gattatino neonino replace|what was gattatino neonino replaced with|what brainrot replaced gattatino neonino in update 13")
+		fact("13", "what update did gattatino nyanino replace gattatino neonino in|what update brought back gattatino nyanino|in what update did gattatino nyanino come back|what update was gattatino nyanino put back in")
+		fact("NYANCAT", "what is gattatino neonino based on|what is gattatino nyanino based on|what meme is gattatino nyanino based on|what is neonino a copy of|neon cat is instead of what")
+		fact("CHRIS", "who owns nyan cat|who is the owner of nyan cat|who is the nyan cat owner|who did sammy come to an agreement with over nyan cat|who owns the nyan cat copyright")
+		-- Chicleteira Surfeiteira
+		fact("LASUMMERGRANDE", "what was chicleteira surfeiteira used to craft|what did chicleteira surfeiteira craft|what does chicleteira surfeiteira craft|what is chicleteira surfeiteira used for|what is chicleteira surfeiteira used to craft")
+		fact("YINYANGGELATOLUMACHO", "which summer hour brainrot is a 1of1 banner|which summer hour brainrot has a 1 of 1 banner|what summer hour brainrot is a 1of1 banner")
+		fact("GALAXYAQUARINO", "which other summer hour brainrot is a 1of1 banner|what other summer hour brainrot is a 1of1 banner")
+		fact("CHICLETEIRASURFEITEIRA", "what is the only summer hour brainrot without a 1of1 banner|what is the only summer hour brainrot to not have a 1of1 banner|which summer hour brainrot has no 1of1 banner|what is the only summer hour brainrot with no 1 of 1 banner|what was the first summer brainrot to be leaked|what is the first summer brainrot leaked|first summer brainrot leaked")
+		-- Odin Din Din Dun
+		fact("UDINDINDINDINDUNMADINDINDINDUN", "what is the full name of odin din din dun|what is odin din din duns full name|odin din din dun full name|what is odin din din duns real name|what is the real name of odin din din dun")
+		fact("ODINDINDINDUN", "what brainrot do you need to unlock rebirth 12|which brainrot do you need to unlock rebirth 12|what brainrot is needed for rebirth 12|what brainrot do you need in your base to unlock rebirth 12|what do you need in your base for rebirth 12|what brainrot is required for rebirth 12|what do you need to unlock rebirth 12|what is needed to unlock rebirth 12|what is the only brainrot god without aura effects|which brainrot god has no aura effects|what brainrot god has no vfx|what is the only brainrot god without vfx")
+		fact("NOXAASHT", "who is the previous creator of odin din din dun|who was the previous creator of odin din din dun|odin din din dun previous creator|who created odin din din dun first|who was the first creator of odin din din dun|who originally created odin din din dun")
+		fact("SEBASMZ30", "who is the current creator of odin din din dun|odin din din dun current creator|who currently created odin din din dun|who is the creator of odin din din dun now")
+		fact("12", "what rebirth do you need odin din din dun for|what rebirth needs odin din din dun|which rebirth requires odin din din dun")
+		-- Torrtuginni Festivini
+		fact("TORTUGINNISANDCASTLINI", "what is the first reskin of torrtuginni dragonfrutini|first reskin of torrtuginni dragonfrutini|which brainrot is the first reskin of torrtuginni dragonfrutini|what is the first reskin of tortuginni dragonfrutini")
+		fact("TORRTUGINNIFESTIVINI", "what is the second reskin of torrtuginni dragonfrutini|second reskin of torrtuginni dragonfrutini|which brainrot is the second reskin of torrtuginni dragonfrutini|what is the 2nd reskin of torrtuginni dragonfrutini|what is the new agarrini la palini|what brainrot is probably the new agarrini la palini")
+		fact("CUADRAMATANDPAKRAHMATMAMAT", "what other brainrot has the same stats as torrtuginni festivini|what other brainrot shares the same stats as torrtuginni festivini|which other brainrot has the same stats as torrtuginni festivini")
+		-- Granny
+		fact("25XLUCK", "what event came before granny funeral|what event was before granny funeral|what was the event before granny funeral|what event came before grannys funeral|what event was before grannys funeral|what was the event before grannys funeral|what is the last event before grannys funeral|grannys funeral last event|granny funeral last event")
+		fact("EIDCELEBRATION", "what event came after granny funeral|what event was after granny funeral|what was the event after granny funeral|what event came after grannys funeral|what event was after grannys funeral|what was the event after grannys funeral|what is the next event after grannys funeral|grannys funeral next event|granny funeral next event")
+		fact("MARCH212026", "when was granny funeral|when was grannys funeral|when did granny funeral start|when did grannys funeral start|what date was grannys funeral|what date was the granny funeral|what day was grannys funeral|grannys funeral start date|granny funeral start date|when was the granny funeral event")
+		fact("GRANNY", "what trait does granny have|what trait does granny spawn with|what is grannys trait|granny trait|what trait did granny funeral give|what trait does grannys funeral give|what limited time trait did the granny funeral have")
+		fact("BAZOOKA", "what is granny based on|what song is granny based on|granny is based on what song|what is the song granny is based on|what song is the granny brainrot based on|what was grannys song|what hit granny|what hit sammys granny|what weapon hit sammys granny|what did the granny get hit by|what did sammys granny get hit by|what hit sammy granny")
+		fact("2025", "what year was the song granny is based on released|what year was bazooka released|when was the song bazooka released|what year is the song granny is based on from")
+		fact("2", "how many days did grannys funeral last|how long was grannys funeral|how many days was grannys funeral|how many days did the granny funeral last")
+		fact("GRANNYSFUNERAL", "what event spawns granny|what event gives granny|what event has the granny brainrot|what event gives limited secret granny|what event does granny spawn in|what event is granny from")
+		fact("MIAMIXO", "who made the song granny is based on|who made the song bazooka|who sings bazooka|who is the artist of bazooka|who is the artist granny is based on|which artist made the song granny is based on|who made the song that granny is based on|who collaborated with sammy on granny|who is the artist behind granny|which artist is granny based on")
+		-- Tree Tree Tree Sahur
+		fact("2", "which number mythic sahur brainrot from the santas fuse is tree tree tree sahur|tree tree tree sahur is the what mythic sahur from the santas fuse")
+		-- Jolly Narwhal / Rudoledon (wiki 26 dic): costos
+		G("225000000000", TCOST, { "jolly narwhal" })
+		G("13500000000", TCOST, { "rudoledon" })
+		fact("5B", "how much less does jolly narwhal cost than scary bros|how much cheaper is jolly narwhal than scary bros|how much less does jolly narwhal cost|how much more does scary bros cost than jolly narwhal")
+		fact("SCARYBROS", "what brainrot has the same income as jolly narwhal|which brainrot has the same income as jolly narwhal|what brainrot has the same stats as jolly narwhal|which brainrot has the same stats as jolly narwhal|same stats as jolly narwhal")
+		fact("CANDINIFLUFFINI", "what brainrot has the same stats as rudoledon|which brainrot has the same stats as rudoledon|what has the same stats as rudoledon|same stats as rudoledon|what brainrot had the same stats as rudoledon|what brainrot has the same stats as rudoledon before the buff")
+		-- Festivora
+		fact("ARCADRAGON", "what other brainrot has the same stats as festivora|which other brainrot has the same stats as festivora|what other brainrot shares the same stats as festivora|what brainrot other than orchidox has the same stats as festivora")
+		fact("NOOMYRESUME", "what is the other reskin brainrot that shares stats with its original|what other reskin shares the same stats as its original variant|which other reskin brainrot shares stats with its original")
+		fact("DECEMBER192026", "when was festivora released|when was festivora added|when did festivora come out|what date was festivora added|what day was festivora added|festivora release date")
+		fact("80", "what update was festivora released in|what update was festivora added in|what update added festivora|in what update was festivora added")
+		-- Noodle Noodle Poodle
+		fact("TRALALEDON", "what brainrot has the same stats as noodle noodle poodle|which brainrot has the same stats as noodle noodle poodle|same stats as noodle noodle poodle")
+		fact("GLOBASTEPPA", "what other brainrot has the same stats as noodle noodle poodle|which other brainrot has the same stats as noodle noodle poodle|what other brainrot shares the same stats with noodle noodle poodle|what second brainrot has the same stats as noodle noodle poodle")
+		fact("GOBBLINOUNICICLINO", "what brainrot has the same income as noodle noodle poodle|which brainrot has the same income as noodle noodle poodle|what brainrot makes the same as noodle noodle poodle|which brainrot makes the same as noodle noodle poodle")
+		fact("NOODLENOODLEPOODLE", "what is the fourth money brainrot|fourth money brainrot|which is the fourth money brainrot|what is the 4th money brainrot|what is the newest money brainrot|what is the last money brainrot|what is the fourth brainrot with money in the name")
+		fact("MONEYMONEYPUGGY", "what is the first money brainrot|first money brainrot|which is the first money brainrot|what is the 1st money brainrot")
+		fact("MONEYMONEYREINDEER", "what is the second money brainrot|second money brainrot|which is the second money brainrot|what is the 2nd money brainrot")
+		fact("LOVELOVEBEAR", "what is the third money brainrot|third money brainrot|which is the third money brainrot|what is the 3rd money brainrot")
+		fact("CANGURATOGELATO", "what is the other summer brainrot on the red carpet|what is the other summer themed brainrot that spawned on the red carpet|what other summer brainrot spawned on the red carpet|what is the other summer themed brainrot on the red carpet|which other summer themed brainrot spawned on the red carpet")
+		fact("TRUE", "is noodle noodle poodle still obtainable|can you still get noodle noodle poodle|is noodle noodle poodle still in the game|is noodle noodle poodle getting removed|is noodle noodle poodle being removed")
+		-- Money Money Puggy
+		fact("MONEYMUHMONEYMONEY", "what was money money puggy originally called|what was money money puggy originally named|what was the original name of money money puggy|money money puggy original name|what was the first name of money money puggy|what was money money puggys original name")
+		fact("SEPTEMBER272025", "when was money money puggy released|when did money money puggy come out|what date was money money puggy released|what day was money money puggy released|money money puggy release date")
+		fact("NOVEMBER82025", "when was los puggies released|when did los puggies come out|what date was los puggies released|what day was los puggies released|los puggies release date")
+		fact("LOSPUGGIES", "what is the los version of money money puggy|what is the los version of money money puggy called|what does the money money puggy ritual spawn|what spawns from the money money puggy ritual|what does the money money puggy ritual summon|what brainrot does the money money puggy ritual spawn")
+		fact("MONEYMEOW", "what was money money puggys scrapped variant|what was the scrapped variant of money money puggy|what was money money puggy supposed to have as a variant|what was the scrapped brainrot variant of money money puggy|what was replaced by los puggies")
+		fact("2", "how many money money puggys are needed for the ritual|how many money money puggy are needed for the money money puggy ritual|how many money money puggys do you need for the ritual|how many money money puggys does the ritual need")
+		fact("CHURRITOBUNNITO", "what brainrot has the same stats as money money puggy|which brainrot has the same stats as money money puggy|what has the same stats as money money puggy|same stats as money money puggy")
+		fact("QAMARCAMELAMP", "what other brainrot has the same stats as money money puggy|which other brainrot has the same stats as money money puggy|what second brainrot has the same stats as money money puggy")
+		fact("CAYLUSAURUS", "what brainrot was money money puggy needed for|what was money money puggy needed to craft|what is money money puggy needed for|what is money money puggy used to craft|which brainrot needs money money puggy")
+		-- Caylusaurus
+		fact("STEAKINIFATTINI", "what was the first brainrot to be leaked by a youtuber|what is the first brainrot leaked by a youtuber|what was the first brainrot based on a streamer|what is the first brainrot based on a streamer|what was the first brainrot based after a streamer|what is the first brainrot in the game based on a streamer|first brainrot leaked by a youtuber|first brainrot based on a streamer|what is the first brainrot based on a youtuber")
+		fact("CAYLUSAURUS", "what was the second brainrot leaked by a youtuber|what is the second brainrot leaked by a youtuber|what was the second brainrot to be leaked by a youtuber|what is the second brainrot based on a streamer|what was the second brainrot based on a streamer|second brainrot leaked by a youtuber|second brainrot based on a streamer|what is the second brainrot based on a youtuber")
+		fact("BURRITOBANDITONUCLERODINOSSAUROMONEYMONEYPUGGY", "what is the craft recipe for caylusaurus|what is the crafting recipe for caylusaurus|how do you craft caylusaurus|what do you need to craft caylusaurus|what are the craft materials of caylusaurus|what are the craft materials for caylusaurus|what are the ingredients of caylusaurus|what is the recipe for caylusaurus")
+		fact("100000", "how many caylusaurus were spawned in total|how many caylusaurus exist in total|how many caylusaurus were made in total|how many copies of caylusaurus exist|caylusaurus total stock|what is the total stock of caylusaurus|how many caylusaurus were stocked in total")
+		fact("PERRITOBURRITO", "what was the first limited quantity brainrot spawned from the red carpet|what is the first limited quantity brainrot spawned from red carpet|what was the first limited brainrot spawned from the red carpet|first limited quantity brainrot from the red carpet|what is the first limited quantity brainrot to spawn from the red carpet")
+		fact("CAYLUS", "who is caylusaurus based on|who is caylusaurus based off|who inspired caylusaurus|who is the human part of caylusaurus|who is the upper body of caylusaurus|what streamer is caylusaurus based on|which streamer is caylusaurus based on|what youtuber is caylusaurus based on")
+		fact("SURVIVELAVAFORBRAINROTS", "what game is caylusaurus from|what game is the original caylusaurus from|what game is caylusaurus design based on|what game is caylusaurus based on|where is the original caylusaurus from|what is the game of the original caylusaurus|what game was the original caylusaurus in")
+		fact("GODLY", "what rarity is the original caylusaurus|what is the rarity of the original caylusaurus|what rarity was the original caylusaurus in survive lava for brainrots")
+		fact("LOSADMINS", "what recipe is caylusaurus used in|what is caylusaurus used to craft|what is caylusaurus required for|what is caylusaurus needed for|what is caylusaurus used for|what recipe is steakini fattini used in|what is steakini fattini used to craft|what is steakini fattini required for|what is steakini fattini needed for|what is steakini fattini used for|which brainrot needs caylusaurus|which brainrot needs steakini fattini")
+		fact("52", "what update was caylusaurus released in|what update was caylusaurus added in|what update added caylusaurus|what update was steakini fattini released in|what update was steakini fattini added in|what update added steakini fattini|in what update was steakini fattini added|in what update was caylusaurus added")
+		-- Steakini Fattini
+		fact("KETCHURUANDMUSTURUBANANITOLOSBURRITOS", "what is the craft recipe for steakini fattini|what is the crafting recipe for steakini fattini|how do you craft steakini fattini|what do you need to craft steakini fattini|what are the craft materials of steakini fattini|what are the craft materials for steakini fattini|what are the ingredients of steakini fattini|what is the recipe for steakini fattini")
+		fact("100000", "how many steakini fattini were stocked in total|how many steakini fattini exist in total|how many steakini fattini were made in total|steakini fattini total stock|what is the total stock of steakini fattini|how many steakini fattini were spawned in total")
+		fact("50000", "how many steakini fattini were stocked at the start|what was the starting stock of steakini fattini|what was the first stock of steakini fattini|how big was the first stock of steakini fattini|steakini fattini starting stock|steakini fattini first stock|how many steakini fattini were in the first stock|what was the second stock of steakini fattini")
+		fact("5", "what did steak accidentally set the stock of steakini fattini to|how many steakini fattini did steak accidentally stock|what was the mistaken stock of steakini fattini|what stock did steak accidentally set for steakini fattini")
+		fact("1000000", "how much robux would the best steakini fattini get|how much robux did steak offer for the best steakini fattini|how much robux did steak offer for the best steakini fattini maker|what prize did steak offer for the best steakini fattini|how much robux was the prize for the best steakini fattini|how many robux would whoever made the best steakini fattini get|how many robux did steak give for the best steakini fattini")
+		fact("STEAK", "who is steakini fattini based on|who is steakini fattini based off|who inspired steakini fattini|what streamer is steakini fattini based on|which streamer is steakini fattini based on|what youtuber is steakini fattini based on|who was steakini fattini leaked with|whose avatar is steakini fattini based on")
+		fact("CHARLIETHESTEAK", "")
+		fact("CYBER", "what mutation was ideal for steakini fattini|what was the best mutation for steakini fattini|which mutation was best for steakini fattini|what was the highest money making mutation at the time of steakini fattini")
+		fact("SAMMYNIFATTINI", "what is steakini fattini similar to|what humanoid brainrot is steakini fattini similar to")
+		-- Brunito Marsito
+		fact("2321032", "how many brunito marsito exist|how many brunito marsitos exist|how many brunito marsito are there|how many brunito marsito are in the game|how many brunito marsito were left|brunito marsito exist count|what is the exist count of brunito marsito|what is brunito marsitos exist count")
+		fact("5428644", "how many brunito marsito were distributed|how many brunito marsito were distributed after the event|how many brunito marsito did roblox report|how many brunito marsito did the report say|how many brunito marsito did roblox say were distributed|how many brunito marsito were initially distributed")
+		fact("JANUARY172026", "when was the bruno mars concert|when was the bruno mars event|when did brunito marsito spawn|when was brunito marsito spawned|what date was the bruno mars concert|what day was the bruno mars concert|when was bruno mars in game concert|when was the bruno mars in game concert")
+		fact("BRUNOMARS", "who is brunito marsito based on|who is brunito marsito based off|what real person is brunito marsito based on|who inspired brunito marsito|what celebrity is brunito marsito based on|what artist is brunito marsito based on|who performed the in game concert|who performed the concert in steal a brainrot|which celebrity did the first official collaboration")
+		fact("IJUSTMIGHT", "what song is brunito marsitos appearance based on|what song is brunito marsito based on|what song is brunito marsitos outfit from|which music video is brunito marsito based on|what song is brunito marsitos attire from")
+		fact("RAINBOW", "what is the rarest mutation of brunito marsito|what is the rarest mutation brunito marsito comes in|what mutation is the rarest for brunito marsito|brunito marsito rarest mutation")
+		fact("SAMMYNISPYDERINI", "what is the first brainrot based on a real life person|first brainrot based on a real life person|what was the first brainrot based on a real person|what is the first brainrot based off a real life person")
+		fact("RACCOONIJANDELINI", "what is the second brainrot based on a real life person|second brainrot based on a real life person|what was the second brainrot based on a real person")
+		fact("BRUNITOMARSITO", "what is the third brainrot based on a real life person|third brainrot based on a real life person|what was the third brainrot based on a real person|what is the 3rd brainrot based on a real life person|what was the first official celebrity collaboration brainrot|what is the first celebrity collaboration brainrot|what brainrot marks the first official celebrity collaboration|first brainrot to have its exact exist count leaked")
+		fact("2", "")
+		fact("1", "")
+		-- Dragon Frostini
+		fact("88", "how many default dragon frostini exist|how many default dragon frostinis exist|how many default dragon frostini are there|default dragon frostini exist count")
+		fact("9", "how many gold dragon frostini exist|how many gold dragon frostinis exist|how many gold dragon frostini are there|gold dragon frostini exist count")
+		fact("4", "how many diamond dragon frostini exist|how many diamond dragon frostinis exist|how many diamond dragon frostini are there|diamond dragon frostini exist count")
+		fact("0", "how many rainbow dragon frostini exist|how many rainbow dragon frostinis exist|how many rainbow dragon frostini are there|rainbow dragon frostini exist count")
+		fact("10", "how many hacker dragon frostini exist|how many hacker dragon frostinis exist|how many hacker dragon frostini are there|hacker dragon frostini exist count")
+		fact("GRIFFIN", "what brainrot has the same stats as dragon frostini|which brainrot has the same stats as dragon frostini|what has the same stats as dragon frostini|same stats as dragon frostini|what is the best dragon variant|what is the best dragon brainrot not counting los dragons|which dragon shares stats with griffin")
+		fact("DRAGONGINGERINI", "what is the first christmas reskin of dragon cannelloni|first christmas reskin of dragon cannelloni|what was dragon frostini poll against|what brainrot was dragon frostini featured in a poll alongside|what brainrot was in a poll with dragon frostini|what brainrot was in the poll with ice dragon")
+		fact("DRAGONFROSTINI", "what is the second christmas reskin of dragon cannelloni|second christmas reskin of dragon cannelloni|what is the first lucky block brainrot with limited stock|first lucky block brainrot with limited stock|what is the first lucky block brainrot to have limited stock|which brainrot is the icon of level 70|what is the icon of level 70 in the discord server|what is the level 70 icon in the steal a brainrot discord|what brainrot can roar|what dragon brainrot can roar|what was ice dragon renamed to")
+		fact("ICEDRAGON", "what was dragon frostini originally called|what was dragon frostini originally named|what was the original name of dragon frostini|what was dragon frostinis original name|what was dragon frostini before it was renamed|what was dragon frostini called before")
+		fact("DRAGONAQUANINI", "what brainrot did sammy consider adding instead of dragon frostini|what was the other brainrot sammy was thinking of adding|what brainrot did sammy add instead of ice dragon|what dragon did sammy decide to add instead of ice dragon")
+		fact("DINOGINGERINO", "what other brainrot can roar|which other brainrot can roar|what other brainrot besides dragon frostini can roar|which brainrot roars like dragon frostini|what brainrot can roar like dragon frostini")
+		fact("750", "what was the original stock of dragon frostini|what was dragon frostinis original stock|dragon frostini original stock|what was the first stock of dragon frostini|how many dragon frostini were originally stocked|what was dragon frostini stock before it dropped")
+		fact("500", "what is the stock of dragon frostini|how much stock does dragon frostini have|dragon frostini stock|dragon frostini current stock|how much is the current stock of dragon frostini|how many dragon frostini are in stock|what is the current stock of dragon frostini")
+		fact("DECEMBER132025", "when was dragon frostini teased|when was ice dragon teased|when was dragon frostini first teased|what date was dragon frostini teased|when was ice dragon first teased|dragon frostini teased date")
+		fact("364", "how many days later was dragon frostini added|how many days after it was teased was dragon frostini added|how many days after the tease was dragon frostini added|how many days after being teased did dragon frostini come back")
+		fact("0.1", "what is the chance of getting dragon frostini from the star lucky block|what chance is dragon frostini in the star lucky block|dragon frostini star lucky block chance|what is the star lucky block chance of dragon frostini|what percent chance is dragon frostini in the star lucky block")
+		-- Witch Fuse
+		fact("18", "how many brainrots are in the witch fuse|how many brainrots does the witch fuse have|how many brainrots can you get from the witch fuse|how many brainrots were in the witch fuse|how many witch fuse brainrots are there|how many witch fuse brainrots|how many brainrots did the witch fuse have")
+		fact("BRAINROTDEALER", "what replaced the witch fuse|what machine replaced the witch fuse|what machine came after the witch fuse|what was after the witch fuse|what is the next machine after the witch fuse|witch fuse next machine|what was the witch fuse replaced by|what replaced the witch fuse on november 8|what replaced the witch fuse on november 8th")
+		fact("CRAFTMACHINE", "what machine did the witch fuse replace|what did the witch fuse replace|what machine came before the witch fuse|what was before the witch fuse|what is the previous machine before the witch fuse|witch fuse previous machine|what machine was before the witch fuse|what was the witch fuse previous machine")
+		fact("HEADLESSHORSEMAN", "what was the first og in a fuse machine|what is the first og in a fuse machine|what was the first fuse machine og|what is the first og in the fuse machine|which brainrot was the first og in a fuse machine|what og brainrot was in the witch fuse|what is the og brainrot in the witch fuse|which brainrot in the witch fuse is an og|what was the highest income brainrot in the witch fuse|what is the best brainrot in the witch fuse|what is the best brainrot you can get from the witch fuse")
+		fact("WITCHFUSE", "what is the first fuse machine to include an og|what was the first fuse machine to include an og|first fuse machine to include an og|what is the first fuse machine with an og|what was the first fuse to include an og|what is the only fuse machine variant that doesnt look like a factory|which fuse machine does not look like a factory|what is the only fuse machine that does not take the appearance of a factory|what is the first machine that features a robloxian that is not spydersammy|what machine first featured a robloxian that is not spydersammy")
+		fact("OCTOBER11", "when did the witch fuse replace the craft machine|when was the witch fuse released|when was the witch fuse added|what date was the witch fuse added|what day did the witch fuse release|when did the witch fuse come out|when did the witch fuse start|when did witch fuse start|witch fuse start date|witch fuse release date")
+		fact("NOVEMBER8", "when was the witch fuse removed|when did the witch fuse end|when was the witch fuse replaced|what date was the witch fuse removed|when did the witch fuse leave|witch fuse end date|witch fuse removal date|when did witch fuse end|when did the brainrot dealer replace the witch fuse")
+		fact("3PM", "what time did the witch fuse replace the craft machine|what time was the witch fuse released|what time did the witch fuse start|what time did the brainrot dealer replace the witch fuse|what time was the witch fuse removed|what time did the witch fuse end|what time did the brainrot dealer release")
+		fact("12PM", "what time did sammy activate witch fuse luck|when did sammy activate witch fuse luck|what time was witch fuse luck activated|at what time did sammy activate witch fuse luck")
+		fact("5", "what is the minimum trait and mutation inherit chance in the witch fuse|what is the lowest inherit chance of traits and mutations in the witch fuse|what is the minimum inherit chance of traits in the witch fuse|what is the minimum chance of inheriting traits in the witch fuse")
+		fact("15", "what is the maximum trait and mutation inherit chance in the witch fuse|what is the maximum inherit chance of traits and mutations in the witch fuse|what is the highest inherit chance of traits and mutations in the witch fuse|what is the maximum chance of inheriting traits in the witch fuse")
+		fact("175000000", "how much did headless horseman make when it was added|how much did headless horseman make when it was first added|what was headless horsemans income when it was added|headless horseman income when added|headless horseman original income|how much did headless horseman originally make")
+		fact("600000000", "how much does headless horseman make now|headless horseman current income|what is headless horsemans current income")
+		fact("SECRET", "what rarity was headless horseman before it became an og|what was headless horsemans original rarity|what rarity was headless horseman originally|headless horseman original rarity|what rarity was headless horseman formerly")
+		fact("OG", "what rarity is headless horseman now|what rarity is headless horseman|what is headless horsemans rarity|headless horseman rarity now|what is headless horsemans current rarity")
+		fact("VULTURINOSKELETONO", "what was the first brainrot with a max chance of 93|what is the highest max chance in the witch fuse|which witch fuse brainrot has the highest max chance|what witch fuse brainrot has a 93 percent chance|what witch fuse secret has the highest max chance|which witch fuse secret has the highest max chance")
+		fact("SPOOKYANDPUMPKY", "which witch fuse secret has the lowest max chance|what witch fuse secret has the lowest max chance|what witch fuse secret makes 80 million|which witch fuse secret has an 8 percent chance|what witch fuse secret makes 80m")
+		fact("LOSMOBILIS", "which witch fuse brainrot was buffed down|which witch fuse brainrot used to make 22 million|which witch fuse brainrot makes 8.5 million now|what witch fuse brainrot used to make 22 million|which witch fuse secret was nerfed from 22 million")
+		fact("MIETETEIRABICICLETEIRA", "which witch fuse brainrot used to make 26 million|what witch fuse brainrot used to make 26 million|which witch fuse secret was nerfed from 26 million|which witch fuse secret makes 20 million now")
+		fact("EVILEDON", "which witch fuse secret makes 31.5 million|what witch fuse secret makes 31.5 million|which witch fuse brainrot makes 31.5m|what witch fuse brainrot is made with 3 los combinasionas and 1 nuclearo dinossauro|what is the recipe of eviledon in the witch fuse")
+		fact("JACKOJACKJACK", "which witch fuse brainrot god makes 150 thousand|what witch fuse brainrot god makes 150k|which witch fuse brainrot god has a 68 percent chance|what is the highest brainrot god in the witch fuse")
+		fact("MAGIRIBBITINI", "which witch fuse mythic has a 74 percent chance|what witch fuse mythic makes 11.5k|which witch fuse mythic makes 11.5 thousand|what witch fuse mythic is the best mythic")
+		fact("QUACKULA", "which witch fuse legendary has a 27 percent chance|what witch fuse legendary makes 1.2k|which witch fuse legendary is the worst legendary")
+		fact("TARTARAGNOO", "what is the first brainrot in the witch fuse|what is the lowest brainrot in the witch fuse|what is the worst brainrot in the witch fuse|what common brainrot is in the witch fuse|which common brainrot is in the witch fuse|what is the only common brainrot in the witch fuse")
+		-- Krampus Merchant extra
+		fact("BRAINROT", "what does the krampus merchant sell|what does the krampus merchant sell besides gears|what are the limited stocks of the krampus merchant|what are limited stocks in the krampus merchant")
+		fact("3", "")
+		fact("INGAME", "what is the status of the krampus merchant|krampus merchant status")
+		-- Santa Santa Santa extra
+		fact("NOELITOSPINITO", "what is the cheapest limited stock brainrot|which is the cheapest limited stock brainrot in the krampus merchant|what is the cheapest brainrot of the krampus merchant|what is the most common brainrot of the krampus merchant|what is the most common krampus merchant brainrot|what is the cheapest krampus merchant brainrot|what is the cheapest krampus merchant limited stock|what is the cheapest brainrot in the krampus market")
+		fact("OUTOFSTOCK", "what is the status of santatron|is santatron obtainable|what is the status of santa santa santa|what is the status of hydra reindeer")
+		fact("GORILLOSUBWOOFERO", "what brainrot has the same income and cost as santa santa santa|what brainrot has the same income and price as santa santa santa|which brainrot has the same income and cost as santa santa santa")
+	end
 	-- ==================== UPDATE 80 PARTE 5 (wiki 25 dic tarde) ====================
 	do
 		local function G(ans, tm, subs)
@@ -399,14 +661,18 @@ do
 		G("4999", { "how many robux for %s", "%s robux cost", "%s robux price", "how many robux does %s cost", "how many robux is %s" }, HR)
 		G("KRAMPUSMERCHANT", { "where can you buy %s", "where do you buy %s", "where do you get %s", "where can you get %s", "where is %s sold", "what sells %s", "who sells %s", "where to buy %s", "how do you get %s", "how can you get %s", "how do you obtain %s" }, HR)
 		G("CERBERUS", { "what brainrot is %s a reskin of", "what is %s a reskin of", "%s is a reskin of what brainrot", "what is the original of %s", "what brainrot is %s based on", "%s reskin of" }, HR)
-		G("4", { "which reskin of cerberus is %s", "what number reskin of cerberus is %s", "the what reskin of cerberus is %s" }, HR)
+		G("2", { "which reskin of cerberus is %s", "what number reskin of cerberus is %s", "the what reskin of cerberus is %s" }, HR)
 		G("BRAZILIANSPYDER", { "who made %s", "who created %s", "who is the creator of %s", "%s creator" }, HR)
-		fact("HYDRAREINDEER", "what is the 4th reskin of cerberus|4th reskin of cerberus|what is the fourth reskin of cerberus|fourth reskin of cerberus|which brainrot is the 4th reskin of cerberus")
+		fact("HYDRAREINDEER", "what is the 2nd reskin of cerberus|2nd reskin of cerberus|what is the second reskin of cerberus|second reskin of cerberus|which brainrot is the 2nd reskin of cerberus|which brainrot is the second reskin of cerberus")
 		fact("2", "how many limited stock brainrots does the krampus merchant have|how many limited stocks does the krampus merchant have|how many limited stock brainrots are in the krampus merchant|how many brainrots does the krampus merchant have in limited stock|how many limited stock brainrots does krampus merchant have|how many brainrots can you buy from the krampus merchant|how many robux brainrots does the krampus merchant sell|how many brainrots does the krampus merchant sell")
 		fact("SANTASSLEIGH", "what is the krampus merchant shaped like|what does the krampus merchant look like|what is the krampus merchant made from|what is the krampus merchant made of|what is the krampus merchant turned into|what vehicle is the krampus merchant|krampus merchant looks like")
 		fact("KRAMPUS", "who is inside the krampus merchant|who is in the krampus merchant|who works in the krampus merchant|who is inside the christmas merchant|who works at the krampus merchant|who runs the krampus merchant")
 		fact("CHRISTMASMERCHANT", "what is the krampus merchant also called|krampus merchant other name|what is the other name of the krampus merchant|krampus merchant nickname")
 		fact("DECEMBER19", "what day was the krampus merchant leaked|what day did the krampus merchant leak|on what day was the krampus merchant leaked|what date was the krampus merchant first leaked")
+		G("MEDUSINIANDDEMONINI", { "what brainrot has the same income as %s", "which brainrot has the same income as %s", "what has the same income as %s", "same income as %s", "what brainrot makes the same as %s", "which brainrot makes the same as %s", "brainrot with the same income as %s" }, HR)
+		G("5B", { "how much more does %s cost than medusini and demonini", "how much more does %s cost than the brainrot with the same income", "how much more expensive is %s than medusini and demonini" }, HR)
+		G("OUTOFSTOCK", { "is %s obtainable", "what is the status of %s", "is %s still obtainable", "is %s unobtainable", "can you still buy %s" }, HR)
+		G("OUTOFSTOCK", { "is %s obtainable", "what is the status of %s", "is %s still obtainable", "is %s unobtainable", "can you still buy %s" }, { "santa santa santa" })
 		-- Candy Cane Shop: precios en robux estables, nuevos candy canes
 		fact("1000", "how many candy canes for the worst brainrot in the candy cane shop|how many candy canes does the cheapest brainrot in the candy cane shop cost")
 		fact("12500", "how many candy canes for the best brainrot in the candy cane shop|how many candy canes does the best brainrot in the candy cane shop cost|how many candy canes does the most expensive brainrot in the candy cane shop cost")
@@ -1348,15 +1614,24 @@ do
 			rule(ans, ...)
 			RULES[#RULES].free = true
 		end
+		F("88", "default|normal|regular", "frostini", "exist|many|count", "!gold|diamond|rainbow|hacker")
+		F("9", "gold", "frostini", "exist|many|count")
+		F("4", "diamond", "frostini", "exist|many|count")
+		F("0", "rainbow", "frostini", "exist|many|count")
+		F("10", "hacker", "frostini", "exist|many|count")
+		F("SANTASANTASANTA", "second", "cheapest|cheaper|common|lowest", "krampus", "merchant|market|shop|store")
+		F("SANTASANTASANTA", "second", "worst|weakest|least", "krampus", "merchant|market|shop|store")
+		F("HYDRAREINDEER", "second", "best|strongest|expensive|highest|op", "krampus", "merchant|market|shop|store", "!cheapest|worst|least")
+		F("XMASSPIRIT", "start|starts|begin|begins|starting|beginning", "x", "brainrot", "!y|z|a|b")
 		F("LAGINGERGRANDE", "grande|la", "first", "reskin", "quantity|stock|limited", "!second|third|last")
 		-- cartel del juego: "Today brainrot" = Santa Santa Santa
 		local TD = "today|todays|newest|latest|new|current|limited|serial|featured|daily"
-		F("SANTASANTASANTA", TD, "brainrot|rot", "name|what|which|who|whats", "!quantity|quantities|admin|abuse|advent|calendar|reward|stock|cost|price|income|make|makes|robux|sell|sells|sold|buy|where|how|many|limit|left|exist|supply|amount|remaining|reskin|serial|machine|shop|store|event|fuse|fishing|candy|conveyor|jumanji|saturday|sunday|monday|tuesday|wednesday|thursday|friday|week|secret|og|best|worst|most|least|second|first|third|update|merchant|cheapest|rarest|ago|added|add|release|released|leak|leaked|krampus|dragon")
-		F("SANTASANTASANTA", "today|todays|daily|featured", "brainrot|rot", "!quantity|quantities|admin|abuse|advent|calendar|reward|stock|cost|price|income|make|makes|robux|sell|sells|sold|buy|where|how|many|limit|left|exist|supply|amount|remaining|reskin|serial|machine|shop|store|event|fuse|fishing|candy|conveyor|jumanji|week|secret|best|worst|most|least|second|first|update|merchant|cheapest|rarest|ago|added|release|released|leak|leaked|krampus|dragon")
-		F("10000", TD, "brainrot|rot", "stock|limit|supply|exist|many|left|amount|remaining", "!admin|abuse|advent|calendar|has|with|10000|machine|shop|store|event|fuse|fishing|candy|conveyor|jumanji|saturday|sunday|monday|tuesday|wednesday|thursday|friday|week|reskin|secret|og|best|worst|most|least|second|first|third|update|merchant|cheapest|rarest|ago|added|add|release|released|leak|leaked")
-		F("17.5B", TD, "brainrot|rot", "cost|costs|price|expensive|pay", "!admin|abuse|advent|calendar|machine|shop|store|event|fuse|fishing|candy|conveyor|jumanji|saturday|sunday|monday|tuesday|wednesday|thursday|friday|week|reskin|secret|og|best|worst|most|least|second|first|third|update|merchant|cheapest|rarest|ago|added|add|release|released|leak|leaked")
-		F("68MS", TD, "brainrot|rot", "income|make|makes|generate|generates|earn|earns|second|sec", "!admin|abuse|advent|calendar|machine|shop|store|event|fuse|fishing|candy|conveyor|jumanji|saturday|sunday|monday|tuesday|wednesday|thursday|friday|week|reskin|secret|og|best|worst|most|least|second|first|third|update|merchant|cheapest|rarest|ago|added|add|release|released|leak|leaked")
-		F("KRAMPUSMERCHANT", TD, "brainrot|rot", "sell|sells|sold|buy|where|merchant|get|obtain", "!admin|abuse|advent|calendar|machine|shop|store|event|fuse|fishing|candy|conveyor|jumanji|saturday|sunday|monday|tuesday|wednesday|thursday|friday|week|reskin|secret|og|best|worst|most|least|second|first|third|update|merchant|cheapest|rarest|ago|added|add|release|released|leak|leaked")
+		F("SANTASANTASANTA", TD, "brainrot|rot", "name|what|which|who|whats", "!next|upcoming|quantity|quantities|admin|abuse|advent|calendar|reward|stock|cost|price|income|make|makes|robux|sell|sells|sold|buy|where|how|many|limit|left|exist|supply|amount|remaining|reskin|serial|machine|shop|store|event|fuse|fishing|candy|conveyor|jumanji|saturday|sunday|monday|tuesday|wednesday|thursday|friday|week|secret|og|best|worst|most|least|second|first|third|update|merchant|cheapest|rarest|ago|added|add|release|released|leak|leaked|krampus|dragon")
+		F("SANTASANTASANTA", "today|todays|daily|featured", "brainrot|rot", "!next|upcoming|quantity|quantities|admin|abuse|advent|calendar|reward|stock|cost|price|income|make|makes|robux|sell|sells|sold|buy|where|how|many|limit|left|exist|supply|amount|remaining|reskin|serial|machine|shop|store|event|fuse|fishing|candy|conveyor|jumanji|week|secret|best|worst|most|least|second|first|update|merchant|cheapest|rarest|ago|added|release|released|leak|leaked|krampus|dragon")
+		F("10000", TD, "brainrot|rot", "stock|limit|supply|exist|many|left|amount|remaining", "!next|upcoming|admin|abuse|advent|calendar|has|with|10000|machine|shop|store|event|fuse|fishing|candy|conveyor|jumanji|saturday|sunday|monday|tuesday|wednesday|thursday|friday|week|reskin|secret|og|best|worst|most|least|second|first|third|update|merchant|cheapest|rarest|ago|added|add|release|released|leak|leaked")
+		F("17.5B", TD, "brainrot|rot", "cost|costs|price|expensive|pay", "!next|upcoming|admin|abuse|advent|calendar|machine|shop|store|event|fuse|fishing|candy|conveyor|jumanji|saturday|sunday|monday|tuesday|wednesday|thursday|friday|week|reskin|secret|og|best|worst|most|least|second|first|third|update|merchant|cheapest|rarest|ago|added|add|release|released|leak|leaked")
+		F("68MS", TD, "brainrot|rot", "income|make|makes|generate|generates|earn|earns|second|sec", "!next|upcoming|admin|abuse|advent|calendar|machine|shop|store|event|fuse|fishing|candy|conveyor|jumanji|saturday|sunday|monday|tuesday|wednesday|thursday|friday|week|reskin|secret|og|best|worst|most|least|second|first|third|update|merchant|cheapest|rarest|ago|added|add|release|released|leak|leaked")
+		F("KRAMPUSMERCHANT", TD, "brainrot|rot", "sell|sells|sold|buy|where|merchant|get|obtain", "!next|upcoming|admin|abuse|advent|calendar|machine|shop|store|event|fuse|fishing|candy|conveyor|jumanji|saturday|sunday|monday|tuesday|wednesday|thursday|friday|week|reskin|secret|og|best|worst|most|least|second|first|third|update|merchant|cheapest|rarest|ago|added|add|release|released|leak|leaked")
 		F("10000", "santa", "stock|left|remaining|limit|supply|exist", "!jockey|conveyor|shop|gift|giftini|hat|claus|how|robux")
 		F("10000", "how", "many", "santa", "left|remaining|stock|exist|supply|limit", "!jockey|conveyor|shop|giftini|hat|claus")
 		F("LAYUMMYCOMBINASION", "most|best|strongest|highest|top|expensive", "op|brainrot|income|good|powerful", "candy", "shop|store", "!worst|cheapest|lowest|weakest|least|how|many|first|second|third")
@@ -2795,6 +3070,8 @@ do
 	local function matchRanked(tk)
 		local hasMachine, hasBlock, hasBros, hasStar, hasWorst = false, false, false, false, false
 		local hasCandy, hasShopW, hasIceW, hasFishW = false, false, false, false
+		local hasKM = false
+		do local k1, k2 = false, false for _, t in ipairs(tk) do if t == "krampus" then k1 = true elseif t == "merchant" or t == "market" then k2 = true end end hasKM = k1 and k2 end
 		for _, t in ipairs(tk) do
 			if t == "candy" or t == "candycane" or t == "candycanes" then hasCandy = true end
 			if t == "shop" or t == "store" then hasShopW = true end
@@ -2828,7 +3105,7 @@ do
 					local w = tk[q]
 					rank = rankOf(w)
 					if rank then break end
-					if not RANK_FILLER[w] and not (WORSTSET[w] and ((hasCandy and hasShopW) or (hasIceW and hasFishW))) then break end
+					if not RANK_FILLER[w] and not (WORSTSET[w] and ((hasCandy and hasShopW) or (hasIceW and hasFishW) or hasKM)) then break end
 				end
 				if not rank then
 					local k = p + 1
@@ -2838,7 +3115,8 @@ do
 				end
 				if rank and rank <= 20 then
 					if rank == 1 and not hasMachine and not hasBlock then return nil end
-					local SL = (hasCandy and hasShopW and { "LAYUMMYCOMBINASION", "SAMMYNISANTANINI", "LAGINGERGRANDE", "NUTCRACKOTURBOEXPRESS" })
+					local SL = (hasKM and { "SANTATRON", "HYDRAREINDEER", "SANTASANTASANTA", "NOELITOSPINITO" })
+						or (hasCandy and hasShopW and { "LAYUMMYCOMBINASION", "SAMMYNISANTANINI", "LAGINGERGRANDE", "NUTCRACKOTURBOEXPRESS" })
 						or (hasIceW and hasFishW and { "JOLLYNARWHAL", "CAPITANOMOBY", "RUDOLEDON", "CHILLCHILI", "ARCADOPUS", "GRAIPUSSMEDUSSI", "LASTRALALERITAS", "LOSTRALALERITOS" })
 					if SL then
 						if rank < 2 or rank > #SL then return false end
